@@ -479,3 +479,96 @@ test("an ignored terminal ACK with the same revision cannot confirm a different 
   assert.equal(client.state("session-one").pendingRevision, 1);
   assert.equal(client.state("session-one").ackRevision, 0);
 });
+
+test("schema 5 ACKs project the six new choices and detect piggyBank changes after reload", async () => {
+  const storage = memoryStorage();
+  const studyId = "finance-decision-20261126";
+  let calls = 0;
+  const fetcher = async (_url, options) => {
+    calls += 1;
+    return reply(JSON.parse(options.body));
+  };
+  const original = record(1, {
+    studyId,
+    schemaVersion: 5,
+    choices: { account: "basic", loan: "none", plan: "basic", balanceReport: false, piggyBank: "yes", care: "no" },
+    initialChoices: { balanceReport: true, piggyBank: "no", portfolio: "growth", marketAlert: true, autoFx: "yes" },
+  });
+  await create({ studyId, storage, fetcher }).flush(original);
+  const snapshot = JSON.parse(storage.records()[0].ackFingerprint);
+  assert.deepEqual(snapshot.choices, { account: "basic", loan: "none", plan: "basic", balanceReport: false, piggyBank: "yes", care: "no" });
+  assert.deepEqual(snapshot.initialChoices, { balanceReport: true, piggyBank: "no" });
+  const client = create({ studyId, storage, fetcher });
+  for (const changed of [
+    { choices: { ...original.choices, piggyBank: "no" } },
+    { initialChoices: { ...original.initialChoices, piggyBank: "yes" } },
+  ]) {
+    await assert.rejects(client.flush({ ...original, ...changed }), /다른 창/);
+    assert.equal(client.state("session-one").status, "error");
+  }
+  const retry = {
+    ...original,
+    choices: { ...original.choices, portfolio: "balance", marketAlert: false, autoFx: "no" },
+    initialChoices: { balanceReport: true, piggyBank: "no" },
+  };
+  assert.equal((await client.flush(retry)).status, "saved");
+  assert.equal(calls, 1);
+});
+
+test("schema 5 pending records also reject a changed piggyBank choice at the same revision", () => {
+  const studyId = "finance-decision-20261126";
+  const storage = memoryStorage();
+  const client = create({ endpoint: "", studyId, storage });
+  const original = record(1, { studyId, schemaVersion: 5, choices: { piggyBank: "yes" } });
+  client.enqueue(original);
+  assert.throws(() => client.enqueue({ ...original, choices: { piggyBank: "no" } }), /다른 창/);
+  assert.equal(storage.records()[0].pending.choices.piggyBank, "yes");
+});
+
+test("legacy schema 4 canonical ACK bytes remain identical and reuse the persisted ACK", async () => {
+  const storage = memoryStorage();
+  const studyId = "finance-decision-20261120";
+  const original = record(3, {
+    studyId,
+    schemaVersion: 4,
+    appVersion: "2026-11-21.1",
+    condition: "dark",
+    startedAt: "2026-11-21T00:00:00.000Z",
+    totalMs: 42,
+    step: 2,
+    visited: [1, 2],
+    choices: {
+      account: "basic",
+      loan: "none",
+      portfolio: "balance",
+      plan: "plus",
+      marketAlert: false,
+      balanceReport: true,
+      autoFx: "no",
+      care: "yes",
+      piggyBank: "yes",
+    },
+    initialChoices: { plan: "plus", marketAlert: true, piggyBank: "no" },
+    events: [
+      {
+        sequence: 1,
+        step: "account",
+        stepIndex: 1,
+        action: "choice",
+        value: { key: "account", value: "basic" },
+        at: "2026-11-21T00:00:00.000Z",
+        elapsedMs: 42,
+      },
+    ],
+  });
+  // Captured from the deployed pre-schema-5 client; this golden string must remain byte-for-byte unchanged.
+  const legacyFingerprint =
+    '{"appVersion":"2026-11-21.1","choices":{"account":"basic","autoFx":"no","balanceReport":true,"care":"yes","loan":"none","marketAlert":false,"plan":"plus","portfolio":"balance"},"completedAt":null,"condition":"dark","costSnapshot":null,"events":[{"action":"choice","at":"2026-11-21T00:00:00.000Z","elapsedMs":42,"sequence":1,"step":"account","stepIndex":1,"value":{"key":"account","value":"basic"}}],"finalDecision":null,"initialChoices":{"marketAlert":true,"plan":"plus"},"panelOutcome":"in_progress","panelStatus":null,"panel_id":" P+&한글 ","revision":3,"schemaVersion":4,"sessionId":"session-one","startedAt":"2026-11-21T00:00:00.000Z","step":2,"studyId":"finance-decision-20261120","totalMs":42,"visited":[1,2]}';
+  await create({ studyId, storage, fetcher: async (_url, options) => reply(JSON.parse(options.body)) }).flush(original);
+  assert.equal(storage.records()[0].ackFingerprint, legacyFingerprint);
+  const saved = JSON.parse(storage.getItem(storage.key(0)));
+  saved.entries[0].ackFingerprint = legacyFingerprint;
+  storage.setItem(storage.key(0), JSON.stringify(saved));
+  const reloaded = create({ studyId, storage, fetcher: async () => assert.fail("a known legacy ACK must not be resent") });
+  assert.equal((await reloaded.flush({ ...original, choices: { ...original.choices, piggyBank: "no" } })).status, "saved");
+});

@@ -122,6 +122,23 @@ a {
   padding: 0;
   text-decoration: none;
 }
+.wordmark-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+.wordmark-title {
+  display: block;
+}
+.wordmark-subtitle {
+  display: block;
+  color: #64718a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
 .mark {
   width: 30px;
   height: 30px;
@@ -612,6 +629,47 @@ input[type="radio"] {
 .terms-body p:last-child {
   margin-bottom: 0;
 }
+.conditions-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 15px 0 18px;
+  color: #45566b;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+.conditions-table caption {
+  padding: 0 0 10px;
+  text-align: left;
+  color: #52637b;
+  font-weight: 650;
+}
+.conditions-table th,
+.conditions-table td {
+  padding: 12px 8px;
+  border-block: 1px solid #dfe5ea;
+  vertical-align: top;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.conditions-table th:first-child {
+  width: clamp(84px, 36%, 108px);
+}
+.conditions-table th + th,
+.conditions-table th + td {
+  border-left: 1px solid #dfe5ea;
+}
+.conditions-table thead {
+  background: #f3f5f6;
+}
+.conditions-table thead th {
+  color: #263c50;
+  font-weight: 700;
+}
+.conditions-table tbody th {
+  font-weight: 600;
+}
 .product-nav {
   display: flex;
   align-items: center;
@@ -654,6 +712,80 @@ input[type="radio"] {
   background: #19a477;
   border-radius: 50%;
   box-shadow: 0 0 0 4px #d4efe5;
+}
+.piggy-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin: 22px 0 18px;
+  padding: 16px 12px;
+  border: 1px solid #cbdee5;
+  border-radius: 13px;
+  background: #f0f6f7;
+}
+.piggy-amount {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+}
+.piggy-amount > span {
+  color: #516a74;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.piggy-amount strong {
+  color: #1c303a;
+  font-size: clamp(1.125rem, 6vw, 1.5rem);
+  line-height: 1.4;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.piggy-amount:last-child strong {
+  color: #12675c;
+}
+.piggy-transfer {
+  color: #12675c;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.social-proof {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 16px;
+  margin: 18px 0;
+  border: 1px solid #c2e2d7;
+  border-radius: 13px;
+  background: #e6f4ee;
+  color: #1e685b;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+.social-proof strong {
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 750;
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: #2aad87;
+  box-shadow: 0 0 0 4px #c9eadf;
+}
+.piggy-question {
+  border-color: #cddfe6;
+  background: #f7fafb;
+  border-radius: 14px;
+}
+.piggy-question h2 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 0;
 }
 
 .plan-grid {
@@ -708,6 +840,17 @@ input[type="radio"] {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 11px;
   margin: 15px 0;
+}
+.plan-report-option {
+  min-width: 0;
+  padding: 16px;
+  margin: 18px 0 8px;
+  border: 1px solid #d9e3ee;
+  border-radius: 13px;
+  background: #f7f9fc;
+}
+.plan-report-option .choice-title {
+  font-weight: 650;
 }
 .comparison-table {
   overflow-x: auto;

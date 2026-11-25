@@ -1,6 +1,15 @@
 export const TEST_SESSION = "79df5959-ce0f-4826-a049-41846c8f7236";
 export const TEST_TOKEN = "a".repeat(64);
 export const TEST_STUDY = "finance-decision-20261120";
+export const CURRENT_TEST_STUDY = "finance-decision-20261126";
+export const CURRENT_COMPLETE_CHOICES = {
+  account: "basic",
+  loan: "none",
+  plan: "basic",
+  balanceReport: false,
+  piggyBank: "no",
+  care: "no",
+};
 export const COMPLETE_CHOICES = {
   account: "basic",
   loan: "none",
@@ -47,4 +56,14 @@ export function fixture(overrides = {}) {
     events: [event(1)],
     ...overrides,
   };
+}
+
+export function currentFixture(overrides = {}) {
+  return fixture({
+    studyId: CURRENT_TEST_STUDY,
+    schemaVersion: 5,
+    appVersion: "2026-11-26.1",
+    choices: { account: "basic", loan: null, plan: null, balanceReport: null, piggyBank: null, care: null },
+    ...overrides,
+  });
 }

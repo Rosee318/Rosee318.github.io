@@ -7,7 +7,8 @@
   const MAX_BYTES = 512 * 1024;
   const KEEPALIVE_BYTES = 60 * 1024;
   const SCHEMA_VERSION = 1;
-  const CHOICE_KEYS = ["account", "loan", "portfolio", "plan", "marketAlert", "balanceReport", "autoFx", "care"];
+  const LEGACY_CHOICE_KEYS = ["account", "loan", "portfolio", "plan", "marketAlert", "balanceReport", "autoFx", "care"];
+  const SCHEMA5_CHOICE_KEYS = ["account", "loan", "plan", "balanceReport", "piggyBank", "care"];
   const COST_KEYS = [
     "principal",
     "months",
@@ -66,9 +67,11 @@
   // Match server/validation.mjs's stored fields; panelReturn, recordedIn and other transport metadata are deliberately excluded.
   // Keep exact canonical JSON rather than a lossy hash, so a changed selection or event can never reuse an unrelated ACK.
   function fingerprint(record) {
-    const choices = Object.fromEntries(CHOICE_KEYS.map((key) => [key, record.choices?.[key] ?? null]));
+    // Legacy ACKs are already durable: their canonical bytes must not acquire new null choice fields.
+    const choiceKeys = record.schemaVersion === 5 ? SCHEMA5_CHOICE_KEYS : LEGACY_CHOICE_KEYS;
+    const choices = Object.fromEntries(choiceKeys.map((key) => [key, record.choices?.[key] ?? null]));
     const initialChoices = Object.fromEntries(
-      CHOICE_KEYS.filter((key) => Object.hasOwn(record.initialChoices || {}, key)).map((key) => [key, record.initialChoices[key]])
+      choiceKeys.filter((key) => Object.hasOwn(record.initialChoices || {}, key)).map((key) => [key, record.initialChoices[key]])
     );
     return stable({
       studyId: record.studyId,

@@ -3,7 +3,16 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { validatePayload } from "./validation.mjs";
-import { fixture, event, TEST_TOKEN, TEST_STUDY, COMPLETE_CHOICES } from "./test-fixtures.mjs";
+import {
+  fixture,
+  currentFixture,
+  event,
+  TEST_TOKEN,
+  TEST_STUDY,
+  CURRENT_TEST_STUDY,
+  COMPLETE_CHOICES,
+  CURRENT_COMPLETE_CHOICES,
+} from "./test-fixtures.mjs";
 
 const dependency = new URL("./.qa/node_modules/@electric-sql/pglite/dist/index.js", import.meta.url);
 let available = true;
@@ -24,7 +33,7 @@ test(
       await db.exec(await readFile(new URL("./20261121_create_collector.sql", import.meta.url), "utf8"));
       const hash = createHash("sha256").update(TEST_TOKEN).digest("hex");
       const submit = async (raw, tokenHash = hash) => {
-        const record = validatePayload(raw, { studyId: TEST_STUDY, forceTest: true });
+        const record = validatePayload(raw, { studyId: raw.studyId, forceTest: true });
         delete record.writeToken;
         return (await db.query("select public.moafit_ingest_session($1::jsonb, $2::text) as ack", [JSON.stringify(record), tokenHash])).rows[0].ack;
       };
@@ -125,6 +134,74 @@ test(
       await t.test("acknowledgement echoes the exact valid UUID spelling sent by the client", async () => {
         const sessionId = "A4DF1956-9CFA-4C3A-881B-5608353CBECA";
         assert.equal((await submit(fixture({ sessionId }))).sessionId, sessionId);
+      });
+      await t.test("the current study stores six choices without modifying a legacy session with the same UUID", async () => {
+        const current = await submit(
+          currentFixture({ choices: { ...CURRENT_COMPLETE_CHOICES, balanceReport: true, piggyBank: "yes" }, initialChoices: { balanceReport: true } })
+        );
+        assert.notEqual(current.receiptId, first.receiptId);
+        const rows = (
+          await db.query(
+            "select study_id, snapshot->'choices' as choices from moafit_private.sessions where session_id = $1::uuid order by study_id",
+            [current.sessionId]
+          )
+        ).rows;
+        assert.equal(rows.length, 2);
+        assert.equal(rows[0].study_id, TEST_STUDY);
+        assert.equal(Object.hasOwn(rows[0].choices, "autoFx"), true);
+        assert.equal(Object.hasOwn(rows[0].choices, "piggyBank"), false);
+        assert.equal(rows[1].study_id, CURRENT_TEST_STUDY);
+        assert.equal(rows[1].choices.piggyBank, "yes");
+        assert.equal(rows[1].choices.balanceReport, true);
+        assert.deepEqual(Object.keys(rows[1].choices).sort(), Object.keys(CURRENT_COMPLETE_CHOICES).sort());
+      });
+      await t.test("a six-stage terminal decision retains false/no and replays with the same receipt", async () => {
+        const terminal = currentFixture({
+          revision: 2,
+          panelOutcome: "complete",
+          finalDecision: "decline",
+          panelStatus: "TEST_COMPLETE",
+          completedAt: "2026-11-21T00:00:04.000Z",
+          choices: { ...CURRENT_COMPLETE_CHOICES },
+          initialChoices: { balanceReport: true },
+          step: 7,
+          visited: [1, 2, 3, 4, 5, 6],
+          events: [
+            event(1),
+            event(2, { stepIndex: 6, action: "final_decision", value: { decision: "decline", choices: { ...CURRENT_COMPLETE_CHOICES } } }),
+          ],
+        });
+        const ack = await submit(terminal);
+        const replay = await submit(terminal);
+        assert.equal(ack.panelOutcome, "complete");
+        assert.equal(replay.receiptId, ack.receiptId);
+        assert.equal(replay.ackRevision, 2);
+        assert.equal(replay.ignored, true);
+        const row = (
+          await db.query("select snapshot from moafit_private.sessions where study_id = $1 and session_id = $2::uuid", [
+            CURRENT_TEST_STUDY,
+            terminal.sessionId,
+          ])
+        ).rows[0];
+        assert.equal(row.snapshot.schemaVersion, 5);
+        assert.equal(row.snapshot.choices.balanceReport, false);
+        assert.equal(row.snapshot.choices.piggyBank, "no");
+        assert.equal(row.snapshot.initialChoices.balanceReport, true);
+        await assert.rejects(submit({ ...terminal, choices: { ...CURRENT_COMPLETE_CHOICES, piggyBank: "yes" } }), /revision_payload_conflict/);
+      });
+      await t.test("a current partial exit needs no fabricated choices or extra visited stages", async () => {
+        const ack = await submit(
+          currentFixture({
+            sessionId: "2101b322-45e7-4e5a-89fd-a00123456789",
+            panelOutcome: "out",
+            panelStatus: "TEST_OUT",
+            completedAt: "2026-11-21T00:00:04.000Z",
+            step: 7,
+            visited: [1],
+          })
+        );
+        assert.equal(ack.panelOutcome, "out");
+        assert.equal(ack.ackRevision, 1);
       });
     } finally {
       await db.close();

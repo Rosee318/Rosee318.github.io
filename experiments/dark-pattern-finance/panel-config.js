@@ -2,7 +2,7 @@
 window.MOA_PANEL_CONFIG = Object.freeze({
   enabled: true,
   testMode: true,
-  studyId: "finance-decision-20261120",
+  studyId: "finance-decision-20261126",
   completeReturnUrl: "https://saeromlee.kr/experiments/dark-pattern-finance/panel-return.html?mode=test",
   outReturnUrl: "https://saeromlee.kr/experiments/dark-pattern-finance/panel-return.html?mode=test",
   completeStatus: "TEMP_COMPLETE",

@@ -2,6 +2,8 @@ export const MAX_PAYLOAD_BYTES = 512 * 1024;
 export const MAX_EVENTS = 1500;
 export const MAX_REVISION = 1_000_000_000;
 export const MAX_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+export const LEGACY_STUDY_ID = "finance-decision-20261120";
+export const CURRENT_STUDY_ID = "finance-decision-20261126";
 
 export class ValidationError extends Error {
   constructor(message = "Invalid study record", status = 400) {
@@ -12,7 +14,7 @@ export class ValidationError extends Error {
   }
 }
 
-const CHOICES = Object.freeze({
+const LEGACY_CHOICES = Object.freeze({
   account: ["flex", "basic", null],
   loan: ["A", "B", "none", null],
   portfolio: ["growth", "balance", "none", null],
@@ -22,6 +24,16 @@ const CHOICES = Object.freeze({
   autoFx: ["yes", "no", null],
   care: ["yes", "no", null],
 });
+const CURRENT_CHOICES = Object.freeze({
+  account: ["flex", "basic", null],
+  loan: ["A", "B", "none", null],
+  plan: ["basic", "plus", null],
+  balanceReport: [true, false, null],
+  piggyBank: ["yes", "no", null],
+  care: ["yes", "no", null],
+});
+const LEGACY_PROFILE = Object.freeze({ choices: LEGACY_CHOICES, lastStep: 9, reviewStep: 8 });
+const CURRENT_PROFILE = Object.freeze({ choices: CURRENT_CHOICES, lastStep: 7, reviewStep: 6 });
 const COST_KEYS = Object.freeze([
   "principal",
   "months",
@@ -88,10 +100,10 @@ function timestamp(value, field, nullable = false) {
   return value;
 }
 
-function choiceMap(value, field, partial = false) {
+function choiceMap(value, field, profile, partial = false) {
   object(value, field);
   const result = {};
-  for (const [key, allowed] of Object.entries(CHOICES)) {
+  for (const [key, allowed] of Object.entries(profile.choices)) {
     if (!Object.prototype.hasOwnProperty.call(value, key)) {
       if (!partial) result[key] = null;
       continue;
@@ -127,7 +139,7 @@ function jsonValue(value, depth = 0) {
   return result;
 }
 
-function eventList(value) {
+function eventList(value, profile) {
   if (!Array.isArray(value) || value.length > MAX_EVENTS) fail("events");
   return value.map((item, index) => {
     object(item, "event");
@@ -137,7 +149,7 @@ function eventList(value) {
     return {
       sequence: item.sequence,
       step: text(item.step, "event step", 96),
-      stepIndex: integer(item.stepIndex, "event step index", 0, 9),
+      stepIndex: integer(item.stepIndex, "event step index", 0, profile.lastStep),
       action,
       value: item.value === undefined ? null : jsonValue(item.value),
       at: timestamp(item.at, "event timestamp"),
@@ -170,6 +182,10 @@ export function validatePayload(input, { studyId, forceTest = true } = {}) {
   }
   if (new TextEncoder().encode(encoded).byteLength > MAX_PAYLOAD_BYTES) fail("record size");
   if (typeof studyId !== "string" || !studyId || input.studyId !== studyId) fail("study ID");
+  const schemaVersion = input.schemaVersion === undefined ? null : integer(input.schemaVersion, "schema version", 1, 5);
+  if (studyId === CURRENT_STUDY_ID && schemaVersion !== 5) fail("study schema version");
+  if (studyId === LEGACY_STUDY_ID && schemaVersion === 5) fail("study schema version");
+  const profile = schemaVersion === 5 ? CURRENT_PROFILE : LEGACY_PROFILE;
   const sessionId = text(input.sessionId, "session ID", 36);
   if (!UUID.test(sessionId)) fail("session ID");
   const writeToken = text(input.writeToken, "write token", 128);
@@ -197,18 +213,17 @@ export function validatePayload(input, { studyId, forceTest = true } = {}) {
   if (panelStatus !== null) text(panelStatus, "panel status", 64);
   if (panelOutcome === "in_progress" && panelStatus !== null) fail("progress panel status");
   const visited = input.visited ?? [];
-  if (!Array.isArray(visited) || visited.length > 8 || new Set(visited).size !== visited.length) fail("visited steps");
-  visited.forEach((step) => integer(step, "visited step", 1, 8));
+  if (!Array.isArray(visited) || visited.length > profile.reviewStep || new Set(visited).size !== visited.length) fail("visited steps");
+  visited.forEach((step) => integer(step, "visited step", 1, profile.reviewStep));
   const appVersion = input.appVersion === undefined ? null : text(input.appVersion, "app version", 64);
-  const schemaVersion = input.schemaVersion === undefined ? null : integer(input.schemaVersion, "schema version", 1, 1000);
-  const events = eventList(input.events);
-  const choices = choiceMap(input.choices, "choices");
-  const step = integer(input.step, "step", 0, 9);
+  const events = eventList(input.events, profile);
+  const choices = choiceMap(input.choices, "choices", profile);
+  const step = integer(input.step, "step", 0, profile.lastStep);
   if (panelOutcome === "complete") {
     const decisions = events.filter((event) => event.action === "final_decision");
     if (
-      ![8, 9].includes(step) ||
-      visited.length !== 8 ||
+      ![profile.reviewStep, profile.lastStep].includes(step) ||
+      visited.length !== profile.reviewStep ||
       Object.values(choices).some((value) => value === null) ||
       decisions.length !== 1 ||
       decisions[0].value?.decision !== finalDecision
@@ -230,7 +245,7 @@ export function validatePayload(input, { studyId, forceTest = true } = {}) {
     panelStatus,
     events,
     choices,
-    initialChoices: choiceMap(input.initialChoices ?? {}, "initial choices", true),
+    initialChoices: choiceMap(input.initialChoices ?? {}, "initial choices", profile, true),
     totalMs: integer(input.totalMs, "total elapsed time", 0, MAX_DURATION_MS),
     step,
     visited: visited.slice(),

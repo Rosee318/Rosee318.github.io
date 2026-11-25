@@ -1,4 +1,4 @@
-import { validatePayload, ValidationError } from "./validation.mjs";
+import { validatePayload, ValidationError, CURRENT_STUDY_ID, LEGACY_STUDY_ID } from "./validation.mjs";
 
 const MAX_BYTES = 512 * 1024;
 const DEFAULT_ORIGINS = ["https://saeromlee.kr", "https://www.saeromlee.kr"];
@@ -96,7 +96,7 @@ function serverCredentials(env) {
 
 export function createHandler({ env, fetcher = globalThis.fetch, cryptoProvider = globalThis.crypto }) {
   const origins = configuredOrigins(env.MOA_ALLOWED_ORIGINS);
-  const studyId = env.MOA_STUDY_ID || "finance-decision-20261120";
+  const allowedStudyIds = new Set(env.MOA_STUDY_ID ? [env.MOA_STUDY_ID] : [CURRENT_STUDY_ID, LEGACY_STUDY_ID]);
   const forceTest = env.MOA_FORCE_TEST !== "false";
   const allowLocalhost = env.MOA_ALLOW_LOCALHOST_QA === "true";
   const credentials = serverCredentials(env);
@@ -119,7 +119,9 @@ export function createHandler({ env, fetcher = globalThis.fetch, cryptoProvider 
     if (request.method !== "POST") return respond(405, { ok: false, error: "method_not_allowed" });
     if (!env.SUPABASE_URL || !credentials) return respond(503, { ok: false, error: "collector_not_configured" });
     try {
-      const record = validatePayload(await readBoundedJson(request), { studyId, forceTest });
+      const input = await readBoundedJson(request);
+      if (!allowedStudyIds.has(input?.studyId)) throw new ValidationError("Invalid study ID");
+      const record = validatePayload(input, { studyId: input.studyId, forceTest });
       const tokenHash = await hashToken(record.writeToken, cryptoProvider);
       const payload = { ...record };
       delete payload.writeToken;

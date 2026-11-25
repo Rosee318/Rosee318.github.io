@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import { createHandler, originAllowed } from "./handler.mjs";
-import { fixture, TEST_SESSION } from "./test-fixtures.mjs";
+import { fixture, currentFixture, TEST_SESSION, TEST_STUDY, CURRENT_TEST_STUDY } from "./test-fixtures.mjs";
 
 const env = { SUPABASE_URL: "https://project.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "TEST_SERVER_KEY_NEVER_CLIENT" };
 const ack = () => ({
@@ -211,4 +211,60 @@ test("collector never falls back to anonymous database access when server creden
 test("live mode rejects missing panel ID even when the client marks itself as a test", async () => {
   const response = await handler(undefined, { MOA_FORCE_TEST: "false" })(request(fixture({ panel_id: null, isTest: true })));
   assert.equal(response.status, 400);
+});
+
+test("the default collector accepts the current and legacy study IDs only", async () => {
+  let calls = 0;
+  const handle = handler(async () => {
+    calls++;
+    return reply();
+  });
+  assert.equal((await handle(request(currentFixture()))).status, 200);
+  assert.equal((await handle(request(fixture()))).status, 200);
+  assert.equal((await handle(request(currentFixture({ studyId: "finance-decision-unconfigured" })))).status, 400);
+  assert.equal((await handle(request(null))).status, 400);
+  assert.equal(calls, 2);
+});
+
+test("known study IDs cannot be paired with the other experiment's schema", async () => {
+  let calls = 0;
+  const handle = handler(async () => {
+    calls++;
+    return reply();
+  });
+  for (const record of [currentFixture({ schemaVersion: 4 }), fixture({ schemaVersion: 5 }), currentFixture({ schemaVersion: 6 })]) {
+    assert.equal((await handle(request(record))).status, 400);
+  }
+  assert.equal(calls, 0);
+});
+
+test("an explicit study override preserves the single-study allowlist", async () => {
+  assert.equal((await handler(undefined, { MOA_STUDY_ID: TEST_STUDY })(request(fixture()))).status, 200);
+  assert.equal((await handler(undefined, { MOA_STUDY_ID: TEST_STUDY })(request(currentFixture()))).status, 400);
+  assert.equal((await handler(undefined, { MOA_STUDY_ID: CURRENT_TEST_STUDY })(request(currentFixture()))).status, 200);
+  assert.equal((await handler(undefined, { MOA_STUDY_ID: CURRENT_TEST_STUDY })(request(fixture()))).status, 400);
+  const configured = { MOA_STUDY_ID: "explicit-operating-study" };
+  assert.equal((await handler(undefined, configured)(request(fixture({ studyId: configured.MOA_STUDY_ID })))).status, 200);
+  assert.equal((await handler(undefined, configured)(request(currentFixture({ studyId: configured.MOA_STUDY_ID })))).status, 200);
+  assert.equal((await handler(undefined, configured)(request(currentFixture()))).status, 400);
+});
+
+test("the current profile retains piggy-bank no and a false report choice in the stored body", async () => {
+  let stored;
+  const response = await handler(async (_, options) => {
+    stored = JSON.parse(options.body).p_record;
+    return reply();
+  })(
+    request(
+      currentFixture({
+        choices: { account: "basic", loan: null, plan: null, balanceReport: false, piggyBank: "no", care: null },
+        initialChoices: { balanceReport: true },
+      })
+    )
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(Object.keys(stored.choices), ["account", "loan", "plan", "balanceReport", "piggyBank", "care"]);
+  assert.equal(stored.choices.balanceReport, false);
+  assert.equal(stored.choices.piggyBank, "no");
+  assert.equal(stored.initialChoices.balanceReport, true);
 });
