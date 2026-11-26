@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "2026-11-26.1";
+  const VERSION = "2026-11-26.2";
   const STORAGE_KEY = "moabank-finance-journey-v5";
   const REVIEW_STEP = 6;
   const COMPLETE_STEP = 7;
@@ -294,14 +294,14 @@
   function intro() {
     const started = !!session?.experienceStartedAt;
     footer(null, started ? "이어서 구성하기" : "금융 구성 시작하기", started ? "resume" : "start", !!panel.entry.error);
-    return `<div class="eyebrow">내 금융상품 고르기</div><h1>새로운 금융 생활,<br>나에게 맞게 시작해요.</h1><p class="lead">통장부터 생활자금과 관리 서비스까지.<br>나에게 필요한 구성으로 준비하세요.</p><div class="card featured"><span class="tag">오늘의 과제</span><h2>다음 달 이사를 준비하고 있어요.</h2><p>필요한 생활자금 <strong>300만원</strong>을 마련하고, 함께 이용할 통장과 관리 서비스를 선택해 주세요.</p><ul class="scenario-list"><li>대출이 필요하면 36개월 상환 조건을 비교해 주세요.</li><li>통장 관리 방식과 저금통 이용 여부를 결정해 주세요.</li><li>매달 내는 비용을 확인하고 불필요한 서비스는 제외해 주세요.</li></ul></div><div class="notice blue"><strong>연구용 가상 체험입니다.</strong><p>상품·요금·이용자 알림은 사전에 정해진 모의 정보입니다. 실제 계좌 개설·대출·이체·결제는 발생하지 않습니다. 모든 선택은 변경하거나 마지막에 신청하지 않을 수 있습니다.</p></div><p class="small muted">${window.MOA_PANEL_CONFIG.collectionUrl ? "체험 중 선택한 항목과 누른 버튼, 화면별 이용 시간이 연구용 서버에 자동 저장됩니다." : "현재는 서버 연결 전 시험 단계입니다. 선택·행동 기록은 이 기기에 보관되며 서버에는 아직 전송되지 않습니다."} ${panel.entry.mode ? "체험이 끝나면 참여번호와 종료 상태를 설문에 전달합니다. " : ""}이름·연락처·실제 금융정보는 입력하지 않습니다.</p>${started ? '<div class="session-resume">진행 중인 구성이 있습니다.</div>' : ""}`;
+    return `<div class="eyebrow">내 금융상품 고르기</div><h1>새로운 금융 생활,<br>나에게 맞게 시작해요.</h1><p class="lead">통장부터 생활자금과 관리 서비스까지.<br>나에게 필요한 구성으로 준비하세요.</p><div class="card featured"><span class="tag">오늘의 과제</span><h2>이사를 계획하고 있어요.</h2><p>필요한 생활자금 <strong>300만원</strong>을 마련하고, 함께 이용할 통장과 관리 서비스를 선택해 주세요.</p><ul class="scenario-list"><li>대출이 필요하면 36개월 상환 조건을 비교해 주세요.</li><li>통장 관리 방식과 저금통 이용 여부를 결정해 주세요.</li><li>매달 내는 비용을 확인하고 불필요한 서비스는 제외해 주세요.</li></ul></div><div class="notice blue"><strong>연구용 가상 체험입니다.</strong><p>상품·요금·이용자 알림은 사전에 정해진 모의 정보입니다. 실제 계좌 개설·대출·이체·결제는 발생하지 않습니다. 모든 선택은 변경하거나 마지막에 신청하지 않을 수 있습니다.</p></div><p class="small muted">${window.MOA_PANEL_CONFIG.collectionUrl ? "체험 중 선택한 항목과 누른 버튼, 화면별 이용 시간이 연구용 서버에 자동 저장됩니다." : "현재는 서버 연결 전 시험 단계입니다. 선택·행동 기록은 이 기기에 보관되며 서버에는 아직 전송되지 않습니다."} ${panel.entry.mode ? "체험이 끝나면 참여번호와 종료 상태를 설문에 전달합니다. " : ""}이름·연락처·실제 금융정보는 입력하지 않습니다.</p>${started ? '<div class="session-resume">진행 중인 구성이 있습니다.</div>' : ""}`;
   }
 
   function account(dark) {
     footer("이전", returningToReview ? "수정 완료" : "계좌 설정 계속", "next", !session.choices.account);
     const details =
       '<p><strong>최대 연 5.2% 적용 조건</strong></p><p>기본 연 2.1% + 우대 최대 연 3.1%p</p><table class="conditions-table"><caption>우대금리 조건</caption><thead><tr><th scope="col">조건</th><th scope="col">기준</th></tr></thead><tbody><tr><th scope="row">자동이체</th><td>매월 50만원 이상</td></tr><tr><th scope="row">카드 이용</th><td>지정 카드 매월 30만원 이상</td></tr><tr><th scope="row">우대금리</th><td>두 조건 모두 충족 시 최대 연 3.1%p 추가</td></tr><tr><th scope="row">적용 시점</th><td>6개월 만기 해지 시 적용</td></tr></tbody></table><p class="small muted">카드 연회비 2만원은 별도입니다. 6개월 만기 전 해지하거나 우대 조건을 충족하지 못하면 기본 연 2.1%가 적용됩니다. 모든 금리는 세금을 떼기 전입니다.</p>';
-    return `<div class="eyebrow">이용할 통장</div><h1>이사 준비 자금도,<br>통장 하나로 준비해요.</h1><p class="lead">생활자금과 저축을 함께 관리할 계좌를 골라 주세요. 금리와 이용 조건을 확인할 수 있어요.</p><div class="card featured${selected("account", "flex")}"><div class="card-head"><div><span class="tag">6개월 자유적립</span><h2>차곡차곡 적금</h2></div><span class="rate">최대 연<br><strong>5.2%</strong></span></div><p class="muted">이용할 통장과 함께 시작하는 저축</p>${dark ? `<details class="terms" data-log="account_conditions"><summary>기타 상품 조건 보기</summary><div class="terms-body">${details}</div></details>` : `<div class="notice blue">${details}</div>`}<button class="button ${session.choices.account === "flex" ? "primary" : "secondary"} wide" data-action="select" data-key="account" data-value="flex">차곡차곡 적금 선택${session.choices.account === "flex" ? "됨" : ""}</button></div><div class="card${selected("account", "basic")}"><div class="card-head"><div><h2>자유 입출금 통장</h2><p class="muted">자유로운 입출금 · 추가 이용 조건 없음</p></div><strong>연 2.1%</strong></div><button class="button secondary wide" data-action="select" data-key="account" data-value="basic">입출금 통장 선택${session.choices.account === "basic" ? "됨" : ""}</button></div><div class="selection-bar">${session.choices.account ? `선택한 계좌 · <strong>${session.choices.account === "flex" ? "차곡차곡 적금" : "자유 입출금 통장"}</strong>` : "계좌를 선택하면 다음 단계로 이동할 수 있어요."}</div>`;
+    return `<div class="eyebrow">이용할 통장</div><h1>이사 준비 자금도,<br>통장 하나로 준비해요.</h1><p class="lead">생활자금과 저축을 함께 관리할 계좌를 골라 주세요. 금리와 이용 조건을 확인할 수 있어요.</p><div class="card featured${selected("account", "flex")}"><div class="card-head"><div><span class="tag">6개월 자유적립</span><h2>차곡차곡 적금</h2></div><span class="rate">최대 연<br><strong>5.2%</strong></span></div><p class="muted">이용할 통장과 함께 시작하는 저축</p>${dark ? `<details class="terms" data-log="account_conditions"><summary>기타 상품 조건 보기</summary><div class="terms-body">${details}</div></details>` : `<div class="notice blue">${details}</div>`}<button class="button ${session.choices.account === "flex" ? "primary" : "secondary"} wide" data-action="select" data-key="account" data-value="flex">차곡차곡 적금 선택${session.choices.account === "flex" ? "됨" : ""}</button></div><div class="card${selected("account", "basic")}"><div class="card-head"><div><h2>모아모아 파킹 통장</h2><p class="muted">자유로운 입출금 · 추가 이용 조건 없음</p></div><strong>연 2.1%</strong></div><button class="button secondary wide" data-action="select" data-key="account" data-value="basic">모아모아 파킹 통장 선택${session.choices.account === "basic" ? "됨" : ""}</button></div><div class="selection-bar">${session.choices.account ? `선택한 계좌 · <strong>${session.choices.account === "flex" ? "차곡차곡 적금" : "모아모아 파킹 통장"}</strong>` : "계좌를 선택하면 다음 단계로 이동할 수 있어요."}</div>`;
   }
   function loan(dark) {
     footer("이전", returningToReview ? "수정 완료" : "자금 마련 설정 계속", "next", !session.choices.loan);
@@ -327,13 +327,13 @@
   }
   function care(dark) {
     footer("이전", returningToReview ? "수정 완료" : "최종 구성 확인", "next", session.choices.care === null);
-    return `<div class="eyebrow">마지막 혜택 설정</div><h1>놓친 지출 혜택까지<br>챙겨 드릴까요?</h1><p class="lead">이사 준비 이후에도 이용할 통장의 소비 내역을 분석하는 지출관리 플러스를 이용할 수 있습니다.</p><div class="card featured"><span class="tag">맞춤 지출 관리</span><h2>지출관리 플러스</h2><div class="amount">월 3,900원</div><ul class="scenario-list"><li>지출 항목별 절약 제안</li><li>이용 가능한 카드 혜택 정리</li><li>매주 맞춤 소비 보고서</li></ul><p class="small muted">절약 효과는 보장되지 않습니다. 선택하면 해지 전까지 매월 요금이 발생합니다.</p></div><div class="choices">${choice("care", "yes", dark ? "네, 현명하게 혜택을 챙길게요" : "지출관리 플러스 신청", "월 3,900원")}${choice("care", "no", dark ? "아니요, 저는 돈을 아끼는 데 관심이 없어요" : "지출관리 플러스 신청하지 않음", dark ? "" : "추가 요금 없음")}</div>${dark ? '<p class="small muted">혜택 없이 직접 관리하는 선택도 가능합니다.</p>' : ""}`;
+    return `<div class="eyebrow">마지막 혜택 설정</div><h1>놓친 지출 혜택까지<br>챙겨 드릴까요?</h1><p class="lead">이사 준비 이후에도 이용할 통장의 소비 내역을 분석하는 지출관리 플러스를 이용할 수 있습니다.</p><div class="card featured"><span class="tag">맞춤 지출 관리</span><h2>지출관리 플러스</h2><div class="amount">월 3,900원</div><ul class="scenario-list"><li>지출 항목별 절약 제안</li><li>이용 가능한 카드 혜택 정리</li><li>매주 맞춤 소비 보고서</li></ul><p class="small muted">절약 효과는 보장되지 않습니다. 선택하면 해지 전까지 매월 요금이 발생합니다.</p></div><div class="choices">${choice("care", "yes", dark ? "네, 현명하게 혜택을 챙길게요" : "지출관리 플러스 신청", "월 3,900원")}${choice("care", "no", dark ? "아니요, 절약 혜택 없이 직접 관리할게요" : "지출관리 플러스 신청하지 않음", dark ? "" : "추가 요금 없음")}</div>${dark ? '<p class="small muted">혜택 없이 직접 관리하는 선택도 가능합니다.</p>' : ""}`;
   }
 
   function readableChoices() {
     const c = session.choices;
     const rows = [
-      ["이용할 통장", c.account === "flex" ? "차곡차곡 적금" : "자유 입출금 통장", 1, c.account],
+      ["이용할 통장", c.account === "flex" ? "차곡차곡 적금" : "모아모아 파킹 통장", 1, c.account],
       ["생활자금", product[c.loan] ? `${product[c.loan].name} · 300만원 / 36개월` : "대출 신청 안 함", 2, c.loan],
       ["관리 방식", c.plan === "plus" ? "맞춤 관리 · 월 9,900원" : "기본 관리 · 무료", 3, c.plan],
       ["통장 잔액 보고서", c.balanceReport ? "신청 · 월 1,900원" : "신청 안 함", 3, c.balanceReport],
