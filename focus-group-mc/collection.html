@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#17263e" />
+    <meta name="description" content="여러 진행자의 포커스그룹 녹음을 모으고, 전사문을 검토해 문장별 엑셀로 정리하는 Focus Room 연구자료 도구." />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>자료 수집·전사 검토 | Focus Room</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./collection.css" />
+  </head>
+  <body class="collection-page">
+    <a class="skip-link" href="#reviewWorkspace">전사 검토로 이동</a>
+    <header class="collection-nav">
+      <a class="brand" href="./" aria-label="Focus Room 진행 화면"
+        ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Focus Room<small>RESEARCH COLLECTION</small></span></a
+      >
+      <nav aria-label="주요 화면">
+        <span class="collection-nav-current">자료 수집·전사 검토</span><a class="button collection-back" href="./">MC 진행 화면</a>
+      </nav>
+    </header>
+    <main class="collection-main">
+      <section class="collection-heading">
+        <div>
+          <span class="eyebrow">FROM CONVERSATION TO RESEARCH</span>
+          <h1>
+            모인 대화를,<br class="mobile-break" />
+            분석 가능한 문장으로.
+          </h1>
+          <p>여러 MC의 녹음을 모으고 전사문을 검토한 뒤, 문장별 엑셀로 정리하세요.</p>
+        </div>
+        <a
+          class="button button-outline"
+          href="https://drive.google.com/drive/folders/1VvHhAIur_CL-SJ3LOTCmO4R2JTdCZxVC"
+          target="_blank"
+          rel="noopener noreferrer"
+          >연구 자료 폴더</a
+        >
+      </section>
+
+      <ol class="collection-steps" aria-label="자료 정리 순서">
+        <li>
+          <span class="step-index">1</span>
+          <div><strong>녹음 모으기</strong><span>MC별 음성 파일을 공유 폴더에</span></div>
+          <span class="step-state step-ready">폴더 준비됨</span>
+        </li>
+        <li>
+          <span class="step-index">2</span>
+          <div><strong>전사 만들기</strong><span>원본 음성에서 전사 파일 생성</span></div>
+          <span class="step-state step-pending">자동 전사 연결 필요</span>
+        </li>
+        <li>
+          <span class="step-index">3</span>
+          <div><strong>문장 검토와 엑셀</strong><span>원문을 보존하며 수정·분류</span></div>
+          <span class="step-state">이 화면에서</span>
+        </li>
+      </ol>
+
+      <section class="collection-route" aria-labelledby="routeHeading">
+        <div class="route-heading">
+          <div class="route-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
+              <path d="M8 13h8M12 10v6" />
+            </svg>
+          </div>
+          <div>
+            <h2>모든 MC의 녹음을 한곳에</h2>
+            <p>진행 앱에서 녹음을 내려받고, 아래 ‘원본 녹음’ 폴더에 업로드하세요.</p>
+          </div>
+        </div>
+        <div class="folder-links">
+          <a href="https://drive.google.com/drive/folders/1WH5-p21VEIy2U7iCX0vTw7nRhKgiIm5P" target="_blank" rel="noopener noreferrer"
+            ><span>원본 녹음</span><small>음성 업로드</small></a
+          >
+          <a href="https://drive.google.com/drive/folders/1wFlon4A57Mrw-w9TZgcfKsZ2MAh6H8fk" target="_blank" rel="noopener noreferrer"
+            ><span>전사 파일</span><small>전사 결과 확인</small></a
+          >
+          <a href="https://drive.google.com/drive/folders/1gaKU3bZeQQszfAY2GVaaJxKw0XjzoYZI" target="_blank" rel="noopener noreferrer"
+            ><span>엑셀 결과</span><small>검토본 모으기</small></a
+          >
+        </div>
+        <details class="connection-details">
+          <summary>자동 전사 연결과 현재 저장 방식</summary>
+          <div>
+            <p>
+              자료 폴더는 준비되어 있습니다. MC의 폴더 접근 권한은 소유자가 설정해야 합니다. 폴더 업로드만으로 자동 전사가 실행되지는 않으며, 소유자가
+              별도 설정과 권한 승인을 완료해야 자동 전사를 사용할 수 있습니다.
+            </p>
+            <p>
+              이 화면은 불러온 전사 파일을 현재 브라우저에서 검토합니다. 여기서 수정하거나 내려받은 파일은 Google Drive에 자동으로 동기화되지
+              않습니다.
+            </p>
+            <a
+              id="automationGuide"
+              href="https://github.com/Rosee318/Rosee318.github.io/blob/main/focus-group-mc/automation/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >자동 전사 설정 자료 보기</a
+            >
+          </div>
+        </details>
+      </section>
+
+      <details id="audioPreparation" class="audio-preparation">
+        <summary>
+          <span><strong>긴 녹음: 전사용 파일 만들기</strong><small>원본을 보존하고, 5분 이하 WAV 파일로 준비</small></span
+          ><span class="preparation-badge">이 기기에서 처리</span>
+        </summary>
+        <div class="preparation-body">
+          <p>
+            큰 녹음은 짧은 전사용 파일로 나누어 업로드할 수 있습니다. 원본 음성은 그대로 두고, 완성된 WAV와 해당 구간의 정보 파일을 하나씩 만듭니다.
+          </p>
+          <form id="audioPreparationForm">
+            <div class="preparation-fields">
+              <label>원본 음성 파일<input id="prepareAudioFile" type="file" accept="audio/*,.webm,.m4a,.mp4,.ogg,.wav,.mp3,.flac" required /></label
+              ><label>그룹 ID<input id="prepareGroup" maxlength="80" placeholder="예: FGI-001" required /></label
+              ><label>MC ID<input id="prepareMc" maxlength="80" placeholder="예: MC-01" required /></label>
+            </div>
+            <div class="preparation-actions">
+              <p class="helper-text">파일을 만들 때마다 WAV와 정보 JSON을 내려받고, 두 파일을 원본 녹음 폴더에 함께 업로드하세요.</p>
+              <button id="prepareCancel" class="button button-quiet" type="button" hidden>작업 취소</button
+              ><button id="prepareStart" class="button button-outline" type="submit">전사용 파일 만들기</button>
+            </div>
+          </form>
+          <div id="prepareProgress" class="preparation-progress" hidden>
+            <span id="prepareProgressLabel" role="status">파일 확인 중</span><progress id="prepareProgressBar" max="1" value="0"></progress>
+          </div>
+          <div id="preparedPart" class="prepared-part" hidden></div>
+          <p id="prepareError" class="notice notice-error" role="alert" hidden></p>
+          <p class="preparation-footnote">
+            파일 생성 중 이 탭을 열어 두세요. 이 기능은 음성을 외부로 보내지 않으며, 전사나 Drive 업로드를 자동 실행하지 않습니다. 브라우저에서 변환할
+            수 없는 형식은
+            <a
+              href="https://github.com/Rosee318/Rosee318.github.io/blob/main/focus-group-mc/tools/prepare_audio.py"
+              target="_blank"
+              rel="noopener noreferrer"
+              >데스크톱 준비 도구</a
+            >를 사용할 수 있습니다.
+          </p>
+        </div>
+      </details>
+
+      <section class="import-card" aria-labelledby="importHeading">
+        <div class="import-heading">
+          <div>
+            <span class="eyebrow">TRANSCRIPT IMPORT</span>
+            <h2 id="importHeading">전사 파일 불러오기</h2>
+            <p>JSON, SRT, VTT, TXT 파일을 여러 개 함께 불러올 수 있습니다.</p>
+          </div>
+          <button class="button button-outline" id="manualButton" type="button">전사문 직접 입력</button>
+        </div>
+        <div class="import-fields">
+          <label>연구 ID<input id="importStudy" maxlength="120" placeholder="예: XR-FGI" /></label>
+          <label>그룹 ID<input id="importGroup" maxlength="80" placeholder="예: FGI-001" /></label>
+          <label>MC ID<input id="importRecorder" maxlength="80" placeholder="예: MC-01" /></label>
+          <label>원본 녹음 파일명<input id="importAudio" maxlength="240" placeholder="알고 있을 때 입력 · 여러 파일은 개별 수정" /></label>
+        </div>
+        <div
+          id="dropZone"
+          class="transcript-dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="전사 파일 선택. Enter 키를 누르거나 파일을 끌어 놓으세요."
+        >
+          <span class="drop-symbol" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3H6a2 2 0 0 0-2 2v15h16V9zM14 3v6h6M8 14h8M8 17h5" /></svg
+          ></span>
+          <div><strong>전사 파일을 놓거나 눌러서 선택하세요</strong><span>음성 파일은 위의 원본 녹음 폴더에 업로드해 주세요.</span></div>
+          <span class="drop-formats">JSON · SRT · VTT · TXT</span>
+        </div>
+        <input id="transcriptFiles" type="file" accept=".json,.srt,.vtt,.txt,application/json,text/plain,text/vtt" multiple hidden />
+        <p class="import-footnote">원본 파일은 그대로 보관하고 수정문을 별도로 기록합니다. 그룹·MC ID는 불러온 뒤에도 녹음별로 수정할 수 있습니다.</p>
+        <div id="importResult" class="import-result" role="status" hidden></div>
+      </section>
+
+      <section id="reviewWorkspace" class="review-workspace" aria-labelledby="reviewHeading" tabindex="-1">
+        <div class="review-heading">
+          <div>
+            <span class="eyebrow">SENTENCE REVIEW</span>
+            <h2 id="reviewHeading">문장별 전사 검토</h2>
+          </div>
+          <div class="review-actions">
+            <button id="backupButton" class="button button-outline" type="button" disabled>검토본 JSON 백업</button
+            ><button id="xlsxButton" class="button button-primary" type="button" disabled>전체 문장 엑셀 다운로드</button>
+          </div>
+        </div>
+        <div class="collection-stats" aria-label="현재 브라우저에 불러온 자료 현황">
+          <div>
+            <span>불러온 전사 파일</span><strong id="fileTotal">0<small>개</small></strong>
+          </div>
+          <div>
+            <span>전체 문장·구간</span><strong id="sentenceTotal">0<small>행</small></strong>
+          </div>
+          <div>
+            <span>검토 확인</span><strong id="reviewTotal">0<small>행</small></strong>
+          </div>
+          <p id="localSaveState" role="status">기기 저장 준비 중</p>
+        </div>
+        <div id="storageWarning" class="notice notice-error" role="alert" hidden></div>
+        <div class="review-layout">
+          <aside class="transcript-index" aria-label="불러온 녹음별 전사 목록">
+            <div class="index-heading"><strong>녹음별 전사</strong><span id="indexCount">0</span></div>
+            <div id="recordingList"></div>
+          </aside>
+          <div class="transcript-review">
+            <div id="reviewEmpty" class="review-empty">
+              <div class="review-empty-symbol" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="10" y="6" width="28" height="36" rx="4" />
+                  <path d="M17 16h14M17 23h14M17 30h9" />
+                </svg>
+              </div>
+              <h3>검토할 전사문을 불러와 주세요</h3>
+              <p>원문과 수정문을 나란히 확인하고,<br />여러 MC의 결과를 한 엑셀 파일로 모을 수 있습니다.</p>
+            </div>
+            <div id="reviewContent" hidden>
+              <div id="recordingDetails" class="recording-details"></div>
+              <div class="review-filters">
+                <label class="search-label"
+                  ><span class="sr-only">전사문 검색</span><input id="sentenceSearch" type="search" placeholder="원문·수정문·화자 검색" /></label
+                ><label
+                  ><span class="sr-only">검토 상태 필터</span
+                  ><select id="reviewFilter">
+                    <option value="all">모든 문장</option>
+                    <option value="미검토">미검토</option>
+                    <option value="검토 중">검토 중</option>
+                    <option value="확인">확인</option>
+                    <option value="청취 재확인">청취 재확인</option>
+                    <option value="boundary">문장 경계 확인 필요</option>
+                  </select></label
+                >
+              </div>
+              <p class="timing-explanation">
+                표시된 시각은 <strong>원본 전사 구간의 범위</strong>입니다. 한 구간에서 나눈 여러 문장에는 같은 범위가 표시되며, 문장마다의 정확한
+                시각을 의미하지 않습니다.
+              </p>
+              <div id="sentenceRows" class="sentence-rows"></div>
+              <div class="review-pagination">
+                <span id="pageLabel"></span>
+                <div>
+                  <button id="previousPage" class="button button-outline" type="button">이전</button
+                  ><button id="nextPage" class="button button-outline" type="button">다음</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="collection-footer">
+        <span>Focus Room · 연구자료 작업 공간</span>
+        <p>검토 확인은 연구자가 직접 표시합니다. 화자 라벨은 녹음 안의 구분이며 실제 참여자 신원을 보증하지 않습니다.</p>
+      </footer>
+    </main>
+    <dialog id="collectionModal" aria-labelledby="collectionModalTitle">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">FOCUS ROOM</span>
+          <h2 id="collectionModalTitle"></h2>
+        </div>
+        <button id="closeCollectionModal" class="icon-button" type="button" aria-label="창 닫기">✕</button>
+      </div>
+      <div id="collectionModalBody" class="dialog-body"></div>
+    </dialog>
+    <div id="collectionToast" class="collection-toast" role="status" aria-live="polite" hidden></div>
+    <noscript><div class="noscript">이 앱을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+    <script type="module" src="./collection.js"></script>
+  </body>
+</html>

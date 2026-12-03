@@ -7,6 +7,7 @@ const esc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const uid = () => crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const KEY = "focus-room-mc:v1";
+const DRIVE_UPLOAD_URL = "https://drive.google.com/drive/folders/1WH5-p21VEIy2U7iCX0vTw7nRhKgiIm5P";
 const ALL_QUESTIONS = GUIDE.sections.flatMap((section) => section.questions.map((question) => ({ ...question, sectionId: section.id })));
 const STATUS_LABELS = { done: "완료", covered: "앞서 다룸", na: "해당 없음", skipped: "미실시" };
 const ICONS = {
@@ -542,7 +543,7 @@ async function showLibrary(tab = "recordings") {
   const tabs = `<div class="library-tabs" role="tablist" aria-label="보관함 종류"><button class="${tab === "recordings" ? "active" : ""}" data-library-tab="recordings" role="tab" aria-selected="${tab === "recordings"}">녹음 ${recordings.length}</button><button class="${tab === "notes" ? "active" : ""}" data-library-tab="notes" role="tab" aria-selected="${tab === "notes"}">메모 ${session.notes.length}</button><button class="${tab === "sessions" ? "active" : ""}" data-library-tab="sessions" role="tab" aria-selected="${tab === "sessions"}">세션 ${state.sessions.length}</button><button class="${tab === "exports" ? "active" : ""}" data-library-tab="exports" role="tab" aria-selected="${tab === "exports"}">내보내기</button></div>`;
   let content = "";
   if (tab === "recordings")
-    content = `<p class="helper-text">${esc(session.groupId)} · 녹음은 이 기기의 브라우저에 저장됩니다. 파일로 내려받아 보관해 주세요.</p>${recordings.length ? recordings.map((r, i) => `<article class="record-card"><div class="record-meta"><span class="audio-icon">${icon("mic")}</span><div><h3>녹음 ${i + 1}${r.id === recorder.currentRecordingId ? " · 녹음 진행 중" : r.status === "interrupted" ? " · 중단된 녹음" : ""}</h3><p>${formatDate(r.createdAt)} · ${clock(r.duration)} · ${bytes(r.size || 0)} · ${esc((r.extension || "audio").toUpperCase())}</p></div></div>${r.needsDownload || r.persisted === false ? '<p class="notice notice-error">기기에 저장하지 못한 녹음입니다. 이 탭을 닫기 전에 다운로드하세요.</p>' : r.status === "interrupted" ? '<p class="notice notice-warning">마지막 저장 구간까지 복구한 녹음입니다. 전체 내용이 남았는지 재생하여 확인해 주세요.</p>' : ""}<div class="action-row"><button class="button button-outline" data-play-record="${esc(r.id)}" ${activeRecording() ? "disabled" : ""}>재생</button><button class="button button-primary" data-download-record="${esc(r.id)}" ${r.id === recorder.currentRecordingId ? "disabled" : ""}>${icon("download")}다운로드</button><button class="text-button danger-text" data-delete-record="${esc(r.id)}" ${r.id === recorder.currentRecordingId ? "disabled" : ""}>삭제</button></div><div id="audio-${esc(r.id)}"></div></article>`).join("") : `<div class="empty-state"><div class="empty-icon">${icon("mic")}</div><h3>저장된 녹음이 없습니다</h3><p>하단 ‘녹음 시작’으로 첫 녹음을 남겨 보세요.</p></div>`}`;
+    content = `<p class="helper-text">${esc(session.groupId)} · 녹음은 이 기기의 브라우저에 저장됩니다. 파일로 내려받아 보관해 주세요.</p>${recordings.length ? recordings.map((r, i) => `<article class="record-card"><div class="record-meta"><span class="audio-icon">${icon("mic")}</span><div><h3>녹음 ${i + 1}${r.id === recorder.currentRecordingId ? " · 녹음 진행 중" : r.status === "interrupted" ? " · 중단된 녹음" : ""}</h3><p>${formatDate(r.createdAt)} · ${clock(r.duration)} · ${bytes(r.size || 0)} · ${esc((r.extension || "audio").toUpperCase())}</p></div></div>${r.needsDownload || r.persisted === false ? '<p class="notice notice-error">기기에 저장하지 못한 녹음입니다. 이 탭을 닫기 전에 다운로드하세요.</p>' : r.status === "interrupted" ? '<p class="notice notice-warning">마지막 저장 구간까지 복구한 녹음입니다. 전체 내용이 남았는지 재생하여 확인해 주세요.</p>' : ""}<div class="action-row"><button class="button button-outline" data-play-record="${esc(r.id)}" ${activeRecording() ? "disabled" : ""}>재생</button><button class="button button-primary" data-download-record="${esc(r.id)}" ${r.id === recorder.currentRecordingId ? "disabled" : ""}>${icon("download")}다운로드</button><button class="button button-outline" data-prepare-upload="${esc(r.id)}" ${activeRecording() ? "disabled" : ""}>Drive 제출 준비</button><button class="text-button danger-text" data-delete-record="${esc(r.id)}" ${r.id === recorder.currentRecordingId ? "disabled" : ""}>삭제</button></div><div id="audio-${esc(r.id)}"></div></article>`).join("") : `<div class="empty-state"><div class="empty-icon">${icon("mic")}</div><h3>저장된 녹음이 없습니다</h3><p>하단 ‘녹음 시작’으로 첫 녹음을 남겨 보세요.</p></div>`}`;
   if (tab === "notes")
     content = `<p class="helper-text">녹음 시간 버튼을 누르면 연결된 녹음의 해당 시점을 재생합니다.</p>${
       session.notes.length
@@ -611,15 +612,47 @@ async function downloadRecording(id) {
       r = recordings.find((r) => r.id === id);
     const blob = await recorder.getRecordingBlob(id);
     if (!blob?.size) throw new Error("녹음 파일이 비어 있거나 찾을 수 없습니다.");
-    download(
-      blob,
-      `${safeFilename(session.groupId)}_${new Date(r?.createdAt || Date.now()).toISOString().replace(/[:.]/g, "-")}.${r?.extension || recordingExtension(blob.type)}`
-    );
+    download(blob, recordingFilename(r, blob));
     unsafeAudio.delete(id);
     renderAudioWarning();
   } catch (error) {
     notify(error.message, true);
   }
+}
+function recordingFilename(recording, blob) {
+  const stamp = new Date(recording?.createdAt || Date.now()).toISOString().replace(/[:.]/g, "-");
+  return `${safeFilename(session.groupId)}_${safeFilename(session.facilitator || "MC")}_${stamp}_${safeFilename(recording?.id || "audio").slice(0, 8)}.${recording?.extension || recordingExtension(blob?.type)}`;
+}
+async function showDriveUpload(id) {
+  if (activeRecording()) {
+    notify("녹음을 종료하고 저장을 마친 뒤 제출을 준비해 주세요.");
+    return;
+  }
+  const recording = (await sessionRecordings()).find((item) => item.id === id);
+  if (!recording) return notify("이 기기에서 녹음을 찾을 수 없습니다.", true);
+  const name = recordingFilename(recording);
+  openModal(
+    "Drive에 녹음 모으기",
+    `<p class="dialog-intro">녹음과 정보 파일을 내려받아 같은 업로드 폴더에 넣어 주세요. 이 버튼은 파일을 서버로 자동 전송하지 않습니다.</p><div class="support-card"><strong>${esc(name)}</strong><p>${esc(session.groupId)} · 진행자 ${esc(session.facilitator || "미입력")} · ${bytes(recording.size)} · ${clock(recording.duration)}</p></div>${recording.size > 25000000 ? '<p class="notice notice-warning">이 파일은 전사 서비스의 25 MB 제한을 넘습니다. 원본은 보관하고, 설정 안내의 분할 도구로 완전한 음성 파일을 나눈 뒤 업로드하세요.</p>' : '<p class="notice">Drive 업로드 완료 후 폴더에 파일이 나타나는지 확인하세요. 폴더 접근 권한과 자동 전사 연결이 각각 필요합니다.</p>'}<div class="action-row"><button class="button button-primary" data-download-record="${esc(id)}">녹음 다운로드</button><button class="button button-outline" data-download-metadata="${esc(id)}">정보 파일 다운로드</button><a class="button button-outline" href="${DRIVE_UPLOAD_URL}" target="_blank" rel="noopener noreferrer">업로드 폴더 열기</a></div><p class="helper-text">정보 파일에는 그룹·진행자·세션·녹음 식별자만 포함됩니다. 참여자 이름과 현장 메모는 포함하지 않습니다.</p><a href="./collection.html" target="_blank" rel="noopener noreferrer">전사·엑셀 작업실 열기</a>`,
+    "GOOGLE DRIVE COLLECTION"
+  );
+}
+async function downloadRecordingMetadata(id) {
+  const recording = (await sessionRecordings()).find((item) => item.id === id);
+  if (!recording) return notify("녹음 정보를 찾을 수 없습니다.", true);
+  const filename = recordingFilename(recording);
+  const metadata = {
+    schema: "focus-room-recording-metadata/v1",
+    groupId: session.groupId,
+    mcId: session.facilitator || "",
+    sessionId: session.id,
+    recordingId: id,
+    filename,
+    createdAt: recording.createdAt,
+    duration: recording.duration,
+    mimeType: recording.mimeType,
+  };
+  download(new Blob([JSON.stringify(metadata, null, 2)], { type: "application/json" }), filename.replace(/\.[^.]+$/, "") + ".metadata.json");
 }
 function showFinish() {
   openModal(
@@ -870,6 +903,8 @@ document.addEventListener("click", async (event) => {
   }
   if (el.dataset.export) await exports(el.dataset.export);
   if (el.dataset.downloadRecord) await downloadRecording(el.dataset.downloadRecord);
+  if (el.dataset.prepareUpload) await showDriveUpload(el.dataset.prepareUpload);
+  if (el.dataset.downloadMetadata) await downloadRecordingMetadata(el.dataset.downloadMetadata);
   if (el.dataset.playRecord) await playRecording(el.dataset.playRecord, 0, document.getElementById("audio-" + el.dataset.playRecord));
   if (el.dataset.playNote) {
     const n = session.notes.find((n) => n.id === el.dataset.playNote);

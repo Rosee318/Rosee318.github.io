@@ -1,0 +1,7 @@
+Mediabunny 1.66.5
+Copyright (c) 2026-present Vanilagy and contributors.
+License: Mozilla Public License 2.0 (see mediabunny-LICENSE.txt).
+Vendored unchanged from npm package mediabunny@1.66.5.
+Source: https://github.com/Vanilagy/mediabunny/tree/v1.66.5
+Package: https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz
+Package integrity: sha512-g2H+TdA0cKszM4ZKae9JszxWKLUpmte1Je/F9TY5Et0uO9a6k82V7HGrI3X9RT6ILFOK3Vi2nB9SjifWn5yyPw==
