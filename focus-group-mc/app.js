@@ -1202,10 +1202,16 @@ setInterval(() => {
     persist(true);
   }
 }, 1000);
-canEdit = await claimWorkspace();
-appReady = true;
-renderAll();
-if (!canEdit) {
-  readOnlyNotice();
-} else if (!storageHealthy) notify("기기 저장 데이터를 읽지 못했습니다. 브라우저 저장 권한을 확인해 주세요.", true);
-else persist(true);
+// Keep initialization inside an async function for the host site's JS minifier.
+async function initializeWorkspace() {
+  canEdit = await claimWorkspace();
+  appReady = true;
+  renderAll();
+  if (!canEdit) {
+    readOnlyNotice();
+  } else if (!storageHealthy) notify("기기 저장 데이터를 읽지 못했습니다. 브라우저 저장 권한을 확인해 주세요.", true);
+  else persist(true);
+}
+initializeWorkspace().catch(() => {
+  notify("앱을 시작하지 못했습니다. 페이지를 새로고침하거나 다른 브라우저에서 다시 열어 주세요.", true);
+});
