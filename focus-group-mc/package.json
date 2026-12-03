@@ -1,0 +1,9 @@
+{
+  "name": "focus-room-mc",
+  "private": true,
+  "type": "module",
+  "description": "Local-first focus group moderator workspace",
+  "scripts": {
+    "check": "node --check app.js && node --check guide.js && node --check recorder.js"
+  }
+}

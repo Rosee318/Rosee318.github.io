@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17263e">
+  <meta name="description" content="포커스그룹 MC를 위한 질문 가이드, 세션 타이머, 녹음과 현장 메모. 가상 면접 연구 P-06 가이드 기반.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Focus Room | 포커스그룹 MC</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#questionPanel">질문으로 이동</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="세션 진행 순서">
+      <a class="brand" href="./" aria-label="Focus Room 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Focus Room<small>MODERATOR WORKSPACE</small></span></a>
+      <div class="sidebar-study"><span class="sidebar-eyebrow">진행 가이드</span><h2>가상면접<br>경험 탐색</h2><p>P-06 · 반구조화 FGI</p></div>
+      <div class="nav-heading"><span>진행 순서</span><span>75분</span></div>
+      <nav id="phaseNav" aria-label="A부터 G까지 진행 단계"></nav>
+      <div class="sidebar-progress"><div><span>질문 진행</span><strong id="sideProgress">0 / 31</strong></div><div class="progress-track"><span id="sideProgressBar"></span></div><small>각 구간을 눌러 자유롭게 이동하세요.</small></div>
+      <div class="sidebar-bottom"><button id="helpButton" class="sidebar-link" type="button">진행자 도움말</button><a href="https://docs.google.com/document/d/1Vj9QqDRZcZFNfv47G_JmjhKixKRaHku-o1V679a5E5A/edit?tab=t.nz768le473u8" target="_blank" rel="noopener noreferrer">원본 진행 가이드</a><span class="local-note">기록은 현재 기기에 저장됩니다</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb"><button class="icon-button mobile-menu" id="menuButton" aria-label="진행 순서 열기" type="button">☰</button><span>연구 워크스페이스</span><span class="crumb-divider">/</span><strong id="headerGroup">FGI-001</strong></div><div class="top-actions"><span class="save-state" id="saveState" role="status">기기 저장 준비됨</span><button class="button button-quiet" id="libraryButton" type="button">기록 보관함</button><button class="button button-outline" id="setupButton" type="button">세션 설정</button></div></header>
+      <main class="main-content" id="mainContent">
+        <div class="page-heading"><div><div class="eyebrow">LET THE CONVERSATION FLOW</div><h1>대화에 집중하세요.</h1><p>질문과 기록은 이곳에서, 이야기는 참여자에게서.</p></div><button class="button button-outline focus-button" id="focusButton" type="button" aria-pressed="false">질문 크게 보기</button></div>
+        <section class="session-strip" aria-label="현재 세션 현황"><div class="session-identity"><span class="label">현재 세션</span><strong id="sessionName">가상면접 경험 탐색</strong><span id="sessionPeople" class="muted">참여자 ID를 등록해 주세요</span></div><div class="session-time"><span class="label">전체 진행 시간</span><div><strong id="sessionClock">00:00</strong><span class="muted">/ 75:00</span><button class="icon-button timer-control" id="timerToggle" aria-label="세션 타이머 시작" type="button"></button></div><small id="timerStatus">시작 대기</small></div><div class="session-counter"><span class="label">질문 기록</span><strong><span id="questionCount">0</span><small> / 31</small></strong><span id="progressSummary" class="muted">완료 0 · 미실시 0</span></div></section>
+        <div class="work-grid"><div class="question-column"><section id="questionPanel" class="question-panel" aria-label="진행 질문" tabindex="-1"></section><section id="phaseSupport" class="phase-support" aria-label="진행 보조 자료"></section></div><aside class="notes-panel" aria-label="현장 메모"><div class="panel-title"><div><span class="eyebrow">FIELD NOTES</span><h2>대화의 순간을 기록</h2></div><span class="count-pill" id="noteCount">0</span></div><form id="noteForm"><div class="note-context" id="noteContext">A1에 메모 연결</div><label for="noteText" class="sr-only">현장 메모</label><textarea id="noteText" rows="4" placeholder="핵심 발언이나 발견을 적어 주세요. 입력을 시작한 시점의 질문과 녹음 위치가 함께 남습니다."></textarea><div class="form-row"><label>참여자<select id="noteParticipant"><option value="">선택 안 함</option></select></label><label>발언 생성 방식<select id="noteGeneration"></select></label></div><label class="form-label">근거 유형<select id="noteEvidence"></select></label><div class="note-actions"><button class="button button-outline" id="bookmarkButton" type="button">중요 지점 표시</button><button class="button button-primary" type="submit">메모 저장</button></div></form><div class="notes-divider"><span>최근 기록</span><button class="text-button" id="allNotesButton" type="button">전체 보기</button></div><div id="recentNotes" class="recent-notes"></div><div class="note-privacy">메모와 녹음은 이 브라우저에 보관됩니다.<br>세션이 끝나면 파일로 내려받아 주세요.</div></aside></div>
+      </main>
+    </div>
+  </div>
+  <section id="audioWarning" class="audio-warning" role="alert" hidden><span></span><button id="audioWarningButton" class="button button-danger" type="button">녹음 다운로드</button></section>
+  <section class="recorder-bar" aria-label="녹음 컨트롤"><div class="recorder-identity"><span class="mic-badge" id="micBadge" aria-hidden="true"></span><div><strong id="recordingStatus">녹음 준비</strong><span id="recordingHint">질문을 넘겨도 녹음은 계속됩니다</span></div></div><div class="recording-visual"><div class="waveform" id="waveform" aria-hidden="true"></div><span class="record-clock" id="recordClock">00:00</span></div><div class="recorder-actions"><button class="button button-quiet" id="micTestButton" type="button">마이크 확인</button><button class="button button-outline" id="recordPauseButton" type="button" hidden>일시정지</button><button class="button button-danger" id="recordButton" type="button">녹음 시작</button></div></section>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="dialog-heading"><div><span class="eyebrow" id="modalEyebrow">FOCUS ROOM</span><h2 id="modalTitle"></h2></div><button class="icon-button" id="closeModal" type="button" aria-label="창 닫기">✕</button></div><div id="modalBody" class="dialog-body"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">이 앱을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
