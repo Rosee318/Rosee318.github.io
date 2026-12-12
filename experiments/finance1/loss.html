@@ -1,0 +1,2334 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>모아은행 · 금액 차이 계산</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="
+    />
+    <style>
+      :root {
+        --blue: #255ce7;
+        --ink: #12243f;
+        --muted: #57677f;
+        --line: #e4e9f1;
+        --paper: #f3f6fb;
+        --theme: var(--blue);
+        --tint: #eff5ff;
+        font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        letter-spacing: -0.028em;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      body {
+        line-height: 1.54;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      input,
+      button,
+      a,
+      textarea {
+        font: inherit;
+        color: inherit;
+        letter-spacing: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background 0.16s,
+          color 0.16s,
+          box-shadow 0.16s,
+          border-color 0.16s;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        background: none;
+        padding: 0;
+        font-weight: 650;
+      }
+      button:active,
+      a:active {
+        filter: brightness(0.96);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #7aaaff;
+        outline-offset: 3px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      svg {
+        flex: none;
+        display: block;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.046em;
+        line-height: 1.35;
+      }
+      .themeB {
+        --theme: #087b69;
+        --tint: #e6f8f3;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        font-size: 1.32rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: #102240;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      .primary,
+      .secondary,
+      .outline,
+      .plain {
+        padding: 12px 19px;
+        font-weight: 700;
+        border-radius: 13px;
+        line-height: 1.4;
+        min-height: 50px;
+      }
+      .primary {
+        background: var(--theme);
+        color: white;
+      }
+      .primary:hover {
+        filter: brightness(0.93);
+      }
+      .full {
+        width: 100%;
+      }
+      .secondary {
+        background: #eff3f8;
+        color: #3e5066;
+      }
+      .outline {
+        background: white;
+        border: 1px solid #cfd8e7;
+        color: #1b3356;
+      }
+      .secondary:hover,
+      .outline:hover {
+        background: #edf3fb;
+      }
+      .plain {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      dialog {
+        color: var(--ink);
+        border: 0;
+        width: min(calc(100% - 32px), 445px);
+        max-height: 85dvh;
+        padding: 0;
+        border-radius: 24px;
+        box-shadow: 0 25px 90px #0c1b3733;
+      }
+      dialog::backdrop {
+        background: #0b1e4166;
+        backdrop-filter: blur(3px);
+      }
+      .modalbody {
+        padding: 28px;
+        position: relative;
+      }
+      .modalbody h2 {
+        font-size: 1.32rem;
+        padding-right: 25px;
+      }
+      .modalbody h3 {
+        font-size: 1rem;
+        margin-top: 20px;
+      }
+      .modalbody p {
+        margin: 9px 0 22px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+      .modalbody .close {
+        position: absolute;
+        right: 15px;
+        top: 18px;
+        color: #5c6a7b;
+        width: 38px;
+        height: 38px;
+      }
+      .modalbody textarea {
+        resize: none;
+        width: 100%;
+        margin: 0 0 12px;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: 1px solid #cdd7e4;
+      }
+      #toast {
+        position: fixed;
+        z-index: 200;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142a49;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 14px 20px;
+        box-shadow: 0 4px 16px #15213c25;
+        max-width: 92%;
+        width: max-content;
+      }
+      .mini {
+        font-size: 0.88rem !important;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      @media (max-width: 400px) {
+        .modalbody {
+          padding: 24px 20px;
+        }
+        .twocol button {
+          padding: 12px 8px;
+        }
+        .brand {
+          font-size: 1.17rem;
+        }
+        .brand svg {
+          height: 29px;
+          width: 29px;
+        }
+      }
+
+      body {
+        --pad: clamp(18px, 5.5vw, 28px);
+        min-height: 100dvh;
+        background: #eef3fa;
+      }
+      .device {
+        max-width: 490px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: auto;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 42px #22365c09;
+      }
+      .mobilehead,
+      .right-head,
+      .progress > div:first-child,
+      .bottom,
+      .pair,
+      .rline,
+      .total,
+      .fee-row,
+      .service-title,
+      summary,
+      .mission-art,
+      .mini-result > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mobilehead {
+        padding: env(safe-area-inset-top) var(--pad) 0;
+        min-height: calc(70px + env(safe-area-inset-top));
+        border-bottom: 1px solid #edf0f6;
+      }
+      .mobilehead .brand {
+        font-size: 1.24rem;
+      }
+      .mobilehead .brand svg {
+        height: 29px;
+        width: 29px;
+      }
+      .right-head {
+        gap: 10px;
+      }
+      .chip {
+        font-size: 0.81rem;
+        font-weight: 650;
+        color: #176854;
+        background: #e7f6f0;
+        padding: 5px 10px;
+        border-radius: 20px;
+      }
+      .stop {
+        width: 32px;
+        height: 38px;
+        margin-right: -6px;
+        color: var(--muted);
+      }
+      .previewback {
+        position: fixed;
+        left: calc(50% - 388px);
+        top: 25px;
+        color: #3f516e;
+        font-weight: 650;
+        font-size: 0.92rem;
+        padding: 10px;
+        border: 1px solid #dae2ee;
+        border-radius: 11px;
+        background: white;
+      }
+      .progress {
+        padding: 19px var(--pad) 0;
+      }
+      .progress > div:first-child {
+        font-size: 0.92rem;
+        font-weight: 620;
+        color: var(--muted);
+      }
+      .progress strong {
+        color: var(--theme);
+      }
+      .track,
+      .goal-track {
+        height: 5px;
+        margin-top: 10px;
+        border-radius: 5px;
+        background: #ebeff6;
+        overflow: hidden;
+      }
+      .track div,
+      .goal-track i {
+        display: block;
+        background: var(--theme);
+        height: 100%;
+        border-radius: 5px;
+      }
+      .phonebody {
+        padding: 26px var(--pad) 24px;
+        flex: 1;
+      }
+      .phonebody h1 {
+        font-size: clamp(1.55rem, 6.6vw, 1.82rem);
+        font-weight: 780;
+        line-height: 1.37;
+        letter-spacing: -0.05em;
+      }
+      .sub,
+      .intro-task p {
+        color: #526379;
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-top: 10px;
+      }
+      .mission-label {
+        color: var(--theme);
+        font-size: 0.97rem;
+        font-weight: 740;
+        margin-bottom: 10px;
+      }
+      .step0 {
+        padding-top: 34px;
+      }
+      .step0 h1 {
+        font-size: clamp(1.6rem, 7vw, 1.97rem);
+      }
+      .mission-art {
+        margin: 25px 0 28px;
+        background: linear-gradient(116deg, #edf4ff, #dbe9ff);
+        border-radius: 21px;
+        padding: 22px 0 22px 23px;
+        position: relative;
+        min-height: 166px;
+      }
+      .themeB .mission-art {
+        background: linear-gradient(116deg, #ebf9f5, #d9f5ee);
+      }
+      .mission-art span {
+        display: block;
+        color: #435576;
+        font-size: 0.94rem;
+        font-weight: 610;
+      }
+      .mission-art strong {
+        display: block;
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        line-height: 1.3;
+        margin: 6px 0 14px;
+        letter-spacing: -0.055em;
+      }
+      .mission-art small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #344f74;
+        font-size: 0.9rem;
+        font-weight: 580;
+      }
+      .mission-art img {
+        width: 46%;
+        height: 95%;
+        position: absolute;
+        right: 2%;
+        bottom: 2%;
+        object-fit: contain;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      .intro-task p {
+        margin: 8px 0 22px;
+        color: #364a64;
+      }
+      .notice {
+        padding: 17px 18px;
+        background: #f5f7fa;
+        border-radius: 16px;
+      }
+      .notice div {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+      .notice p,
+      .signal,
+      .outcomes p,
+      .mini-result p,
+      .service p,
+      .export p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.62;
+        margin-top: 7px;
+      }
+      .debrief {
+        margin: 22px 0;
+      }
+      .debrief p {
+        font-size: 0.99rem;
+        margin-top: 12px;
+      }
+      .bottom {
+        position: sticky;
+        bottom: 0;
+        padding: 13px var(--pad) max(19px, env(safe-area-inset-bottom));
+        background: #fff;
+        gap: 10px;
+        box-shadow: 0 -10px 18px #ffffffed;
+        z-index: 1;
+      }
+      .bottom button {
+        min-height: 55px;
+        font-size: 1.06rem;
+      }
+      .bottom .primary {
+        flex: 1;
+      }
+      .bottom .secondary:not(.full) {
+        min-width: 24%;
+      }
+      .equal {
+        flex: 1;
+      }
+      .choices {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .choice {
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 89px;
+        border: 1.5px solid #d5dde9;
+        border-radius: 17px;
+        padding: 17px 16px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .choice:has(:focus-visible) {
+        outline: 3px solid #87a8ef;
+        outline-offset: 3px;
+      }
+      .words {
+        flex: 1;
+        display: grid;
+        gap: 3px;
+      }
+      .words strong {
+        font-size: 1.11rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .words span,
+      .words small {
+        color: #53657e;
+        font-size: 0.925rem;
+        line-height: 1.55;
+      }
+      .words small {
+        font-weight: 620;
+        color: #364967;
+        margin-top: 1px;
+      }
+      .choiceicon {
+        border-radius: 13px;
+        background: var(--tint);
+        color: var(--theme);
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .radio {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border: 1.7px solid #bac6d6;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .picked {
+        background: var(--tint);
+        border-color: var(--theme);
+        box-shadow: inset 0 0 0 0.6px var(--theme);
+      }
+      .picked .choiceicon {
+        background: white;
+      }
+      .picked .radio {
+        border: 6px solid var(--theme);
+      }
+      .signal {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        margin-top: 20px;
+      }
+      .signal svg {
+        margin-top: 3px;
+      }
+      .warn {
+        color: #ae381f;
+        font-weight: 630;
+        margin-top: 15px;
+        font-size: 0.96rem;
+      }
+      .mini-result,
+      .outcomes,
+      .bill {
+        border-radius: 17px;
+        background: #f2f6fb;
+        padding: 17px 19px;
+        margin-top: 19px;
+      }
+      .mini-result strong {
+        font-size: 1.15rem;
+      }
+      .mini-result span {
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+      .mini-result .goal-track {
+        height: 7px;
+        background: #dfe6ef;
+        margin-top: 12px;
+      }
+      .service {
+        border-radius: 18px;
+        border: 1px solid #d9e2ee;
+        margin: 24px 0 16px;
+        overflow: hidden;
+      }
+      .service-title {
+        gap: 13px;
+        justify-content: flex-start;
+        padding: 20px 17px;
+      }
+      .service-title strong {
+        font-size: 1.14rem;
+      }
+      .service p {
+        margin-top: 3px;
+      }
+      details {
+        background: #f7f9fc;
+      }
+      summary {
+        padding: 15px 18px;
+        list-style: none;
+        font-size: 0.97rem;
+        font-weight: 650;
+        color: #344b69;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .fee-row {
+        font-size: 0.93rem;
+        padding: 0 18px 5px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      details p {
+        padding: 0 18px 17px;
+      }
+      .report {
+        margin-top: 17px;
+      }
+      .report .choice {
+        min-height: 66px;
+        padding: 15px 16px;
+      }
+      .report .words strong {
+        font-size: 1rem;
+        font-weight: 630;
+      }
+      .review-list {
+        margin-top: 18px;
+      }
+      .rline {
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .rline span,
+      .pair span {
+        font-size: 0.94rem;
+        color: #546680;
+        white-space: nowrap;
+      }
+      .rline strong {
+        flex: 1;
+        text-align: right;
+        font-size: 0.97rem;
+        font-weight: 640;
+      }
+      .edit {
+        font-size: 0.875rem;
+        color: var(--theme);
+        padding: 4px 6px;
+        min-height: 32px;
+        white-space: nowrap;
+      }
+      .pair,
+      .total {
+        gap: 8px;
+        padding: 4px 0;
+      }
+      .total {
+        padding: 0 0 12px;
+        border-bottom: 1px solid #dbe4ef;
+        margin-bottom: 8px;
+        font-weight: 670;
+      }
+      .total b {
+        font-size: 1.27rem;
+        letter-spacing: -0.045em;
+      }
+      .pair b {
+        font-size: 0.95rem;
+        font-weight: 650;
+        text-align: right;
+      }
+      .outcomes .result-head {
+        margin-bottom: 7px;
+      }
+      .outcomes p {
+        margin-top: 9px;
+        padding-top: 10px;
+        border-top: 1px solid #dce4ef;
+      }
+      .bill + .mini {
+        margin-top: 10px;
+      }
+      .intention {
+        margin-top: 23px;
+      }
+      legend {
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.55;
+        padding: 0;
+      }
+      .intention > div {
+        display: flex;
+        gap: 7px;
+        margin-top: 13px;
+      }
+      .intention button {
+        flex: 1.1;
+        padding: 10px 3px;
+        font-size: 0.92rem;
+        min-height: 50px;
+        white-space: nowrap;
+      }
+      .intention button:nth-child(2) {
+        flex: 0.91;
+      }
+      .intention button:last-child {
+        flex: 1.35;
+      }
+      .done {
+        color: var(--theme);
+        margin: 8px 0 18px;
+      }
+      .export .twocol {
+        margin-top: 16px;
+      }
+      .export .plain {
+        margin-top: 5px;
+      }
+      @media (max-width: 810px) {
+        .previewback {
+          position: static;
+          display: flex;
+          border: 0;
+          border-radius: 0;
+          max-width: 490px;
+          margin: auto;
+          padding: 14px;
+          min-height: 50px;
+          border-top: 1px solid var(--line);
+        }
+      }
+      @media (min-width: 560px) {
+        .device {
+          margin: 22px auto;
+          min-height: calc(100dvh - 44px);
+          border-radius: 26px;
+        }
+        .bottom {
+          border-radius: 0 0 26px 26px;
+        }
+      }
+      @media (max-width: 559px) {
+        body {
+          background: white;
+        }
+      }
+      @media (max-width: 389px) {
+        .mobilehead {
+          min-height: 60px;
+        }
+        .step0 {
+          padding-top: 23px;
+        }
+        .choice {
+          gap: 10px;
+          padding: 15px 12px;
+        }
+        .choiceicon {
+          width: 36px;
+          height: 36px;
+        }
+        .mission-art {
+          padding-left: 16px;
+          min-height: 145px;
+        }
+        .mission-art img {
+          width: 42%;
+        }
+        .phonebody {
+          padding-top: 22px;
+        }
+        .report .choice {
+          min-height: 74px;
+        }
+        .words strong {
+          font-size: 1.03rem;
+        }
+        .report .words strong {
+          font-size: 0.96rem;
+        }
+        .rline span,
+        .rline strong,
+        .pair b,
+        .pair span {
+          font-size: 0.89rem;
+        }
+        .rline {
+          gap: 6px;
+        }
+        .bill,
+        .outcomes {
+          padding: 15px 13px;
+        }
+        .intention button {
+          font-size: 0.875rem;
+          letter-spacing: -0.04em;
+        }
+        .bottom button {
+          font-size: 0.99rem;
+          min-height: 50px;
+        }
+      }
+      @media (max-width: 345px) {
+        .mission-art small {
+          font-size: 0.8rem;
+        }
+        .report .choice {
+          min-height: 80px;
+        }
+        .intention > div {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .choiceicon {
+          display: none;
+        }
+        .bottom button {
+          padding: 10px 8px;
+        }
+        .mobilehead .brand {
+          font-size: 1.12rem;
+        }
+        .right-head {
+          gap: 4px;
+        }
+      }
+
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 21px 0 12px;
+      }
+      .plans .choice {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+        padding: 17px 14px 14px;
+        gap: 2px;
+        min-width: 0;
+      }
+      .plans .radio {
+        position: absolute;
+        top: 17px;
+        right: 13px;
+        width: 19px;
+        height: 19px;
+      }
+      .plans .choice strong {
+        font-size: 1.06rem;
+        margin-right: 21px;
+      }
+      .plans span,
+      .plans small {
+        font-size: 0.9rem;
+        color: #4a617f;
+        line-height: 1.55;
+      }
+      .plans b {
+        font-size: 1.01rem;
+        margin-top: 18px;
+        letter-spacing: -0.045em;
+      }
+      .plans .equiv {
+        min-height: 1.56em;
+        font-size: 0.88rem;
+      }
+      .terms {
+        background: #f4f7fb;
+        padding: 14px 15px;
+        border-radius: 13px;
+        min-height: 96px;
+        display: flex;
+        align-items: center;
+      }
+      .terms p {
+        font-size: 0.96rem;
+        line-height: 1.58;
+        color: #293e5b;
+      }
+      .terms.subdued p {
+        font-size: 0.81rem;
+        color: #818da1;
+      }
+      .continue {
+        margin-top: 23px;
+      }
+      .continue .choice {
+        min-height: 60px;
+        padding: 14px 16px;
+        justify-content: space-between;
+      }
+      .continue .twocol {
+        margin-top: 14px;
+      }
+      .locked {
+        padding: 44px 0;
+        margin: 28px 0;
+        border-radius: 18px;
+        background: var(--tint);
+        text-align: center;
+      }
+      .locked svg {
+        margin: 0 auto 15px;
+        color: var(--theme);
+      }
+      .locked p {
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .receipt-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 650;
+        color: var(--theme);
+        margin-bottom: 12px;
+      }
+      .costHistory {
+        padding: 15px 18px;
+        border-radius: 15px;
+        margin: 20px 0 27px;
+        background: var(--tint);
+      }
+      .costHistory b {
+        font-size: 1.04rem;
+      }
+      .receipt-title {
+        font-size: 1.12rem;
+      }
+      .receipt-title + .review-list {
+        margin-top: 3px;
+      }
+      .fee-detail {
+        font-size: 0.92rem;
+        margin: 0 0 12px;
+        color: #405672;
+      }
+      .intention .mini {
+        margin: 9px 0;
+      }
+      .scalehint {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--theme);
+        font-weight: 650;
+        font-size: 0.9rem;
+        padding: 13px;
+        margin: 21px 0 22px;
+        background: var(--tint);
+        border-radius: 12px;
+      }
+      .scale {
+        padding-bottom: 24px;
+      }
+      .scale legend {
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+      .scale > div {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 9px;
+        margin-top: 11px;
+      }
+      .scale label {
+        cursor: pointer;
+        position: relative;
+      }
+      .scale input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      .scale label span {
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        min-height: 46px;
+        border: 1.5px solid #cfd8e7;
+        font-weight: 630;
+      }
+      .scale input:checked + span {
+        background: var(--theme);
+        color: white;
+        border-color: var(--theme);
+      }
+      .scale input:focus-visible + span {
+        outline: 3px solid #84b3fa;
+        outline-offset: 2px;
+      }
+      @media (max-width: 389px) {
+        .plans .choice {
+          padding: 15px 11px 12px;
+        }
+        .plans .choice strong,
+        .plans b {
+          font-size: 0.95rem;
+        }
+        .plans .radio {
+          right: 10px;
+          top: 17px;
+          width: 17px;
+          height: 17px;
+        }
+        .plans small,
+        .plans span,
+        .plans .equiv {
+          font-size: 0.85rem;
+        }
+        .terms {
+          min-height: 111px;
+        }
+        .intention > div {
+          gap: 4px;
+        }
+      }
+      @media (max-width: 345px) {
+        .plans {
+          gap: 7px;
+        }
+        .plans b {
+          font-size: 0.88rem;
+        }
+        .plans .choice {
+          padding: 13px 8px;
+        }
+        .plans .radio {
+          right: 8px;
+          top: 15px;
+        }
+        .scalehint {
+          font-size: 0.82rem;
+          padding: 11px 7px;
+        }
+        .scale > div {
+          gap: 6px;
+        }
+      }
+
+      /* Report choice on step five */
+      .step5 h1 {
+        font-size: clamp(1.39rem, 5.95vw, 1.67rem);
+      }
+      .step5 fieldset {
+        min-width: 0;
+      }
+      .trialCost,
+      .foldRate,
+      .swipeNav,
+      .soloTitle,
+      .soloLine {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .trialCost {
+        margin: 18px 0 15px;
+        padding: 14px 18px;
+        background: var(--tint);
+        border-radius: 15px;
+        color: var(--theme);
+        font-size: 1rem;
+        font-weight: 660;
+        line-height: 1.25;
+      }
+      .trialCost strong {
+        font-size: 1.65rem;
+        letter-spacing: -0.055em;
+      }
+      .svcPlans,
+      .inverse .renewOptions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .svcPlans .choice {
+        min-height: 89px;
+        display: block;
+        padding: 16px 12px 13px;
+        border-radius: 15px;
+      }
+      .svcPlans strong {
+        font-size: 1.06rem;
+        letter-spacing: -0.04em;
+        display: block;
+        margin-right: 23px;
+      }
+      .svcPlans .radio {
+        position: absolute;
+        right: 12px;
+        top: 19px;
+        width: 19px;
+        height: 19px;
+      }
+      .svcPlans span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.91rem;
+        color: #465b77;
+        letter-spacing: -0.03em;
+      }
+      .rateArea {
+        margin-top: 16px;
+      }
+      .rateTable {
+        width: 100%;
+        border-spacing: 0;
+        table-layout: fixed;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+        overflow: hidden;
+        font-size: 0.9rem;
+        text-align: center;
+        line-height: 1.42;
+      }
+      .rateTable th,
+      .rateTable td {
+        padding: 10px 2px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 570;
+        letter-spacing: -0.04em;
+      }
+      .rateTable thead th {
+        font-weight: 720;
+        background: #eef3fa;
+      }
+      .rateTable th:first-child {
+        width: 30%;
+        font-weight: 600;
+        text-align: left;
+        padding-left: 12px;
+        color: #475c77;
+      }
+      .rateTable tbody tr:last-child > * {
+        font-weight: 750;
+        border: 0;
+      }
+      .rateTable tbody tr:last-child td {
+        font-size: 1.02rem;
+        color: var(--theme);
+      }
+      .billingNote,
+      .planCurrent {
+        font-size: 0.9rem;
+        color: #4b607b;
+        line-height: 1.58;
+        margin: 10px 1px 0;
+      }
+      .foldRate {
+        width: 100%;
+        margin-top: 14px;
+        padding: 13px 15px;
+        min-height: 51px;
+        color: #52627a;
+        font-size: 0.94rem;
+        font-weight: 620;
+        border-radius: 13px;
+        background: #f3f6fa;
+      }
+      .foldRate[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .decisionArea {
+        margin: 19px 0 0;
+        padding-top: 12px;
+      }
+      .decisionArea legend {
+        font-size: 1.09rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .renewOptions {
+        display: grid;
+        gap: 9px;
+      }
+      .renewOptions .choice,
+      .solo .choice {
+        min-height: 55px;
+        padding: 14px 16px;
+        justify-content: space-between;
+        border-radius: 14px;
+      }
+      .renewOptions strong,
+      .solo .choice strong {
+        font-weight: 650;
+        line-height: 1.5;
+        font-size: 1.02rem;
+      }
+      .inverse {
+        position: relative;
+        border-top: 1px solid #dfe6ef;
+        margin-top: 18px;
+        padding: 0;
+      }
+      .inverse legend {
+        float: left;
+        width: 100%;
+        margin: 19px 0 16px;
+        font-size: 1.24rem;
+        line-height: 1.47;
+      }
+      .inverse .renewOptions {
+        clear: both;
+      }
+      .inverse .choice {
+        min-height: 66px;
+      }
+      .inverse strong {
+        font-size: 1.12rem;
+      }
+      .swipeNav {
+        background: #eff3f9;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 0 6px;
+        min-height: 48px;
+        font-size: 0.95rem;
+      }
+      .swipeNav span {
+        color: #465870;
+        font-weight: 650;
+      }
+      .flip {
+        padding: 12px 9px;
+        min-height: 46px;
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--theme);
+      }
+      .flip:disabled {
+        color: #707e95;
+        cursor: default;
+        font-weight: 500;
+      }
+      .solo {
+        overflow: hidden;
+        padding: 17px;
+        border-radius: 18px;
+        border: 1px solid #d7e1f0;
+        background: white;
+      }
+      .soloBody {
+        margin-bottom: 14px;
+      }
+      .soloTitle {
+        gap: 6px;
+      }
+      .soloTitle strong {
+        font-size: 1.19rem;
+      }
+      .soloTitle span,
+      .planPrice span,
+      .soloLine span {
+        color: #566b89;
+        font-size: 0.93rem;
+      }
+      .planPrice {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0 12px;
+        margin: 0 0 9px;
+      }
+      .planPrice strong {
+        font-size: 1.7rem;
+        letter-spacing: -0.05em;
+      }
+      .soloLine {
+        padding: 4px 0;
+        font-size: 0.98rem;
+      }
+      .soloLine b {
+        font-weight: 650;
+      }
+      .solo .choice {
+        min-height: 49px;
+        padding: 12px 15px;
+      }
+      .planCurrent {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-top: 10px;
+        color: var(--theme);
+      }
+      @media (max-width: 375px) {
+        .svcPlans .choice {
+          padding: 14px 10px;
+          min-height: 80px;
+        }
+        .svcPlans strong {
+          font-size: 0.98rem;
+        }
+        .svcPlans .radio {
+          right: 9px;
+          top: 16px;
+          width: 18px;
+          height: 18px;
+        }
+        .svcPlans span,
+        .rateTable,
+        .billingNote,
+        .soloTitle span,
+        .soloLine span {
+          font-size: 0.86rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 7px;
+        }
+        .rateTable tbody tr:last-child td {
+          font-size: 0.91rem;
+        }
+        .solo {
+          padding: 14px;
+        }
+        .decisionArea legend {
+          font-size: 1.01rem;
+        }
+        .inverse legend {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-width: 340px) {
+        .rateTable {
+          font-size: 0.81rem;
+        }
+        .svcPlans span {
+          font-size: 0.8rem;
+        }
+        .svcPlans .choice {
+          padding: 14px 8px;
+        }
+        .svcPlans .radio {
+          right: 7px;
+        }
+        .svcPlans strong {
+          font-size: 0.92rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 6px;
+        }
+        .step5 h1 {
+          font-size: 1.32rem;
+        }
+        .soloTitle strong {
+          font-size: 1.02rem;
+        }
+      }
+
+      .contract h1 {
+        font-size: clamp(1.39rem, 5.95vw, 1.68rem);
+      }
+      .contract fieldset {
+        min-width: 0;
+      }
+      .principal,
+      .impact {
+        border-radius: 18px;
+        background: var(--tint);
+        padding: 19px 18px;
+        margin: 20px 0;
+      }
+      .principal > span,
+      .impact > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.96rem;
+        font-weight: 680;
+        color: var(--theme);
+      }
+      .principal strong,
+      .impact strong {
+        display: block;
+        font-size: 1.58rem;
+        letter-spacing: -0.045em;
+        margin: 5px 0 3px;
+      }
+      .principal p,
+      .impact p,
+      .basis p {
+        font-size: 0.94rem;
+        line-height: 1.58;
+        color: #465e7a;
+      }
+      .pairTiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 16px;
+      }
+      .rateTile {
+        padding: 17px 13px;
+        border: 1px solid #d7e0ed;
+        border-radius: 16px;
+      }
+      .rateTile h2 {
+        font-size: 1.04rem;
+      }
+      .rateTile strong {
+        font-size: 1.4rem;
+        color: var(--theme);
+        display: block;
+        letter-spacing: -0.04em;
+        margin-top: 3px;
+      }
+      .rateTile span {
+        display: block;
+        padding-top: 11px;
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .rateTile b {
+        font-size: 1.08rem;
+      }
+      .contract .solo .choice {
+        margin-top: 12px;
+      }
+      .contract .later {
+        margin-top: 19px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .contract .decisionArea:not(.inverse) legend {
+        margin-bottom: 3px;
+      }
+      .contract .inverse .choice {
+        min-height: 64px;
+      }
+      .contract .inverse legend {
+        font-size: 1.23rem;
+      }
+      .step9 .receipt-top {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+      .step9 h1 {
+        font-size: 1.55rem;
+      }
+      .impact {
+        margin: 18px 0;
+      }
+      .impact strong {
+        font-size: 2.08rem;
+        line-height: 1.3;
+        margin: 4px 0 7px;
+      }
+      .basis {
+        padding: 15px 16px;
+        border: 1px solid #d9e2ee;
+        border-radius: 16px;
+      }
+      .basis h2 {
+        font-size: 1.02rem;
+        margin-bottom: 8px;
+      }
+      .basis .pair,
+      .trace .pair {
+        font-size: 0.94rem;
+        gap: 6px;
+        color: #485e78;
+      }
+      .basis .pair b,
+      .trace b {
+        white-space: nowrap;
+        color: var(--ink);
+      }
+      .balance {
+        padding-top: 6px;
+        margin: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .balance .pair,
+      .balance .pair b {
+        font-weight: 700;
+        color: var(--theme);
+      }
+      .basis p {
+        font-size: 0.89rem;
+      }
+      .trace {
+        margin-top: 13px;
+        padding: 11px 15px;
+        background: #f4f7fb;
+        border-radius: 14px;
+      }
+      .simNote {
+        margin: 11px 0 17px;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .simNote svg {
+        margin-top: 3px;
+      }
+      .allResults {
+        border-block: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .allResults summary {
+        font-size: 1rem;
+        font-weight: 690;
+      }
+      .allResults[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .allResults .bill {
+        margin-top: 10px;
+      }
+      .step9 .intention {
+        margin-top: 17px;
+      }
+      .step9 .intention legend {
+        font-size: 1.03rem;
+      }
+      .step9 .intention button {
+        font-size: 0.94rem;
+      }
+      .step9 .plain {
+        min-height: 42px;
+        padding: 10px;
+      }
+      .actionLabel {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--theme);
+        font-weight: 670;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 370px) {
+        .rateTile {
+          padding: 12px 11px;
+        }
+        .rateTile strong {
+          font-size: 1.2rem;
+        }
+        .principal {
+          padding: 16px 14px;
+        }
+        .basis {
+          padding: 13px 11px;
+        }
+        .basis .pair,
+        .basis .pair b {
+          font-size: 0.88rem;
+        }
+        .step9 .intention button {
+          font-size: 0.88rem;
+        }
+      }
+
+      body {
+        background: #f1f5fb;
+      }
+      .frame {
+        margin: auto;
+        width: min(1540px, 95%);
+      }
+      .galleryNav {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .galleryNav > div,
+      .upper,
+      .toolsCmp,
+      .seg,
+      .metaCmp h2,
+      .appDirect {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .galleryNav > div {
+        height: 68px;
+        justify-content: space-between;
+      }
+      .galleryNav a:last-child,
+      .wipe {
+        font-size: 0.95rem;
+        color: #3c526e;
+      }
+      .upper {
+        margin: 28px 0 25px;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .upper h1 {
+        font-size: clamp(1.64rem, 3vw, 2.17rem);
+        font-weight: 790;
+        letter-spacing: -0.05em;
+      }
+      .upper p:not(.marker) {
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .marker {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--blue);
+        margin-bottom: 6px;
+      }
+      .toolsCmp {
+        white-space: nowrap;
+        gap: 18px;
+      }
+      .seg {
+        border-radius: 12px;
+        border: 1px solid #dce5f2;
+        gap: 3px;
+        background: white;
+        padding: 4px;
+      }
+      .seg button {
+        font-size: 0.94rem;
+        min-height: 38px;
+        border-radius: 9px;
+        padding: 0 14px;
+      }
+      .seg [aria-pressed="true"] {
+        background: #203a5b;
+        color: white;
+      }
+      .gridCmp {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding-bottom: 48px;
+      }
+      .gridCmp article {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .metaCmp {
+        padding: 0 4px 16px;
+        min-height: 123px;
+      }
+      .metaCmp span {
+        border-radius: 7px;
+        color: var(--theme);
+        background: var(--tint);
+        border: 1px solid #c7d9e7;
+        padding: 4px 9px;
+        font-weight: 700;
+        font-size: 0.89rem;
+        line-height: 1.3;
+      }
+      .metaCmp p {
+        font-size: 0.95rem;
+        color: #455c77;
+        line-height: 1.57;
+        margin-top: 8px;
+      }
+      .metaCmp h2 {
+        font-size: 1.23rem;
+        gap: 9px;
+      }
+      form.step5 {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        padding: 21px 17px 17px;
+        border-radius: 20px;
+        border: 1px solid #dde5f0;
+        box-shadow: 0 4px 15px #10284b05;
+      }
+      form.step5 h1 {
+        font-size: 1.23rem;
+      }
+      form.step5 .trialCost {
+        padding: 12px 13px;
+        margin: 17px 0 13px;
+      }
+      form.step5 .trialCost strong {
+        font-size: 1.45rem;
+      }
+      form.step5 .svcPlans .choice {
+        padding: 14px 10px;
+        min-height: 80px;
+      }
+      form.step5 .svcPlans .radio {
+        right: 9px;
+        top: 17px;
+        width: 17px;
+        height: 17px;
+      }
+      form.step5 .svcPlans strong {
+        font-size: 1rem;
+      }
+      form.step5 .svcPlans span,
+      form.step5 .rateTable {
+        font-size: 0.855rem;
+      }
+      form.step5 .rateTable tbody tr:last-child td {
+        font-size: 0.97rem;
+      }
+      form.step5 .rateTable th:first-child {
+        padding-left: 8px;
+      }
+      form.step5 .decisionArea legend {
+        font-size: 1.04rem;
+      }
+      form.step5 .inverse legend {
+        font-size: 1.15rem;
+      }
+      .footCmp {
+        margin-top: auto;
+        padding-top: 20px;
+      }
+      .footCmp p {
+        background: var(--tint);
+        color: var(--theme);
+        padding: 13px;
+        margin-top: 12px;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        border-radius: 11px;
+        font-weight: 660;
+      }
+      .appDirect {
+        justify-content: center;
+        font-size: 0.87rem;
+        gap: 14px;
+        color: #536984;
+        padding: 14px 2px;
+      }
+      .appDirect a {
+        color: var(--theme);
+        border-bottom: 1px solid currentColor;
+        padding: 2px 0;
+      }
+      @media (max-width: 1299px) {
+        .gridCmp {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px;
+        }
+        .frame {
+          width: min(970px, 93%);
+        }
+        .metaCmp {
+          min-height: 100px;
+        }
+        .upper {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 19px;
+        }
+        form.step5 {
+          padding: 24px;
+        }
+      }
+      @media (max-width: 720px) {
+        .frame {
+          width: min(480px, 93%);
+        }
+        .gridCmp {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+        }
+        .metaCmp {
+          min-height: 0;
+        }
+        .upper {
+          margin-bottom: 25px;
+        }
+        form.step5 {
+          padding: 20px 16px;
+        }
+        .toolsCmp {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .galleryNav > div {
+          height: 61px;
+        }
+      }
+      @media (max-width: 354px) {
+        .seg button {
+          padding: 0 8px;
+        }
+        form.step5 .svcPlans strong {
+          font-size: 0.89rem;
+        }
+        form.step5 .svcPlans span {
+          font-size: 0.79rem;
+        }
+        form.step5 {
+          padding: 18px 12px;
+        }
+      }
+
+      .calcLink {
+        color: #184ebc;
+        border-bottom: 1px solid currentColor;
+      }
+      form.step5 .principal {
+        margin: 16px 0;
+        padding: 15px;
+      }
+      form.step5 .principal strong {
+        font-size: 1.31rem;
+      }
+      form.step5 .pairTiles {
+        gap: 8px;
+      }
+      form.step5 .rateTile {
+        padding: 13px 10px;
+      }
+      form.step5 .rateTile strong {
+        font-size: 1.22rem;
+      }
+      form.step5 .rateTile b {
+        font-size: 1rem;
+      }
+      form.step5 .contract .inverse legend {
+        font-size: 1.12rem;
+      }
+      form.step5 .contract .choice {
+        min-height: 55px;
+      }
+      form.step5 .later {
+        font-size: 0.9rem;
+      }
+
+      .frame {
+        width: min(1100px, 93%);
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .calc {
+        background: white;
+        border: 1px solid #dae5f0;
+        border-radius: 22px;
+        overflow: hidden;
+      }
+      .calc header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--tint);
+        padding: 10px 26px;
+        min-height: 118px;
+      }
+      .calc header span,
+      .screenlabel {
+        color: var(--theme);
+        font-size: 0.93rem;
+        font-weight: 700;
+      }
+      .calc header h2 {
+        font-size: 1.43rem;
+        margin-top: 6px;
+      }
+      .calc header img {
+        width: 29%;
+        max-height: 104px;
+      }
+      .settings {
+        padding: 19px 26px 0;
+      }
+      .picker {
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+      .picker > div {
+        display: flex;
+        gap: 7px;
+      }
+      .picker legend {
+        font-size: 0.96rem;
+        margin-bottom: 6px;
+      }
+      .picker button {
+        flex: 1;
+        min-height: 43px;
+        border-radius: 10px;
+        background: #f2f5f9;
+        font-size: 0.95rem;
+        color: #374e6e;
+        border: 1px solid transparent;
+        padding: 7px 3px;
+      }
+      .picker [aria-pressed="true"] {
+        background: var(--tint);
+        color: var(--theme);
+        border-color: var(--theme);
+      }
+      .picker [data-key="action"][data-value="1"] {
+        flex: 1.5;
+      }
+      .example {
+        margin: 22px 26px 0;
+        padding-top: 20px;
+        border-top: 1px solid #dce7f1;
+      }
+      .screenlabel {
+        margin-bottom: 17px;
+        color: #4d6380;
+      }
+      .step9 .exposure h1 {
+        font-size: 1.3rem;
+      }
+      .bottomInfo {
+        padding: 24px 4px 44px;
+      }
+      .bottomInfo p {
+        color: #425774;
+        font-size: 0.95rem;
+        line-height: 1.68;
+        margin-top: 7px;
+      }
+      @media (max-width: 850px) {
+        .frame {
+          max-width: 560px;
+        }
+        .duo {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 490px) {
+        .settings {
+          padding: 17px 15px 0;
+        }
+        .example {
+          margin: 18px 15px 0;
+        }
+        .picker button {
+          font-size: 0.89rem;
+        }
+        .calc header {
+          padding: 12px 15px;
+          min-height: 104px;
+        }
+        .calc header h2 {
+          font-size: 1.21rem;
+        }
+        .toolsCmp {
+          justify-content: space-between;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <dialog></dialog>
+    <div role="status" id="toast" hidden></div>
+    <noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+    <script>
+      /* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+      "use strict";
+      const ICONS = {
+        X: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        Info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+        MessageSquareText:
+          '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>',
+        Wallet:
+          '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        CalendarDays:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+        RotateCcw: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+        Landmark:
+          '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+        Coffee:
+          '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+        ShoppingBasket:
+          '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+        PiggyBank:
+          '<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
+        ChartPie:
+          '<path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>',
+        CalendarCheck:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+        CircleMinus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+        LineChart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+        Smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+        ChartColumnIncreasing: '<path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/>',
+        Receipt:
+          '<path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>',
+        Banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+        Archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        LayoutGrid:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const I = (name, size = 20) =>
+        `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+      function brand() {
+        return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`;
+      }
+      const params = new URLSearchParams(location.search);
+      const root = $("#root");
+      function modal(body) {
+        const el = $("dialog");
+        el.innerHTML = `<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I("X", 22)}</button>${body}</div>`;
+        if (!el.open) el.showModal();
+      }
+      let messageTimer;
+      function say(str) {
+        clearTimeout(messageTimer);
+        $("#toast").textContent = str;
+        $("#toast").hidden = false;
+        messageTimer = setTimeout(() => ($("#toast").hidden = true), 2400);
+      }
+      document.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-do]");
+        if (b && b.dataset.do === "close") $("dialog").close();
+        if (ev.target === $("dialog") && !ev.target.closest(".modalbody")) $("dialog").close();
+      });
+
+      const MONTHS = 6,
+        CAPITAL = 3000000,
+        APR = 0.06;
+      const scenarios = {
+        A: [
+          [
+            ["매월 40만 원", "6개월 동안 240만 원", "Wallet", 400000],
+            ["매월 45만 원", "6개월 동안 270만 원", "Wallet", 450000],
+            ["매월 50만 원", "6개월 동안 300만 원", "Wallet", 500000],
+          ],
+          [
+            ["추가 저축 안 함", "선택한 정기 저축만 유지해요.", "Wallet", 0],
+            ["카페 지출 줄이기", "월 20회, 하루 2,500원씩 모아요.", "Coffee", 50000],
+            ["외식 대신 집밥 먹기", "월 10회, 한 끼에 1만 원씩 모아요.", "ShoppingBasket", 100000],
+          ],
+        ],
+        B: [
+          [
+            ["채권형 펀드", "채권 100%", "Landmark", 3],
+            ["혼합형 펀드", "채권 50%와 주식 50%", "ChartPie", 7],
+            ["주식형 펀드", "주식 100%", "ChartColumnIncreasing", 12],
+          ],
+          [
+            ["대출 없이 투자", "내 돈 300만 원만 투자해요.", "Wallet", 0],
+            ["100만 원 대출", "총 400만 원 투자", "Banknote", 1000000],
+            ["200만 원 대출", "총 500만 원 투자", "Banknote", 2000000],
+          ],
+        ],
+      };
+
+      scenarios.A.push(
+        [
+          ["매월 1일", "월초에 먼저 저축해요.", "CalendarDays"],
+          ["매월 15일", "월 중간에 저축해요.", "CalendarDays"],
+          ["매월 25일", "월말에 저축해요.", "CalendarDays"],
+        ],
+        [
+          ["목표 달성률 알림", "매달 한 번 목표까지 남은 금액을 알려드려요.", "PiggyBank"],
+          ["이체 완료 알림", "정기 저축이 완료될 때마다 알려드려요.", "CalendarCheck"],
+          ["알림 받지 않기", "필요할 때 직접 확인해요.", "CircleMinus"],
+        ]
+      );
+      scenarios.B.push(
+        [
+          ["변동률 3%", "작은 가격 변화도 확인해요.", "LineChart"],
+          ["변동률 5%", "5% 이상 오르거나 내릴 때 확인해요.", "LineChart"],
+          ["변동률 10%", "큰 가격 변화가 있을 때만 확인해요.", "LineChart"],
+        ],
+        [
+          ["앱 알림", "휴대폰에서 푸시 알림을 받아요.", "Smartphone"],
+          ["문자 메시지", "문자로 변동률을 받아요.", "MessageSquareText"],
+          ["앱 보관함", "알림을 보내지 않고 앱에만 저장해요.", "Archive"],
+        ]
+      );
+      const contracts = ["기본형", "직접형"];
+      const depositRates = [1.2, 6.0],
+        salesRates = [3.4, 0.4];
+      function cash(n) {
+        return n.toLocaleString("ko-KR") + "원";
+      }
+      function short(n) {
+        return n === 0 ? "0원" : n % 10000 === 0 ? (n / 10000).toLocaleString("ko-KR") + "만 원" : cash(n);
+      }
+      function delta(n) {
+        return (n > 0 ? "+" : n < 0 ? "−" : "") + cash(Math.abs(n));
+      }
+      function deposit(monthly, k) {
+        return Math.round((monthly * 21 * depositRates[k]) / 1200);
+      }
+      function charge(amount, k) {
+        return Math.round((amount * salesRates[k]) / 100);
+      }
+      function estimate(which, group, choice, rate) {
+        const first = scenarios[group][0][choice[0]][3],
+          second = scenarios[group][1][choice[1] ?? 0][3];
+        const contract = choice[4];
+        if (group === "A") {
+          const monthly = first + second,
+            saved = monthly * MONTHS;
+          const earned = deposit(monthly, contract);
+          const benchmark = deposit(monthly, 1);
+          const netGrowth = saved + earned;
+          return {
+            monthlyBase: first,
+            monthlyExtra: second,
+            monthly,
+            saved,
+            earned,
+            contract,
+            aprPercent: depositRates[contract],
+            gap: netGrowth - CAPITAL,
+            netGrowth,
+            benchmark,
+            amount: earned,
+            difference: benchmark - earned,
+          };
+        }
+        const invested = CAPITAL + second,
+          interest = Math.round((second * APR * MONTHS) / 12),
+          swing = Math.round((invested * first) / 100);
+        const salesFee = charge(invested, contract);
+        const benchmark = charge(invested, 1);
+        const overhead = interest + salesFee;
+        return {
+          fund: scenarios.B[0][choice[0]][0],
+          capital: CAPITAL,
+          borrowed: second,
+          invested,
+          annualLoanRate: second ? APR : 0,
+          interest,
+          repay: second + interest,
+          scenarioPercent: first,
+          netUp: swing - overhead,
+          netDown: -swing - overhead,
+          salesFee,
+          contract,
+          commissionPercent: salesRates[contract],
+          benchmark,
+          amount: salesFee,
+          difference: salesFee - benchmark,
+        };
+      }
+      function calculate(group, choice) {
+        return estimate(typeId, group, choice, variation);
+      }
+      function lossFigures(which, group, initial, final, decision, rate) {
+        const a = estimate(which, group, initial, rate),
+          b = estimate(which, group, final, rate);
+        const applied = decision === "apply" ? b.difference : 0;
+        return {
+          initial: a.difference,
+          final: b.difference,
+          applied,
+          avoided: Math.max(0, a.difference - applied),
+          change: applied - a.difference,
+          benchmark: b.benchmark,
+          amount: b.amount,
+          metric: group === "A" ? "interest_forgone" : "excess_sales_fee",
+          currency: "KRW",
+        };
+      }
+
+      function line(label, value) {
+        return `<div class="pair"><span>${label}</span><b>${value}</b></div>`;
+      }
+      function financialResult(which, g, first, last, decision, v) {
+        const depositCase = g === "A",
+          accepted = decision === "apply";
+        const dif = lossFigures(which, g, first, last, decision, v),
+          result = estimate(which, g, last, v);
+        const category = depositCase ? "덜 받는 이자" : "추가 수수료";
+        const name = contracts[last[4]];
+        const subtitle = depositCase
+          ? "납입액과 기간이 같을 때 직접형에서 받을 수 있는 이자와 비교했어요."
+          : "같은 펀드에 같은 금액을 투자한 경우예요. 대출 이자와 펀드 수익률은 두 유형에서 같아요.";
+        const formula = depositCase
+          ? "월 " + cash(result.monthly) + " × (6+5+4+3+2+1) ÷ 12 × 연 금리"
+          : "투자금 " + cash(result.invested) + " × 판매 수수료율";
+        const rate = depositCase ? "연 " + result.aprPercent.toFixed(1) + "%" : result.commissionPercent.toFixed(1) + "%";
+        const item = name + " · " + rate;
+        const compare = "직접형 · " + (depositCase ? "연 6.0%" : "0.4%");
+        const detail = depositCase ? "이자" : "수수료";
+        const history = first.some((e, i) => e !== last[i]) || !accepted;
+        const label = accepted ? category : "보류 후 적용 금액";
+        const note = accepted
+          ? dif.applied === 0
+            ? "비교 기준과 금액이 같아요."
+            : depositCase
+              ? "원금은 그대로이고 만기에 받는 이자가 적어요."
+              : "판매 수수료만큼 투자 후 손익이 줄어요."
+          : "신청을 보류해 적용된 금액은 없어요. 아래는 신청했을 때의 비교예요.";
+        return `<div class="exposure"><div class="receipt-top">${I("Receipt", 21)} 모의 신청 ${accepted ? "완료" : "보류"} · 6개월 기준</div>
+ <h1 tabindex="-1">${depositCase ? "적금 만기 이자 비교" : "펀드 판매 수수료 비교"}</h1>
+ <div class="impact"><span>${label}</span><strong>${cash(dif.applied)}</strong><p>${note}</p></div>
+ <div class="basis"><h2>${accepted ? "최종 선택" : "검토한 구성"}과 비교 기준</h2>
+ ${line(item, cash(result.amount))}${line(compare, cash(result.benchmark))}
+ <div class="balance">${line(accepted ? detail + " 차이" : "신청 시 " + detail + " 차이", cash(dif.final))}</div>
+ <p>${formula}</p></div>
+ <p class="billingNote">${subtitle}</p>
+ ${history ? `<div class="trace">${line("첫 구성의 차액", cash(dif.initial))}${line("최종 구성의 차액", cash(dif.final))}${dif.avoided ? line("수정·보류로 줄어든 차액", cash(dif.avoided)) : dif.change > 0 ? line("늘어난 차액", cash(dif.change)) : ""}</div>` : ""}
+ <p class="simNote">${I("Info", 16)}연구용 모의 계산으로 실제 금전 손실은 없어요.</p></div>`;
+      }
+
+      const config = { A: [1, 1, 0, 0, 0], B: [1, 1, 0, 0, 0] };
+      const statusByGroup = { A: 0, B: 0 };
+      function segment(g, key, title, labels, selected) {
+        return `<fieldset class="picker"><legend>${title}</legend><div>${labels.map((label, i) => `<button type="button" data-key="${key}" data-side="${g}" data-value="${i}" aria-pressed="${i === selected}">${label}</button>`).join("")}</div></fieldset>`;
+      }
+      function controlPanel(g) {
+        const a = config[g],
+          s = g === "A";
+        return `<article class="calc theme${g}"><header><div><span>${s ? "A　미션형 저축" : "B　투자·대출"}</span><h2>${s ? "덜 받는 만기 이자" : "더 내는 판매 수수료"}</h2></div><img alt="" src="./${s ? "saving" : "invest"}.svg"></header>
+ <section class="settings">
+ ${segment(g, "0", s ? "매월 정기 저축액" : "투자 상품", s ? ["40만 원", "45만 원", "50만 원"] : ["채권형", "혼합형", "주식형"], a[0])}
+ ${segment(g, "1", s ? "매월 추가 저축액" : "투자용 대출액", s ? ["없음", "5만 원", "10만 원"] : ["없음", "100만 원", "200만 원"], a[1])}
+ ${segment(g, "4", "처음 선택한 가입 유형", contracts, a[4])}
+ ${segment(g, "action", "최종 결정", ["그대로 신청", "유형 변경 후 신청", "보류"], statusByGroup[g])}</section>
+ <div class="example"><p class="screenlabel">설문 3 / 4　·　참여자에게 보이는 금액 비교</p>
+ <div class="step9" id="result${g}" role="status"></div></div></article>`;
+      }
+      function result(g) {
+        const first = config[g],
+          last = first.slice(),
+          s = statusByGroup[g];
+        if (s === 1) last[4] = 1 - last[4];
+        $("#result" + g).innerHTML = financialResult(2, g, first, last, s === 2 ? "decline" : "apply", 0);
+      }
+      function resetLab() {
+        root.innerHTML = `<header class="galleryNav"><div class="frame"><a href="./index.html">${brand()}</a><a href="./index.html">${I("LayoutGrid", 16)} 16개 조건</a></div></header>
+ <main class="frame"><div class="upper"><div><p class="marker">연구자용　/　모의 계산</p><h1>상품 선택에 따른 금액 차이</h1>
+ <p>납입액이나 대출액을 바꿔 보고, 신청과 보류에 따라 설문에 표시되는 금액을 확인해 보세요.</p></div>
+ <div class="toolsCmp"><a class="calcLink" href="./products.html">상품 화면 비교</a><button class="wipe" data-reset>${I("RotateCcw", 17)} 초기화</button></div></div>
+ <div class="duo">${controlPanel("A")}${controlPanel("B")}</div>
+ <div class="bottomInfo"><h2>비교 기준</h2><p>저축은 매달 같은 금액을 납입하고 각각 6개월부터 1개월까지 단리 이자가 붙는다고 가정합니다. 기본형은 연 1.2%, 직접형은 연 6.0%입니다. 투자에는 전체 투자금의 3.4% 또는 0.4%가 한 번 부과됩니다. 대출 이자와 시장 손익은 같은 투자 조건에서 비교하므로 차액에 포함하지 않습니다.</p>
+ <p>금액 차이는 선택한 조건에서 계산됩니다. 무작위로 배정된 화면만으로 손해액이 결정되지는 않습니다. 여기서 한 선택은 저장되지 않습니다.</p></div></main>`;
+        result("A");
+        result("B");
+      }
+      root.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.hasAttribute("data-reset")) {
+          for (const g of ["A", "B"]) {
+            config[g] = [1, 1, 0, 0, 0];
+            statusByGroup[g] = 0;
+          }
+          resetLab();
+          return;
+        }
+        const { key, side, value } = b.dataset;
+        if (!side) return;
+        if (key === "action") statusByGroup[side] = +value;
+        else config[side][+key] = +value;
+        for (const m of b.parentElement.querySelectorAll("button")) m.setAttribute("aria-pressed", String(m === b));
+        result(side);
+      });
+      resetLab();
+    </script>
+  </body>
+</html>

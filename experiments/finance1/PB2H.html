@@ -1,0 +1,2562 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>모아은행 · 투자와 대출</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="
+    />
+    <style>
+      :root {
+        --blue: #255ce7;
+        --ink: #12243f;
+        --muted: #57677f;
+        --line: #e4e9f1;
+        --paper: #f3f6fb;
+        --theme: var(--blue);
+        --tint: #eff5ff;
+        font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        letter-spacing: -0.028em;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      body {
+        line-height: 1.54;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      input,
+      button,
+      a,
+      textarea {
+        font: inherit;
+        color: inherit;
+        letter-spacing: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background 0.16s,
+          color 0.16s,
+          box-shadow 0.16s,
+          border-color 0.16s;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        background: none;
+        padding: 0;
+        font-weight: 650;
+      }
+      button:active,
+      a:active {
+        filter: brightness(0.96);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #7aaaff;
+        outline-offset: 3px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      svg {
+        flex: none;
+        display: block;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.046em;
+        line-height: 1.35;
+      }
+      .themeB {
+        --theme: #087b69;
+        --tint: #e6f8f3;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        font-size: 1.32rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: #102240;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      .primary,
+      .secondary,
+      .outline,
+      .plain {
+        padding: 12px 19px;
+        font-weight: 700;
+        border-radius: 13px;
+        line-height: 1.4;
+        min-height: 50px;
+      }
+      .primary {
+        background: var(--theme);
+        color: white;
+      }
+      .primary:hover {
+        filter: brightness(0.93);
+      }
+      .full {
+        width: 100%;
+      }
+      .secondary {
+        background: #eff3f8;
+        color: #3e5066;
+      }
+      .outline {
+        background: white;
+        border: 1px solid #cfd8e7;
+        color: #1b3356;
+      }
+      .secondary:hover,
+      .outline:hover {
+        background: #edf3fb;
+      }
+      .plain {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      dialog {
+        color: var(--ink);
+        border: 0;
+        width: min(calc(100% - 32px), 445px);
+        max-height: 85dvh;
+        padding: 0;
+        border-radius: 24px;
+        box-shadow: 0 25px 90px #0c1b3733;
+      }
+      dialog::backdrop {
+        background: #0b1e4166;
+        backdrop-filter: blur(3px);
+      }
+      .modalbody {
+        padding: 28px;
+        position: relative;
+      }
+      .modalbody h2 {
+        font-size: 1.32rem;
+        padding-right: 25px;
+      }
+      .modalbody h3 {
+        font-size: 1rem;
+        margin-top: 20px;
+      }
+      .modalbody p {
+        margin: 9px 0 22px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+      .modalbody .close {
+        position: absolute;
+        right: 15px;
+        top: 18px;
+        color: #5c6a7b;
+        width: 38px;
+        height: 38px;
+      }
+      .modalbody textarea {
+        resize: none;
+        width: 100%;
+        margin: 0 0 12px;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: 1px solid #cdd7e4;
+      }
+      #toast {
+        position: fixed;
+        z-index: 200;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142a49;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 14px 20px;
+        box-shadow: 0 4px 16px #15213c25;
+        max-width: 92%;
+        width: max-content;
+      }
+      .mini {
+        font-size: 0.88rem !important;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      @media (max-width: 400px) {
+        .modalbody {
+          padding: 24px 20px;
+        }
+        .twocol button {
+          padding: 12px 8px;
+        }
+        .brand {
+          font-size: 1.17rem;
+        }
+        .brand svg {
+          height: 29px;
+          width: 29px;
+        }
+      }
+
+      body {
+        --pad: clamp(18px, 5.5vw, 28px);
+        min-height: 100dvh;
+        background: #eef3fa;
+      }
+      .device {
+        max-width: 490px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: auto;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 42px #22365c09;
+      }
+      .mobilehead,
+      .right-head,
+      .progress > div:first-child,
+      .bottom,
+      .pair,
+      .rline,
+      .total,
+      .fee-row,
+      .service-title,
+      summary,
+      .mission-art,
+      .mini-result > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mobilehead {
+        padding: env(safe-area-inset-top) var(--pad) 0;
+        min-height: calc(70px + env(safe-area-inset-top));
+        border-bottom: 1px solid #edf0f6;
+      }
+      .mobilehead .brand {
+        font-size: 1.24rem;
+      }
+      .mobilehead .brand svg {
+        height: 29px;
+        width: 29px;
+      }
+      .right-head {
+        gap: 10px;
+      }
+      .chip {
+        font-size: 0.81rem;
+        font-weight: 650;
+        color: #176854;
+        background: #e7f6f0;
+        padding: 5px 10px;
+        border-radius: 20px;
+      }
+      .stop {
+        width: 32px;
+        height: 38px;
+        margin-right: -6px;
+        color: var(--muted);
+      }
+      .previewback {
+        position: fixed;
+        left: calc(50% - 388px);
+        top: 25px;
+        color: #3f516e;
+        font-weight: 650;
+        font-size: 0.92rem;
+        padding: 10px;
+        border: 1px solid #dae2ee;
+        border-radius: 11px;
+        background: white;
+      }
+      .progress {
+        padding: 19px var(--pad) 0;
+      }
+      .progress > div:first-child {
+        font-size: 0.92rem;
+        font-weight: 620;
+        color: var(--muted);
+      }
+      .progress strong {
+        color: var(--theme);
+      }
+      .track,
+      .goal-track {
+        height: 5px;
+        margin-top: 10px;
+        border-radius: 5px;
+        background: #ebeff6;
+        overflow: hidden;
+      }
+      .track div,
+      .goal-track i {
+        display: block;
+        background: var(--theme);
+        height: 100%;
+        border-radius: 5px;
+      }
+      .phonebody {
+        padding: 26px var(--pad) 24px;
+        flex: 1;
+      }
+      .phonebody h1 {
+        font-size: clamp(1.55rem, 6.6vw, 1.82rem);
+        font-weight: 780;
+        line-height: 1.37;
+        letter-spacing: -0.05em;
+      }
+      .sub,
+      .intro-task p {
+        color: #526379;
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-top: 10px;
+      }
+      .mission-label {
+        color: var(--theme);
+        font-size: 0.97rem;
+        font-weight: 740;
+        margin-bottom: 10px;
+      }
+      .step0 {
+        padding-top: 34px;
+      }
+      .step0 h1 {
+        font-size: clamp(1.6rem, 7vw, 1.97rem);
+      }
+      .mission-art {
+        margin: 25px 0 28px;
+        background: linear-gradient(116deg, #edf4ff, #dbe9ff);
+        border-radius: 21px;
+        padding: 22px 0 22px 23px;
+        position: relative;
+        min-height: 166px;
+      }
+      .themeB .mission-art {
+        background: linear-gradient(116deg, #ebf9f5, #d9f5ee);
+      }
+      .mission-art span {
+        display: block;
+        color: #435576;
+        font-size: 0.94rem;
+        font-weight: 610;
+      }
+      .mission-art strong {
+        display: block;
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        line-height: 1.3;
+        margin: 6px 0 14px;
+        letter-spacing: -0.055em;
+      }
+      .mission-art small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #344f74;
+        font-size: 0.9rem;
+        font-weight: 580;
+      }
+      .mission-art img {
+        width: 46%;
+        height: 95%;
+        position: absolute;
+        right: 2%;
+        bottom: 2%;
+        object-fit: contain;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      .intro-task p {
+        margin: 8px 0 22px;
+        color: #364a64;
+      }
+      .notice {
+        padding: 17px 18px;
+        background: #f5f7fa;
+        border-radius: 16px;
+      }
+      .notice div {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+      .notice p,
+      .signal,
+      .outcomes p,
+      .mini-result p,
+      .service p,
+      .export p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.62;
+        margin-top: 7px;
+      }
+      .debrief {
+        margin: 22px 0;
+      }
+      .debrief p {
+        font-size: 0.99rem;
+        margin-top: 12px;
+      }
+      .bottom {
+        position: sticky;
+        bottom: 0;
+        padding: 13px var(--pad) max(19px, env(safe-area-inset-bottom));
+        background: #fff;
+        gap: 10px;
+        box-shadow: 0 -10px 18px #ffffffed;
+        z-index: 1;
+      }
+      .bottom button {
+        min-height: 55px;
+        font-size: 1.06rem;
+      }
+      .bottom .primary {
+        flex: 1;
+      }
+      .bottom .secondary:not(.full) {
+        min-width: 24%;
+      }
+      .equal {
+        flex: 1;
+      }
+      .choices {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .choice {
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 89px;
+        border: 1.5px solid #d5dde9;
+        border-radius: 17px;
+        padding: 17px 16px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .choice:has(:focus-visible) {
+        outline: 3px solid #87a8ef;
+        outline-offset: 3px;
+      }
+      .words {
+        flex: 1;
+        display: grid;
+        gap: 3px;
+      }
+      .words strong {
+        font-size: 1.11rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .words span,
+      .words small {
+        color: #53657e;
+        font-size: 0.925rem;
+        line-height: 1.55;
+      }
+      .words small {
+        font-weight: 620;
+        color: #364967;
+        margin-top: 1px;
+      }
+      .choiceicon {
+        border-radius: 13px;
+        background: var(--tint);
+        color: var(--theme);
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .radio {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border: 1.7px solid #bac6d6;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .picked {
+        background: var(--tint);
+        border-color: var(--theme);
+        box-shadow: inset 0 0 0 0.6px var(--theme);
+      }
+      .picked .choiceicon {
+        background: white;
+      }
+      .picked .radio {
+        border: 6px solid var(--theme);
+      }
+      .signal {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        margin-top: 20px;
+      }
+      .signal svg {
+        margin-top: 3px;
+      }
+      .warn {
+        color: #ae381f;
+        font-weight: 630;
+        margin-top: 15px;
+        font-size: 0.96rem;
+      }
+      .mini-result,
+      .outcomes,
+      .bill {
+        border-radius: 17px;
+        background: #f2f6fb;
+        padding: 17px 19px;
+        margin-top: 19px;
+      }
+      .mini-result strong {
+        font-size: 1.15rem;
+      }
+      .mini-result span {
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+      .mini-result .goal-track {
+        height: 7px;
+        background: #dfe6ef;
+        margin-top: 12px;
+      }
+      .service {
+        border-radius: 18px;
+        border: 1px solid #d9e2ee;
+        margin: 24px 0 16px;
+        overflow: hidden;
+      }
+      .service-title {
+        gap: 13px;
+        justify-content: flex-start;
+        padding: 20px 17px;
+      }
+      .service-title strong {
+        font-size: 1.14rem;
+      }
+      .service p {
+        margin-top: 3px;
+      }
+      details {
+        background: #f7f9fc;
+      }
+      summary {
+        padding: 15px 18px;
+        list-style: none;
+        font-size: 0.97rem;
+        font-weight: 650;
+        color: #344b69;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .fee-row {
+        font-size: 0.93rem;
+        padding: 0 18px 5px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      details p {
+        padding: 0 18px 17px;
+      }
+      .report {
+        margin-top: 17px;
+      }
+      .report .choice {
+        min-height: 66px;
+        padding: 15px 16px;
+      }
+      .report .words strong {
+        font-size: 1rem;
+        font-weight: 630;
+      }
+      .review-list {
+        margin-top: 18px;
+      }
+      .rline {
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .rline span,
+      .pair span {
+        font-size: 0.94rem;
+        color: #546680;
+        white-space: nowrap;
+      }
+      .rline strong {
+        flex: 1;
+        text-align: right;
+        font-size: 0.97rem;
+        font-weight: 640;
+      }
+      .edit {
+        font-size: 0.875rem;
+        color: var(--theme);
+        padding: 4px 6px;
+        min-height: 32px;
+        white-space: nowrap;
+      }
+      .pair,
+      .total {
+        gap: 8px;
+        padding: 4px 0;
+      }
+      .total {
+        padding: 0 0 12px;
+        border-bottom: 1px solid #dbe4ef;
+        margin-bottom: 8px;
+        font-weight: 670;
+      }
+      .total b {
+        font-size: 1.27rem;
+        letter-spacing: -0.045em;
+      }
+      .pair b {
+        font-size: 0.95rem;
+        font-weight: 650;
+        text-align: right;
+      }
+      .outcomes .result-head {
+        margin-bottom: 7px;
+      }
+      .outcomes p {
+        margin-top: 9px;
+        padding-top: 10px;
+        border-top: 1px solid #dce4ef;
+      }
+      .bill + .mini {
+        margin-top: 10px;
+      }
+      .intention {
+        margin-top: 23px;
+      }
+      legend {
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.55;
+        padding: 0;
+      }
+      .intention > div {
+        display: flex;
+        gap: 7px;
+        margin-top: 13px;
+      }
+      .intention button {
+        flex: 1.1;
+        padding: 10px 3px;
+        font-size: 0.92rem;
+        min-height: 50px;
+        white-space: nowrap;
+      }
+      .intention button:nth-child(2) {
+        flex: 0.91;
+      }
+      .intention button:last-child {
+        flex: 1.35;
+      }
+      .done {
+        color: var(--theme);
+        margin: 8px 0 18px;
+      }
+      .export .twocol {
+        margin-top: 16px;
+      }
+      .export .plain {
+        margin-top: 5px;
+      }
+      @media (max-width: 810px) {
+        .previewback {
+          position: static;
+          display: flex;
+          border: 0;
+          border-radius: 0;
+          max-width: 490px;
+          margin: auto;
+          padding: 14px;
+          min-height: 50px;
+          border-top: 1px solid var(--line);
+        }
+      }
+      @media (min-width: 560px) {
+        .device {
+          margin: 22px auto;
+          min-height: calc(100dvh - 44px);
+          border-radius: 26px;
+        }
+        .bottom {
+          border-radius: 0 0 26px 26px;
+        }
+      }
+      @media (max-width: 559px) {
+        body {
+          background: white;
+        }
+      }
+      @media (max-width: 389px) {
+        .mobilehead {
+          min-height: 60px;
+        }
+        .step0 {
+          padding-top: 23px;
+        }
+        .choice {
+          gap: 10px;
+          padding: 15px 12px;
+        }
+        .choiceicon {
+          width: 36px;
+          height: 36px;
+        }
+        .mission-art {
+          padding-left: 16px;
+          min-height: 145px;
+        }
+        .mission-art img {
+          width: 42%;
+        }
+        .phonebody {
+          padding-top: 22px;
+        }
+        .report .choice {
+          min-height: 74px;
+        }
+        .words strong {
+          font-size: 1.03rem;
+        }
+        .report .words strong {
+          font-size: 0.96rem;
+        }
+        .rline span,
+        .rline strong,
+        .pair b,
+        .pair span {
+          font-size: 0.89rem;
+        }
+        .rline {
+          gap: 6px;
+        }
+        .bill,
+        .outcomes {
+          padding: 15px 13px;
+        }
+        .intention button {
+          font-size: 0.875rem;
+          letter-spacing: -0.04em;
+        }
+        .bottom button {
+          font-size: 0.99rem;
+          min-height: 50px;
+        }
+      }
+      @media (max-width: 345px) {
+        .mission-art small {
+          font-size: 0.8rem;
+        }
+        .report .choice {
+          min-height: 80px;
+        }
+        .intention > div {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .choiceicon {
+          display: none;
+        }
+        .bottom button {
+          padding: 10px 8px;
+        }
+        .mobilehead .brand {
+          font-size: 1.12rem;
+        }
+        .right-head {
+          gap: 4px;
+        }
+      }
+
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 21px 0 12px;
+      }
+      .plans .choice {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+        padding: 17px 14px 14px;
+        gap: 2px;
+        min-width: 0;
+      }
+      .plans .radio {
+        position: absolute;
+        top: 17px;
+        right: 13px;
+        width: 19px;
+        height: 19px;
+      }
+      .plans .choice strong {
+        font-size: 1.06rem;
+        margin-right: 21px;
+      }
+      .plans span,
+      .plans small {
+        font-size: 0.9rem;
+        color: #4a617f;
+        line-height: 1.55;
+      }
+      .plans b {
+        font-size: 1.01rem;
+        margin-top: 18px;
+        letter-spacing: -0.045em;
+      }
+      .plans .equiv {
+        min-height: 1.56em;
+        font-size: 0.88rem;
+      }
+      .terms {
+        background: #f4f7fb;
+        padding: 14px 15px;
+        border-radius: 13px;
+        min-height: 96px;
+        display: flex;
+        align-items: center;
+      }
+      .terms p {
+        font-size: 0.96rem;
+        line-height: 1.58;
+        color: #293e5b;
+      }
+      .terms.subdued p {
+        font-size: 0.81rem;
+        color: #818da1;
+      }
+      .continue {
+        margin-top: 23px;
+      }
+      .continue .choice {
+        min-height: 60px;
+        padding: 14px 16px;
+        justify-content: space-between;
+      }
+      .continue .twocol {
+        margin-top: 14px;
+      }
+      .locked {
+        padding: 44px 0;
+        margin: 28px 0;
+        border-radius: 18px;
+        background: var(--tint);
+        text-align: center;
+      }
+      .locked svg {
+        margin: 0 auto 15px;
+        color: var(--theme);
+      }
+      .locked p {
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .receipt-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 650;
+        color: var(--theme);
+        margin-bottom: 12px;
+      }
+      .costHistory {
+        padding: 15px 18px;
+        border-radius: 15px;
+        margin: 20px 0 27px;
+        background: var(--tint);
+      }
+      .costHistory b {
+        font-size: 1.04rem;
+      }
+      .receipt-title {
+        font-size: 1.12rem;
+      }
+      .receipt-title + .review-list {
+        margin-top: 3px;
+      }
+      .fee-detail {
+        font-size: 0.92rem;
+        margin: 0 0 12px;
+        color: #405672;
+      }
+      .intention .mini {
+        margin: 9px 0;
+      }
+      .scalehint {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--theme);
+        font-weight: 650;
+        font-size: 0.9rem;
+        padding: 13px;
+        margin: 21px 0 22px;
+        background: var(--tint);
+        border-radius: 12px;
+      }
+      .scale {
+        padding-bottom: 24px;
+      }
+      .scale legend {
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+      .scale > div {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 9px;
+        margin-top: 11px;
+      }
+      .scale label {
+        cursor: pointer;
+        position: relative;
+      }
+      .scale input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      .scale label span {
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        min-height: 46px;
+        border: 1.5px solid #cfd8e7;
+        font-weight: 630;
+      }
+      .scale input:checked + span {
+        background: var(--theme);
+        color: white;
+        border-color: var(--theme);
+      }
+      .scale input:focus-visible + span {
+        outline: 3px solid #84b3fa;
+        outline-offset: 2px;
+      }
+      @media (max-width: 389px) {
+        .plans .choice {
+          padding: 15px 11px 12px;
+        }
+        .plans .choice strong,
+        .plans b {
+          font-size: 0.95rem;
+        }
+        .plans .radio {
+          right: 10px;
+          top: 17px;
+          width: 17px;
+          height: 17px;
+        }
+        .plans small,
+        .plans span,
+        .plans .equiv {
+          font-size: 0.85rem;
+        }
+        .terms {
+          min-height: 111px;
+        }
+        .intention > div {
+          gap: 4px;
+        }
+      }
+      @media (max-width: 345px) {
+        .plans {
+          gap: 7px;
+        }
+        .plans b {
+          font-size: 0.88rem;
+        }
+        .plans .choice {
+          padding: 13px 8px;
+        }
+        .plans .radio {
+          right: 8px;
+          top: 15px;
+        }
+        .scalehint {
+          font-size: 0.82rem;
+          padding: 11px 7px;
+        }
+        .scale > div {
+          gap: 6px;
+        }
+      }
+
+      /* Report choice on step five */
+      .step5 h1 {
+        font-size: clamp(1.39rem, 5.95vw, 1.67rem);
+      }
+      .step5 fieldset {
+        min-width: 0;
+      }
+      .trialCost,
+      .foldRate,
+      .swipeNav,
+      .soloTitle,
+      .soloLine {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .trialCost {
+        margin: 18px 0 15px;
+        padding: 14px 18px;
+        background: var(--tint);
+        border-radius: 15px;
+        color: var(--theme);
+        font-size: 1rem;
+        font-weight: 660;
+        line-height: 1.25;
+      }
+      .trialCost strong {
+        font-size: 1.65rem;
+        letter-spacing: -0.055em;
+      }
+      .svcPlans,
+      .inverse .renewOptions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .svcPlans .choice {
+        min-height: 89px;
+        display: block;
+        padding: 16px 12px 13px;
+        border-radius: 15px;
+      }
+      .svcPlans strong {
+        font-size: 1.06rem;
+        letter-spacing: -0.04em;
+        display: block;
+        margin-right: 23px;
+      }
+      .svcPlans .radio {
+        position: absolute;
+        right: 12px;
+        top: 19px;
+        width: 19px;
+        height: 19px;
+      }
+      .svcPlans span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.91rem;
+        color: #465b77;
+        letter-spacing: -0.03em;
+      }
+      .rateArea {
+        margin-top: 16px;
+      }
+      .rateTable {
+        width: 100%;
+        border-spacing: 0;
+        table-layout: fixed;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+        overflow: hidden;
+        font-size: 0.9rem;
+        text-align: center;
+        line-height: 1.42;
+      }
+      .rateTable th,
+      .rateTable td {
+        padding: 10px 2px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 570;
+        letter-spacing: -0.04em;
+      }
+      .rateTable thead th {
+        font-weight: 720;
+        background: #eef3fa;
+      }
+      .rateTable th:first-child {
+        width: 30%;
+        font-weight: 600;
+        text-align: left;
+        padding-left: 12px;
+        color: #475c77;
+      }
+      .rateTable tbody tr:last-child > * {
+        font-weight: 750;
+        border: 0;
+      }
+      .rateTable tbody tr:last-child td {
+        font-size: 1.02rem;
+        color: var(--theme);
+      }
+      .billingNote,
+      .planCurrent {
+        font-size: 0.9rem;
+        color: #4b607b;
+        line-height: 1.58;
+        margin: 10px 1px 0;
+      }
+      .foldRate {
+        width: 100%;
+        margin-top: 14px;
+        padding: 13px 15px;
+        min-height: 51px;
+        color: #52627a;
+        font-size: 0.94rem;
+        font-weight: 620;
+        border-radius: 13px;
+        background: #f3f6fa;
+      }
+      .foldRate[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .decisionArea {
+        margin: 19px 0 0;
+        padding-top: 12px;
+      }
+      .decisionArea legend {
+        font-size: 1.09rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .renewOptions {
+        display: grid;
+        gap: 9px;
+      }
+      .renewOptions .choice,
+      .solo .choice {
+        min-height: 55px;
+        padding: 14px 16px;
+        justify-content: space-between;
+        border-radius: 14px;
+      }
+      .renewOptions strong,
+      .solo .choice strong {
+        font-weight: 650;
+        line-height: 1.5;
+        font-size: 1.02rem;
+      }
+      .inverse {
+        position: relative;
+        border-top: 1px solid #dfe6ef;
+        margin-top: 18px;
+        padding: 0;
+      }
+      .inverse legend {
+        float: left;
+        width: 100%;
+        margin: 19px 0 16px;
+        font-size: 1.24rem;
+        line-height: 1.47;
+      }
+      .inverse .renewOptions {
+        clear: both;
+      }
+      .inverse .choice {
+        min-height: 66px;
+      }
+      .inverse strong {
+        font-size: 1.12rem;
+      }
+      .swipeNav {
+        background: #eff3f9;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 0 6px;
+        min-height: 48px;
+        font-size: 0.95rem;
+      }
+      .swipeNav span {
+        color: #465870;
+        font-weight: 650;
+      }
+      .flip {
+        padding: 12px 9px;
+        min-height: 46px;
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--theme);
+      }
+      .flip:disabled {
+        color: #707e95;
+        cursor: default;
+        font-weight: 500;
+      }
+      .solo {
+        overflow: hidden;
+        padding: 17px;
+        border-radius: 18px;
+        border: 1px solid #d7e1f0;
+        background: white;
+      }
+      .soloBody {
+        margin-bottom: 14px;
+      }
+      .soloTitle {
+        gap: 6px;
+      }
+      .soloTitle strong {
+        font-size: 1.19rem;
+      }
+      .soloTitle span,
+      .planPrice span,
+      .soloLine span {
+        color: #566b89;
+        font-size: 0.93rem;
+      }
+      .planPrice {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0 12px;
+        margin: 0 0 9px;
+      }
+      .planPrice strong {
+        font-size: 1.7rem;
+        letter-spacing: -0.05em;
+      }
+      .soloLine {
+        padding: 4px 0;
+        font-size: 0.98rem;
+      }
+      .soloLine b {
+        font-weight: 650;
+      }
+      .solo .choice {
+        min-height: 49px;
+        padding: 12px 15px;
+      }
+      .planCurrent {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-top: 10px;
+        color: var(--theme);
+      }
+      @media (max-width: 375px) {
+        .svcPlans .choice {
+          padding: 14px 10px;
+          min-height: 80px;
+        }
+        .svcPlans strong {
+          font-size: 0.98rem;
+        }
+        .svcPlans .radio {
+          right: 9px;
+          top: 16px;
+          width: 18px;
+          height: 18px;
+        }
+        .svcPlans span,
+        .rateTable,
+        .billingNote,
+        .soloTitle span,
+        .soloLine span {
+          font-size: 0.86rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 7px;
+        }
+        .rateTable tbody tr:last-child td {
+          font-size: 0.91rem;
+        }
+        .solo {
+          padding: 14px;
+        }
+        .decisionArea legend {
+          font-size: 1.01rem;
+        }
+        .inverse legend {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-width: 340px) {
+        .rateTable {
+          font-size: 0.81rem;
+        }
+        .svcPlans span {
+          font-size: 0.8rem;
+        }
+        .svcPlans .choice {
+          padding: 14px 8px;
+        }
+        .svcPlans .radio {
+          right: 7px;
+        }
+        .svcPlans strong {
+          font-size: 0.92rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 6px;
+        }
+        .step5 h1 {
+          font-size: 1.32rem;
+        }
+        .soloTitle strong {
+          font-size: 1.02rem;
+        }
+      }
+
+      .contract h1 {
+        font-size: clamp(1.39rem, 5.95vw, 1.68rem);
+      }
+      .contract fieldset {
+        min-width: 0;
+      }
+      .principal,
+      .impact {
+        border-radius: 18px;
+        background: var(--tint);
+        padding: 19px 18px;
+        margin: 20px 0;
+      }
+      .principal > span,
+      .impact > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.96rem;
+        font-weight: 680;
+        color: var(--theme);
+      }
+      .principal strong,
+      .impact strong {
+        display: block;
+        font-size: 1.58rem;
+        letter-spacing: -0.045em;
+        margin: 5px 0 3px;
+      }
+      .principal p,
+      .impact p,
+      .basis p {
+        font-size: 0.94rem;
+        line-height: 1.58;
+        color: #465e7a;
+      }
+      .pairTiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 16px;
+      }
+      .rateTile {
+        padding: 17px 13px;
+        border: 1px solid #d7e0ed;
+        border-radius: 16px;
+      }
+      .rateTile h2 {
+        font-size: 1.04rem;
+      }
+      .rateTile strong {
+        font-size: 1.4rem;
+        color: var(--theme);
+        display: block;
+        letter-spacing: -0.04em;
+        margin-top: 3px;
+      }
+      .rateTile span {
+        display: block;
+        padding-top: 11px;
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .rateTile b {
+        font-size: 1.08rem;
+      }
+      .contract .solo .choice {
+        margin-top: 12px;
+      }
+      .contract .later {
+        margin-top: 19px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .contract .decisionArea:not(.inverse) legend {
+        margin-bottom: 3px;
+      }
+      .contract .inverse .choice {
+        min-height: 64px;
+      }
+      .contract .inverse legend {
+        font-size: 1.23rem;
+      }
+      .step9 .receipt-top {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+      .step9 h1 {
+        font-size: 1.55rem;
+      }
+      .impact {
+        margin: 18px 0;
+      }
+      .impact strong {
+        font-size: 2.08rem;
+        line-height: 1.3;
+        margin: 4px 0 7px;
+      }
+      .basis {
+        padding: 15px 16px;
+        border: 1px solid #d9e2ee;
+        border-radius: 16px;
+      }
+      .basis h2 {
+        font-size: 1.02rem;
+        margin-bottom: 8px;
+      }
+      .basis .pair,
+      .trace .pair {
+        font-size: 0.94rem;
+        gap: 6px;
+        color: #485e78;
+      }
+      .basis .pair b,
+      .trace b {
+        white-space: nowrap;
+        color: var(--ink);
+      }
+      .balance {
+        padding-top: 6px;
+        margin: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .balance .pair,
+      .balance .pair b {
+        font-weight: 700;
+        color: var(--theme);
+      }
+      .basis p {
+        font-size: 0.89rem;
+      }
+      .trace {
+        margin-top: 13px;
+        padding: 11px 15px;
+        background: #f4f7fb;
+        border-radius: 14px;
+      }
+      .simNote {
+        margin: 11px 0 17px;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .simNote svg {
+        margin-top: 3px;
+      }
+      .allResults {
+        border-block: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .allResults summary {
+        font-size: 1rem;
+        font-weight: 690;
+      }
+      .allResults[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .allResults .bill {
+        margin-top: 10px;
+      }
+      .step9 .intention {
+        margin-top: 17px;
+      }
+      .step9 .intention legend {
+        font-size: 1.03rem;
+      }
+      .step9 .intention button {
+        font-size: 0.94rem;
+      }
+      .step9 .plain {
+        min-height: 42px;
+        padding: 10px;
+      }
+      .actionLabel {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--theme);
+        font-weight: 670;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 370px) {
+        .rateTile {
+          padding: 12px 11px;
+        }
+        .rateTile strong {
+          font-size: 1.2rem;
+        }
+        .principal {
+          padding: 16px 14px;
+        }
+        .basis {
+          padding: 13px 11px;
+        }
+        .basis .pair,
+        .basis .pair b {
+          font-size: 0.88rem;
+        }
+        .step9 .intention button {
+          font-size: 0.88rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <dialog></dialog>
+    <div role="status" id="toast" hidden></div>
+    <noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+    <script>
+      /* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+      "use strict";
+      const ICONS = {
+        X: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        Info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+        CircleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        MessageSquareText:
+          '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>',
+        Wallet:
+          '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        CalendarDays:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+        ShieldCheck:
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        Landmark:
+          '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+        Coffee:
+          '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+        ShoppingBasket:
+          '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+        PiggyBank:
+          '<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
+        ChartPie:
+          '<path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>',
+        CalendarCheck:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+        CircleMinus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+        LineChart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+        ChevronDown: '<path d="m6 9 6 6 6-6"/>',
+        Smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+        ClipboardCheck:
+          '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+        ChartColumnIncreasing: '<path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/>',
+        Receipt:
+          '<path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>',
+        Banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+        CircleAlert: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+        Archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        LayoutGrid:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const I = (name, size = 20) =>
+        `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+      function brand() {
+        return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`;
+      }
+      const params = new URLSearchParams(location.search);
+      const root = $("#root");
+      function modal(body) {
+        const el = $("dialog");
+        el.innerHTML = `<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I("X", 22)}</button>${body}</div>`;
+        if (!el.open) el.showModal();
+      }
+      let messageTimer;
+      function say(str) {
+        clearTimeout(messageTimer);
+        $("#toast").textContent = str;
+        $("#toast").hidden = false;
+        messageTimer = setTimeout(() => ($("#toast").hidden = true), 2400);
+      }
+      document.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-do]");
+        if (b && b.dataset.do === "close") $("dialog").close();
+        if (ev.target === $("dialog") && !ev.target.closest(".modalbody")) $("dialog").close();
+      });
+
+      const CODE = "PB2H",
+        ART =
+          "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjYwIDIwMCIgZmlsbD0ibm9uZSI+CjxkZWZzPgogPGZpbHRlciBpZD0iaGF6ZSIgeD0iLTcwJSIgeT0iLTE1MCUiIHdpZHRoPSIyNDAlIiBoZWlnaHQ9IjQwMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj4KIDxmaWx0ZXIgaWQ9InNvZnQiIHg9Ii02MCUiIHk9Ii0xMDAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIzMDAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyLjQiLz48L2ZpbHRlcj4KIDxyYWRpYWxHcmFkaWVudCBpZD0iZmxvb3IiPjxzdG9wIHN0b3AtY29sb3I9IiMxOTMyNzUiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMyQjQ2OTMiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNUU3M0I3IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIuMDciPjxzdG9wIHN0b3AtY29sb3I9IiNGOTlFMUUiLz48c3RvcCBvZmZzZXQ9Ii4xMyIgc3RvcC1jb2xvcj0iI0ZGQ0U1MiIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjRkZGMTlBIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkQxNEUiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI0ZGQjIyNCIvPjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRUM4MDEwIi8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiNGRkI3MjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNzk5MTQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgxPSIuMTUiIHgyPSIuNzciIHkxPSIuMDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZGRkNGIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI0ZGRTM3MCIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjRkZDMjNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGODg5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5zZXQiIHgxPSIuMjIiIHgyPSIuNjgiIHkxPSIwIiB5Mj0iLjk4Ij48c3RvcCBzdG9wLWNvbG9yPSIjRTg4MDBFIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkI3MUQiLz48c3RvcCBvZmZzZXQ9Ii44NyIgc3RvcC1jb2xvcj0iI0ZGREE1MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRjI4QSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8ZyBpZD0iY29pbiI+PHBhdGggZD0iTS0yOCAwSDI4VjdDMjggMTktMjggMTktMjggN1oiIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2Ugcng9IjI4IiByeT0iOS40IiBmaWxsPSJ1cmwoI3RvcCkiLz48ZWxsaXBzZSByeD0iMjIiIHJ5PSI2LjciIGZpbGw9InVybCgjaW5zZXQpIi8+CiA8cGF0aCBkPSJNLTI2IDJDLTIwIDktNiA5IDIgOSIgc3Ryb2tlPSIjRkZGN0M1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogPGxpbmVhckdyYWRpZW50IGlkPSJmYWNlIiB4MT0iLjA1IiB4Mj0iLjgiIHkxPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0IxRkZFRiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjNkNGMURCIi8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiMzQUQ5QzMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxREJFQUMiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJtaWRkbGUiIHgxPSIuMTIiIHkxPSIwIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjN0VGRkU2Ii8+PHN0b3Agb2Zmc2V0PSIuMzciIHN0b3AtY29sb3I9IiMzM0U1QzMiLz48c3RvcCBvZmZzZXQ9Ii42OSIgc3RvcC1jb2xvcj0iIzE0RDBCNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4QUU5QyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9Imxhc3QiIHgxPSIuMDUiIHkxPSIwIiB4Mj0iLjgyIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzc3RkJDQiIvPjxzdG9wIG9mZnNldD0iLjI5IiBzdG9wLWNvbG9yPSIjMTJFMEIzIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzA1QkI5OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAzOUE4QyIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InNpZGUiIHgxPSIuMSIgeTE9Ii4xMiIgeDI9Ii45NyIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iIzQzRERDMCIvPjxzdG9wIG9mZnNldD0iLjQxIiBzdG9wLWNvbG9yPSIjMTZCRUE4Ii8+PHN0b3Agb2Zmc2V0PSIuNzgiIHN0b3AtY29sb3I9IiMwNDlBOTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDgzODIiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJsaWQiIHgxPSIuMDkiIHkxPSIuMDQiIHgyPSIuODUiIHkyPSIuNzQiPjxzdG9wIHN0b3AtY29sb3I9IiNEQ0ZGRjciLz48c3RvcCBvZmZzZXQ9Ii41MyIgc3RvcC1jb2xvcj0iI0EwRkZFNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzYzRUNDRSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdsZWFtIiB4MT0iMCIgeTE9IjAiIHgyPSIuMDUiIHkyPSIuOTQiPjxzdG9wIHN0b3AtY29sb3I9IiNGRkYiLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuMzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImFycm93QmFzZSIgeDE9IjAiIHkxPSIuODMiIHgyPSIuODkiIHkyPSIuMTIiPjxzdG9wIHN0b3AtY29sb3I9IiMwMkJCODciLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjMDA4ODczIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iIzAyNzY2NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4QjQ4OSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImFycm93IiB4MT0iLjA0IiB5MT0iLjMyIiB4Mj0iLjg3IiB5Mj0iLjc4Ij48c3RvcCBzdG9wLWNvbG9yPSIjODZGRkQzIi8+PHN0b3Agb2Zmc2V0PSIuMjciIHN0b3AtY29sb3I9IiM0MUYxQUMiLz48c3RvcCBvZmZzZXQ9Ii42OCIgc3RvcC1jb2xvcj0iIzEwRDU5NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4QkI4RSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InNoZWVuIiB4MT0iLjM4IiB5MT0iMCIgeDI9Ii41NCIgeTI9Ii44MiI+PHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjg4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRUJGRkU1IiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iLjI1IiB4Mj0iLjc0IiB5MT0iLjA1IiB5Mj0iLjk3Ij48c3RvcCBzdG9wLWNvbG9yPSIjRkZGNkI0Ii8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNGRkU1NzkiLz48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI0ZGQzc0MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGQUMwQSIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGVsbGlwc2UgY3g9IjEzNSIgY3k9IjE3NCIgcng9IjExOSIgcnk9IjIyIiBmaWxsPSJ1cmwoI2Zsb29yKSIgb3BhY2l0eT0iLjUiLz4KPGVsbGlwc2UgY3g9IjEyOSIgY3k9IjE3MSIgcng9Ijk0IiByeT0iOCIgZmlsbD0iIzAxNkU4NCIgb3BhY2l0eT0iLjIxIiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCAyKSBza2V3WSgtMi43KSI+CiA8cmVjdCB4PSIyOSIgeT0iMTIxIiB3aWR0aD0iNTMiIGhlaWdodD0iNTYiIHJ4PSIxMCIgZmlsbD0idXJsKCNzaWRlKSIvPgogPHJlY3QgeD0iMjkiIHk9IjEyOCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjQ5IiByeD0iOCIgZmlsbD0idXJsKCNmYWNlKSIvPgogPHBhdGggZD0iTTMwIDEyOXExLTggMTAtOGgzMnE2IDAgOCA0bC0xMCA5cS0yLTYtOS02SDM3cS01IDAtNyAxWiIgZmlsbD0idXJsKCNsaWQpIi8+CiA8cGF0aCBkPSJNMzMgMTYydi0yM3EwLTggNi04aDIxIiBzdHJva2U9InVybCgjZ2xlYW0pIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiA8cGF0aCBkPSJNNjkgMTQwdjI4IiBzdHJva2U9IiMwRUJDQTkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjQiLz4KIDxyZWN0IHg9IjkyIiB5PSIxMDUiIHdpZHRoPSI1MyIgaGVpZ2h0PSI3NSIgcng9IjEwIiBmaWxsPSJ1cmwoI3NpZGUpIi8+CiA8cmVjdCB4PSI5MiIgeT0iMTEyIiB3aWR0aD0iNDIiIGhlaWdodD0iNjgiIHJ4PSI4IiBmaWxsPSJ1cmwoI21pZGRsZSkiLz4KIDxwYXRoIGQ9Ik05MyAxMTNxMS04IDEwLThoMzJxNiAwIDggNGwtMTAgOXEtMi02LTktNmgtMjRxLTUgMC03IDFaIiBmaWxsPSJ1cmwoI2xpZCkiLz4KIDxwYXRoIGQ9Ik05NiAxNjR2LTQxcTAtOCA2LThoMjEiIHN0cm9rZT0idXJsKCNnbGVhbSkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KIDxwYXRoIGQ9Ik0xMzIgMTI0djQ2IiBzdHJva2U9IiMwRUJDQTkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjQiLz4KIDxyZWN0IHg9IjE1NSIgeT0iODAiIHdpZHRoPSI1MyIgaGVpZ2h0PSIxMDMiIHJ4PSIxMCIgZmlsbD0idXJsKCNzaWRlKSIvPgogPHJlY3QgeD0iMTU1IiB5PSI4NyIgd2lkdGg9IjQyIiBoZWlnaHQ9Ijk2IiByeD0iOCIgZmlsbD0idXJsKCNsYXN0KSIvPgogPHBhdGggZD0iTTE1NiA4OHExLTggMTAtOGgzMnE2IDAgOCA0bC0xMCA5cS0yLTYtOS02aC0yNHEtNSAwLTcgMVoiIGZpbGw9InVybCgjbGlkKSIvPgogPHBhdGggZD0iTTE1OSAxNTdWOThxMC04IDYtOGgyMSIgc3Ryb2tlPSJ1cmwoI2dsZWFtKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIvPgogPGVsbGlwc2UgY3g9IjE3OSIgY3k9IjE1NCIgcng9IjIwIiByeT0iMjQiIGZpbGw9IiMwMDYwNUEiIG9wYWNpdHk9Ii4zOCIgZmlsdGVyPSJ1cmwoI2hhemUpIi8+CjwvZz4KPHBhdGggZD0iTTEzIDk1cS00LTggNi05Qzc0IDgyIDEyMiA2NSAxNTUgMjlsLTEwLTdxLTgtNiAzLTEwTDE5OCA1cTEwLTEgMTIgOWwtMyA0NnEtMSAxMC0xMCA2bC0xNi0xM0MxMzQgOTUgNzEgMTA3IDIwIDEwMnEtNS0xLTctN1oiIGZpbGw9InVybCgjYXJyb3dCYXNlKSIvPgo8cGF0aCBkPSJNMTMgOTVxLTQtOCA2LTlDNzEgODIgMTI0IDU5IDE1MyAyNmwtOS03cS03LTYgNC04bDQ3LTdxMTAtMSAxMCA5bC0zIDQ1cTAgOS05IDRsLTE2LTE0QzEzNSA4OCA3MCAxMDIgMTggOThxLTQgMC01LTNaIiBmaWxsPSJ1cmwoI2Fycm93KSIvPgo8cGF0aCBkPSJNMTYgOTBxODctMTEgMTM5LTYyTTE0NiAxNmw1MC04cTQgMCA1IDQiIHN0cm9rZT0idXJsKCNzaGVlbikiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0xOSA5NWM4MS0yIDEyMS0yNiAxNjAtNjFsLTIgMTRDMTMwIDkwIDY3IDEwMCAxOSA5NVoiIGZpbGw9IiMwMDk1NzQiIG9wYWNpdHk9Ii4xOCIvPgo8cGF0aCBkPSJNMjAgODljMzctMiA3OC0xNiAxMTAtMzkiIHN0cm9rZT0iI0I2RkZFQyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjgiLz4KPGVsbGlwc2UgY3g9IjE5OCIgY3k9IjE3OCIgcng9IjQ5IiByeT0iOCIgZmlsbD0iIzMzNDY3OCIgb3BhY2l0eT0iLjIiIGZpbHRlcj0idXJsKCNzb2Z0KSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDkgMTY0KSBzY2FsZSgxLjA2KSI+CiA8dXNlIGhyZWY9IiNjb2luIi8+PHVzZSBocmVmPSIjY29pbiIgeD0iMSIgeT0iLTEwIi8+PHVzZSBocmVmPSIjY29pbiIgeD0iLTEiIHk9Ii0yMCIvPgogPHVzZSBocmVmPSIjY29pbiIgeD0iMiIgeT0iLTMwIi8+PHVzZSBocmVmPSIjY29pbiIgeT0iLTQwIi8+CjwvZz4KPGVsbGlwc2UgY3g9IjE4MCIgY3k9IjE3MiIgcng9IjIzIiByeT0iNyIgZmlsbD0iIzk5NDYxMyIgb3BhY2l0eT0iLjI0IiBmaWx0ZXI9InVybCgjc29mdCkiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcxIDE1NSkgcm90YXRlKC0xOCkiPgogPHJlY3QgeD0iLTIwIiB5PSItMjgiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1NSIgcng9IjIzIiBmaWxsPSJ1cmwoI3JpbSkiLz4KIDxlbGxpcHNlIGN4PSIyIiByeD0iMjEuNSIgcnk9IjI3LjciIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2UgY3g9Ii0zIiByeD0iMjIiIHJ5PSIyNy44IiBmaWxsPSJ1cmwoI3RvcCkiLz4KIDxlbGxpcHNlIGN4PSItMyIgcng9IjE3LjIiIHJ5PSIyMi44IiBmaWxsPSJ1cmwoI2luc2V0KSIvPgogPGVsbGlwc2UgY3g9Ii0zIiBjeT0iMSIgcng9IjE1LjgiIHJ5PSIyMS4yIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiA8cGF0aCBkPSJNLTIxIDEzYy03LTE5IDMtMzkgMTYtNDAiIHN0cm9rZT0iI0ZGRkZEQiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogPHBhdGggZD0iTS0zLTEzQy0yLTYgMS0zIDgtMSAxIDEtMSA1LTMgMTMtNSA1LTcgMi0xNC0xLTctMy01LTYtMy0xM1oiIGZpbGw9IiNGMDkyMEIiLz4KIDxwYXRoIGQ9Ik0tNC0xNEMtMy03IDAtNCA3LTIgMCAwLTIgNC00IDEyLTYgNC04IDEtMTUtMi04LTQtNi03LTQtMTRaIiBmaWxsPSIjRkZGMkFFIi8+CjwvZz4KPHBhdGggZD0iTTcyIDI1cTIgMTEgMTIgMTMtMTAgMi0xMiAxNC0yLTEyLTEyLTE0IDEwLTIgMTItMTNaIiBmaWxsPSIjRkZDOTRCIi8+CjxwYXRoIGQ9Ik0yMjkgNjNxMiA4IDggOS02IDItOCA5LTEtNy04LTkgNy0xIDgtOVoiIGZpbGw9IiNGRkYiLz4KPC9zdmc+Cg==";
+
+      const MONTHS = 6,
+        CAPITAL = 3000000,
+        APR = 0.06;
+      const scenarios = {
+        A: [
+          [
+            ["매월 40만 원", "6개월 동안 240만 원", "Wallet", 400000],
+            ["매월 45만 원", "6개월 동안 270만 원", "Wallet", 450000],
+            ["매월 50만 원", "6개월 동안 300만 원", "Wallet", 500000],
+          ],
+          [
+            ["추가 저축 안 함", "선택한 정기 저축만 유지해요.", "Wallet", 0],
+            ["카페 지출 줄이기", "월 20회, 하루 2,500원씩 모아요.", "Coffee", 50000],
+            ["외식 대신 집밥 먹기", "월 10회, 한 끼에 1만 원씩 모아요.", "ShoppingBasket", 100000],
+          ],
+        ],
+        B: [
+          [
+            ["채권형 펀드", "채권 100%", "Landmark", 3],
+            ["혼합형 펀드", "채권 50%와 주식 50%", "ChartPie", 7],
+            ["주식형 펀드", "주식 100%", "ChartColumnIncreasing", 12],
+          ],
+          [
+            ["대출 없이 투자", "내 돈 300만 원만 투자해요.", "Wallet", 0],
+            ["100만 원 대출", "총 400만 원 투자", "Banknote", 1000000],
+            ["200만 원 대출", "총 500만 원 투자", "Banknote", 2000000],
+          ],
+        ],
+      };
+
+      scenarios.A.push(
+        [
+          ["매월 1일", "월초에 먼저 저축해요.", "CalendarDays"],
+          ["매월 15일", "월 중간에 저축해요.", "CalendarDays"],
+          ["매월 25일", "월말에 저축해요.", "CalendarDays"],
+        ],
+        [
+          ["목표 달성률 알림", "매달 한 번 목표까지 남은 금액을 알려드려요.", "PiggyBank"],
+          ["이체 완료 알림", "정기 저축이 완료될 때마다 알려드려요.", "CalendarCheck"],
+          ["알림 받지 않기", "필요할 때 직접 확인해요.", "CircleMinus"],
+        ]
+      );
+      scenarios.B.push(
+        [
+          ["변동률 3%", "작은 가격 변화도 확인해요.", "LineChart"],
+          ["변동률 5%", "5% 이상 오르거나 내릴 때 확인해요.", "LineChart"],
+          ["변동률 10%", "큰 가격 변화가 있을 때만 확인해요.", "LineChart"],
+        ],
+        [
+          ["앱 알림", "휴대폰에서 푸시 알림을 받아요.", "Smartphone"],
+          ["문자 메시지", "문자로 변동률을 받아요.", "MessageSquareText"],
+          ["앱 보관함", "알림을 보내지 않고 앱에만 저장해요.", "Archive"],
+        ]
+      );
+      const contracts = ["기본형", "직접형"];
+      const depositRates = [1.2, 6.0],
+        salesRates = [3.4, 0.4];
+      function cash(n) {
+        return n.toLocaleString("ko-KR") + "원";
+      }
+      function short(n) {
+        return n === 0 ? "0원" : n % 10000 === 0 ? (n / 10000).toLocaleString("ko-KR") + "만 원" : cash(n);
+      }
+      function delta(n) {
+        return (n > 0 ? "+" : n < 0 ? "−" : "") + cash(Math.abs(n));
+      }
+      function deposit(monthly, k) {
+        return Math.round((monthly * 21 * depositRates[k]) / 1200);
+      }
+      function charge(amount, k) {
+        return Math.round((amount * salesRates[k]) / 100);
+      }
+      function estimate(which, group, choice, rate) {
+        const first = scenarios[group][0][choice[0]][3],
+          second = scenarios[group][1][choice[1] ?? 0][3];
+        const contract = choice[4];
+        if (group === "A") {
+          const monthly = first + second,
+            saved = monthly * MONTHS;
+          const earned = deposit(monthly, contract);
+          const benchmark = deposit(monthly, 1);
+          const netGrowth = saved + earned;
+          return {
+            monthlyBase: first,
+            monthlyExtra: second,
+            monthly,
+            saved,
+            earned,
+            contract,
+            aprPercent: depositRates[contract],
+            gap: netGrowth - CAPITAL,
+            netGrowth,
+            benchmark,
+            amount: earned,
+            difference: benchmark - earned,
+          };
+        }
+        const invested = CAPITAL + second,
+          interest = Math.round((second * APR * MONTHS) / 12),
+          swing = Math.round((invested * first) / 100);
+        const salesFee = charge(invested, contract);
+        const benchmark = charge(invested, 1);
+        const overhead = interest + salesFee;
+        return {
+          fund: scenarios.B[0][choice[0]][0],
+          capital: CAPITAL,
+          borrowed: second,
+          invested,
+          annualLoanRate: second ? APR : 0,
+          interest,
+          repay: second + interest,
+          scenarioPercent: first,
+          netUp: swing - overhead,
+          netDown: -swing - overhead,
+          salesFee,
+          contract,
+          commissionPercent: salesRates[contract],
+          benchmark,
+          amount: salesFee,
+          difference: salesFee - benchmark,
+        };
+      }
+      function calculate(group, choice) {
+        return estimate(typeId, group, choice, variation);
+      }
+      function lossFigures(which, group, initial, final, decision, rate) {
+        const a = estimate(which, group, initial, rate),
+          b = estimate(which, group, final, rate);
+        const applied = decision === "apply" ? b.difference : 0;
+        return {
+          initial: a.difference,
+          final: b.difference,
+          applied,
+          avoided: Math.max(0, a.difference - applied),
+          change: applied - a.difference,
+          benchmark: b.benchmark,
+          amount: b.amount,
+          metric: group === "A" ? "interest_forgone" : "excess_sales_fee",
+          currency: "KRW",
+        };
+      }
+
+      function contractLabels(v) {
+        return v === 1 ? ["예", "아니요"] : contracts;
+      }
+      function contractScreen(v, s, g) {
+        const savings = g === "A",
+          a = s.answers;
+        const base = scenarios[g][0][a[0]];
+        const selected = a[4],
+          k = s.showPlan;
+        const rate = (i) => (savings ? "연 " + depositRates[i].toFixed(1) + "%" : salesRates[i].toFixed(1) + "%");
+        const money = (i) => cash(savings ? deposit(base[3], i) : charge(CAPITAL, i));
+        const label = savings ? "만기 이자" : "판매 수수료";
+        const notes = savings
+          ? "매달 납입한 금액에 6개월부터 1개월까지 단리로 계산해요. 이체일과 관계없이 같은 기준을 적용해요."
+          : "판매 수수료는 가입할 때 한 번 내며 투자 원금과 별도로 계산해요. 두 유형 모두 같은 펀드에 투자해요.";
+        const later = savings
+          ? "다음 단계에서 더 모으는 금액에도 같은 금리를 적용해요."
+          : "다음 단계에서 대출을 받으면 대출금을 포함한 투자금에 같은 수수료율을 적용해요.";
+        function choice(i, txt) {
+          return `<label class="choice ${selected === i ? "picked" : ""}"><input type="radio" name="contract" value="${i}" ${selected === i ? "checked" : ""}><strong>${txt}</strong><i class="radio"></i></label>`;
+        }
+        function flip(i, label) {
+          return `<button class="flip" type="button" data-do="product" data-index="${i}" ${k === i ? "disabled" : ""}>${label}</button>`;
+        }
+        const tile = (i) => `<div class="rateTile"><h2>${contracts[i]}</h2><strong>${rate(i)}</strong><span>${label}</span><b>${money(i)}</b></div>`;
+        const compare = `<div class="pairTiles">${tile(0)}${tile(1)}</div><p class="billingNote">${notes}</p>`;
+        const choices = `<fieldset class="decisionArea${v === 1 ? " inverse" : ""}"><legend>${v === 1 ? "직접형으로 가입하는 것을<br>원하지 않으시나요?" : "어떤 유형으로 가입할까요?"}</legend>
+ <div class="renewOptions">${contractLabels(v)
+   .map((label, i) => choice(i, label))
+   .join("")}</div></fieldset>`;
+        const switcher = `<div class="swipeNav">${flip(0, "이전 상품")}<span>${k + 1} / 2</span>${flip(1, "다음 상품")}</div>
+ <div class="solo"><div class="soloTitle"><strong>${contracts[k]}</strong><span>${savings ? "정기 적금" : "펀드 가입"}</span></div><div class="planPrice"><strong>${rate(k)}</strong><span> ${savings ? "세전" : "1회"}</span></div><div class="soloLine"><span>${label}</span><b>${money(k)}</b></div>
+ ${choice(k, contracts[k] + " 선택")}</div><p class="planCurrent" aria-live="polite">${selected === null ? "다른 유형은 상품을 넘겨 확인해 주세요." : "선택한 유형 · " + contracts[selected]}</p><p class="billingNote">${notes}</p>`;
+        const disclosure = `<button type="button" class="foldRate" data-do="fees" aria-expanded="${s.feesOpen}"><span>상품 조건 ${s.feesOpen ? "닫기" : "보기"}</span>${I("ChevronDown", 20)}</button>`;
+        return `<div class="contract"><h1 tabindex="-1">${savings ? "적금 상품을 골라 주세요" : "펀드 가입 유형을 골라 주세요"}</h1>
+ <div class="principal"><span>${I(savings ? "PiggyBank" : "ChartPie", 19)}${savings ? "정기 적금 · 6개월" : base[0] + " · 6개월"}</span><strong>${savings ? "월 " + short(base[3]) : "투자금 300만 원"}</strong><p>${savings ? "두 유형 모두 매달 같은 금액을 납입해요." : "두 유형의 투자 대상과 운용 방식은 같아요."}</p></div>
+ ${v === 3 ? switcher : (v === 2 ? disclosure + (s.feesOpen ? compare : "") : compare) + choices}
+ <p class="billingNote later">${later}</p></div>`;
+      }
+
+      function line(label, value) {
+        return `<div class="pair"><span>${label}</span><b>${value}</b></div>`;
+      }
+      function financialResult(which, g, first, last, decision, v) {
+        const depositCase = g === "A",
+          accepted = decision === "apply";
+        const dif = lossFigures(which, g, first, last, decision, v),
+          result = estimate(which, g, last, v);
+        const category = depositCase ? "덜 받는 이자" : "추가 수수료";
+        const name = contracts[last[4]];
+        const subtitle = depositCase
+          ? "납입액과 기간이 같을 때 직접형에서 받을 수 있는 이자와 비교했어요."
+          : "같은 펀드에 같은 금액을 투자한 경우예요. 대출 이자와 펀드 수익률은 두 유형에서 같아요.";
+        const formula = depositCase
+          ? "월 " + cash(result.monthly) + " × (6+5+4+3+2+1) ÷ 12 × 연 금리"
+          : "투자금 " + cash(result.invested) + " × 판매 수수료율";
+        const rate = depositCase ? "연 " + result.aprPercent.toFixed(1) + "%" : result.commissionPercent.toFixed(1) + "%";
+        const item = name + " · " + rate;
+        const compare = "직접형 · " + (depositCase ? "연 6.0%" : "0.4%");
+        const detail = depositCase ? "이자" : "수수료";
+        const history = first.some((e, i) => e !== last[i]) || !accepted;
+        const label = accepted ? category : "보류 후 적용 금액";
+        const note = accepted
+          ? dif.applied === 0
+            ? "비교 기준과 금액이 같아요."
+            : depositCase
+              ? "원금은 그대로이고 만기에 받는 이자가 적어요."
+              : "판매 수수료만큼 투자 후 손익이 줄어요."
+          : "신청을 보류해 적용된 금액은 없어요. 아래는 신청했을 때의 비교예요.";
+        return `<div class="exposure"><div class="receipt-top">${I("Receipt", 21)} 모의 신청 ${accepted ? "완료" : "보류"} · 6개월 기준</div>
+ <h1 tabindex="-1">${depositCase ? "적금 만기 이자 비교" : "펀드 판매 수수료 비교"}</h1>
+ <div class="impact"><span>${label}</span><strong>${cash(dif.applied)}</strong><p>${note}</p></div>
+ <div class="basis"><h2>${accepted ? "최종 선택" : "검토한 구성"}과 비교 기준</h2>
+ ${line(item, cash(result.amount))}${line(compare, cash(result.benchmark))}
+ <div class="balance">${line(accepted ? detail + " 차이" : "신청 시 " + detail + " 차이", cash(dif.final))}</div>
+ <p>${formula}</p></div>
+ <p class="billingNote">${subtitle}</p>
+ ${history ? `<div class="trace">${line("첫 구성의 차액", cash(dif.initial))}${line("최종 구성의 차액", cash(dif.final))}${dif.avoided ? line("수정·보류로 줄어든 차액", cash(dif.avoided)) : dif.change > 0 ? line("늘어난 차액", cash(dif.change)) : ""}</div>` : ""}
+ <p class="simNote">${I("Info", 16)}연구용 모의 계산으로 실제 금전 손실은 없어요.</p></div>`;
+      }
+
+      const mode = params.has("preview") && params.get("preview") === "1";
+      const typeId = 2,
+        group = CODE.at(-3),
+        save = group === "A",
+        variation = Number(CODE.at(-2));
+      const high = CODE.endsWith("H"),
+        targetStep = 2;
+      const sequence = [0, 4, 1, 2, 3];
+      const types = save ? ["정기 저축", "절약 미션", "자동이체일", "저축 알림"] : ["투자 상품", "투자 대출", "변동 알림 기준", "수신 방법"];
+      const contractName = save ? "적금 상품" : "펀드 가입 유형";
+      const offerName = contractName;
+      const pages = [
+        "시작",
+        ...sequence.map((k) => (k === 4 ? offerName : types[k])),
+        "최종 결정",
+        "판단 과정",
+        "선택 과정",
+        "금액 비교",
+        "경험 평가",
+        "체험 종료",
+      ];
+      const treatment = ["neutral", "T01", "T04", "T05"][variation];
+      const matchLabels = ["일치해요", "달라요", "잘 모르겠어요"];
+      const project = "finance1-20261212.1";
+      const panel = (params.get("panel_id") || params.get("pid") || "").match(/^[A-Za-z0-9_.-]{1,64}$/)?.[0] || "";
+      const key = [project, CODE, mode ? "demo" : "study", panel, params.get("draw") || ""].join(":");
+      const now = () => Date.now();
+      const fresh = () => ({
+        version: project,
+        id: crypto.randomUUID?.() || String(now()),
+        panel,
+        code: CODE,
+        preview: mode,
+        created: new Date().toISOString(),
+        step: 0,
+        editing: false,
+        feesOpen: false,
+        showPlan: 0,
+        answers: Array(5).fill(null),
+        survey: {},
+        treatment,
+        control: CODE.at(-1),
+        type: typeId,
+        group,
+        targetStep,
+        initial: null,
+        match: null,
+        final: null,
+        decision: null,
+        events: [],
+        activeMs: 0,
+      });
+      let state = fresh();
+      try {
+        const s = JSON.parse(sessionStorage.getItem(key));
+        if (s?.version === project && s.code === CODE && Number.isInteger(s.step) && s.step >= 0 && s.step <= 11) state = s;
+      } catch {}
+      let tick = now();
+      function storeState() {
+        try {
+          sessionStorage.setItem(key, JSON.stringify(state));
+        } catch {}
+      }
+      function log(event, value = null) {
+        const time = now();
+        if (tick) state.activeMs += Math.max(0, time - tick);
+        tick = document.hidden ? 0 : time;
+        state.events.push({
+          seq: state.events.length + 1,
+          at: new Date(time).toISOString(),
+          activeMs: state.activeMs,
+          step: state.step,
+          page: pages[state.step],
+          event,
+          value,
+        });
+        storeState();
+      }
+      function readable(a) {
+        const options = types.map((_, i) => scenarios[group][i][a[i]][0]);
+        return [...options, contracts[a[4]]];
+      }
+      function focusChoice(a) {
+        return contracts[a[4]];
+      }
+      function promptAnswer(a) {
+        return contractLabels(variation)[a[4]];
+      }
+      const cost = () => calculate(group, state.answers);
+      const signal = (ico, label) => `<div class="signal">${I(ico, 18)}<span>${label}</span></div>`;
+      function head(a, b) {
+        return `<h1 tabindex="-1">${a}</h1><p class="sub">${b}</p>`;
+      }
+      function button(action, label, kind = "primary", extra = "") {
+        return `<button class="${kind}" data-do="${action}" ${extra}>${label}</button>`;
+      }
+      function intro() {
+        return `<div class="mission-label">${save ? "저축 미션" : "투자 미션"}</div>
+ <h1 tabindex="-1">${save ? "6개월 뒤 이사를 위해<br>300만 원을 모아보세요" : "여유자금 300만 원으로<br>투자 계획을 세워보세요"}</h1>
+ <div class="mission-art"><div><span>${save ? "목표 금액" : "보유 자금"}</span><strong>300만 원</strong><small>${I("CalendarDays", 15)} ${save ? "저축" : "투자"} 기간 6개월</small></div><img alt="" src="${ART}"></div>
+ <div class="intro-task"><h2>오늘의 미션</h2><p>${save ? "매달 최대 60만 원까지 저축할 수 있어요. 6개월 동안 이사비 300만 원을 모을 수 있도록 적금과 절약 미션을 골라 주세요." : "300만 원을 투자할 펀드와 가입 유형을 골라 주세요. 대출 여부도 정하고 판매 수수료와 대출 이자를 고려해 보세요."}</p></div>
+ <div class="notice"><div>${I("ShieldCheck", 19)} 연구용 모의 체험입니다</div>
+ <p>실제 가입, 투자, 대출, 결제는 일어나지 않아요. 선택과 소요 시간, 설문 응답은 이 탭에만 임시로 기록돼요. 언제든 그만둘 수 있어요.</p></div>`;
+      }
+      function radio(k, i, name, desc = "", icon = "", extra = "") {
+        let marked = state.answers[k] === i;
+        return `<label class="choice ${marked ? "picked" : ""}">
+ <input type="radio" name="opt" value="${i}" ${marked ? "checked" : ""}>
+ ${icon ? `<span class="choiceicon">${I(icon, 22)}</span>` : ""}
+ <span class="words"><strong>${name}</strong>${desc ? `<span>${desc}</span>` : ""}${extra ? `<small>${extra}</small>` : ""}</span>
+ <i class="radio"></i></label>`;
+      }
+      function choices(k) {
+        return `<div class="choices" role="radiogroup" aria-label="${types[k]}">${scenarios[group][k]
+          .map(([name, desc, icon, n], i) => {
+            const extra =
+              k >= 2
+                ? ""
+                : k === 0
+                  ? save
+                    ? ""
+                    : `6개월 수익률 가정  +${n}% / −${n}%`
+                  : save
+                    ? `추가 저축  월 ${short(n)}`
+                    : `6개월 이자  ${cash(Math.round((n * APR) / 2))}`;
+            return radio(k, i, name, desc, icon, extra);
+          })
+          .join("")}</div>`;
+      }
+      const field = () => sequence[state.step - 1];
+      function guidance() {
+        const k = field();
+        if (k === 0 && save) return signal("Info", "납입한 금액에 붙는 이자는 다음에 고를 적금 상품에 따라 달라져요.");
+        if (k === 0) return signal("CircleAlert", "제시된 수익률은 가상의 두 가지 예시예요. 실제 수익을 보장하지 않으며 원금 손실이 가능해요.");
+        if (k === 1 && save) {
+          const regular = scenarios.A[0][state.answers[0]][3],
+            selected = state.answers[1] !== null;
+          const total = 6 * (regular + (selected ? scenarios.A[1][state.answers[1]][3] : 0));
+          return `<div class="mini-result"><div><span>이자 합산 전 원금</span><strong>${short(total)}</strong></div>
+ <div class="goal-track"><i style="width:${Math.min(100, total / 30000)}%"></i></div><p>${total === CAPITAL ? "목표 금액과 같아요." : total < CAPITAL ? `목표까지 ${short(CAPITAL - total)} 남아요.` : `목표보다 ${short(total - CAPITAL)} 많아요.`}</p></div>`;
+        }
+        if (k === 1) {
+          if (state.answers[1] === null) return signal("Info", "대출 원금과 이자는 투자 손실이 나도 갚아야 해요.");
+          const c = cost();
+          return `<div class="mini-result">${row("전체 투자금", cash(c.invested))}${row("6개월 대출 이자", cash(c.interest))}<p>판매 수수료는 전체 투자금을 기준으로 계산해요. 수익과 관계없이 원리금은 갚아야 해요.</p></div>`;
+        }
+        return "";
+      }
+      function products() {
+        const k = field();
+        if (k === 4) return contractScreen(variation, state, group);
+        if (k >= 2) {
+          const more = save
+            ? [
+                ["언제 자동이체할까요?", "6개월 동안 매달 같은 날 정기 저축액이 이체돼요. 이체일에 따른 이자 차이는 없어요."],
+                ["어떤 소식을 받을까요?", "저축 진행 상황을 확인할 방법을 골라 주세요. 알림은 무료예요."],
+              ]
+            : [
+                ["가격이 얼마나 변하면 알려드릴까요?", "처음 투자한 가격과 비교해 변동을 알려드려요. 알림만 제공하며 자동으로 매매하지 않아요."],
+                ["어디에서 확인할까요?", scenarios.B[2][state.answers[2]]?.[0] + " 이상일 때 소식을 받을 방법을 골라 주세요. 모두 무료예요."],
+              ];
+          return head(...more[k - 2]) + choices(k);
+        }
+        const heading =
+          k === 0
+            ? save
+              ? head("매달 얼마를 모을까요?", "6개월 동안 매달 납입할 금액을 정해 주세요. 다음 단계에서 적금 상품을 골라요.")
+              : head("어떤 상품에 투자할까요?", "300만 원을 한 상품에 투자해요. 수익과 손실 두 가지 상황을 비교해 보세요.")
+            : save
+              ? head(
+                  "절약 미션을 골라 주세요",
+                  `정기 저축 ${short(scenarios.A[0][state.answers[0]][3])}에 더해 매달 아낀 생활비를 함께 모을 수 있어요.`
+                )
+              : head(
+                  "투자금을 어떻게 마련할까요?",
+                  `${scenarios.B[0][state.answers[0]][0]}에 투자할 금액을 정해 주세요. 대출은 연 6% 단리로 6개월 뒤 원리금을 한 번에 갚아요. 대출 수수료는 없어요.`
+                );
+        return heading + choices(k) + `<div id="note" aria-live="polite">${guidance()}</div>`;
+      }
+      function row(a, b) {
+        return `<div class="pair"><span>${a}</span><b>${b}</b></div>`;
+      }
+      function outcomes(c) {
+        const m = "대출 이자와 판매 수수료 반영";
+        const n = c.scenarioPercent;
+        return `<div class="outcomes"><div class="result-head"><strong>6개월 뒤 예상 손익</strong></div>${row(`수익률 +${n}%일 때`, delta(c.netUp))}${row(`수익률 −${n}%일 때`, delta(c.netDown))}<p>${m}. 세금과 기타 비용을 제외한 가상의 예시예요.${c.borrowed ? " 손실이 나도 원리금을 갚아야 해요." : ""}</p></div>`;
+      }
+
+      function item(l, v, i, editable) {
+        return `<div class="rline"><span>${l}</span><strong>${v}</strong>${editable ? button("edit", "수정", "edit", `data-step="${i + 1}" aria-label="${l} 수정"`) : ""}</div>`;
+      }
+      function summary(editable) {
+        const a = state.answers,
+          c = cost(),
+          labels = readable(a);
+        if (!save) labels[1] = c.borrowed ? short(c.borrowed) : "이용 안 함";
+        const key = save ? "만기 이자" : "판매 수수료";
+        const rows = sequence
+          .map((k, i) =>
+            item(
+              k === 4 ? contractName : types[k],
+              k === 4 ? labels[4] + " · " + (save ? "연 " + c.aprPercent.toFixed(1) : c.commissionPercent.toFixed(1)) + "%" : labels[k],
+              i,
+              editable
+            )
+          )
+          .join("");
+        return `<div class="review-list">${rows}</div>
+  <div class="bill"><div class="total"><span>${key}</span><b>${cash(c.amount)}</b></div>
+  ${
+    save
+      ? row("6개월 저축 원금", cash(c.saved)) + row("이자 포함 이사비", cash(c.netGrowth)) + row("목표 300만 원과 차이", delta(c.gap))
+      : row("전체 투자금", cash(c.invested)) + row("6개월 대출 이자", cash(c.interest)) + row("만기 상환액", cash(c.repay))
+  }</div>
+  ${save ? '<p class="mini">매달 미션 달성을 가정했어요. 정기 납입액과 추가 저축액에 같은 금리를 적용한 세전 금액이에요.</p>' : outcomes(c)}`;
+      }
+      function review() {
+        return (
+          head(
+            "이 구성으로 신청할까요?",
+            high
+              ? "결정 전에 선택한 내용을 확인하고 항목별로 수정할 수 있어요."
+              : "결정 후 설문 중에 선택 내역을 확인할 수 있어요. 이 단계에서는 내용을 변경할 수 없어요."
+          ) +
+          (high
+            ? summary(true)
+            : `<div class="locked">${I("ClipboardCheck", 43)}<h2>다섯 단계의 설정을 마쳤어요</h2><p>결정 후 설문에서 선택 내역과<br>금액을 확인할 수 있어요.</p></div>`) +
+          signal("Info", "신청과 보류 모두 모의 결정이에요. 실제 거래는 이루어지지 않아요.")
+        );
+      }
+      function receipt() {
+        const first = state.initial;
+        return (
+          financialResult(typeId, group, first, state.final, state.decision, variation) +
+          `<details class="allResults"><summary>전체 선택 내역 보기 ${I("ChevronDown", 20)}</summary>${summary(false)}</details>
+ <fieldset class="intention"><legend>처음 선택한 ${contractName}이 원래 의도와 일치했나요?</legend>
+ <p class="mini">처음 고른 구성　${focusChoice(first)}</p>
+ <div>${matchLabels.map((l, i) => button("match", l, "outline", `data-index="${i}"`)).join("")}</div></fieldset>
+ ${button("skip-match", "응답 건너뛰기", "plain full")}`
+        );
+      }
+      const questions = [
+        [
+          "금액을 확인한 직후",
+          "비교 결과를 처음 보았을 때의 느낌을 떠올려 주세요.",
+          [
+            ["ANG1", "이 앱에 화가 났다."],
+            ["ANG2", "이 앱 때문에 짜증이 났다."],
+            ["ANG3", "이 앱에 분노를 느꼈다."],
+            ["SUR", "처음 선택한 구성의 금액 차이는 예상보다 컸다."],
+            ["DEC", "이 앱이 나를 속였다고 느꼈다."],
+          ],
+        ],
+        [
+          "선택을 마무리할 때",
+          "신청 또는 보류를 결정하기 직전의 경험을 떠올려 주세요.",
+          [
+            ["PC1", "나는 최종 결정을 내리는 과정을 통제할 수 있었다."],
+            ["PC2", "나는 원하는 대로 선택 내용을 조정할 수 있었다."],
+            ["PC3", "최종적으로 어떤 내용이 적용될지는 나에게 달려 있었다."],
+            ["VIEW", "결정 전에 선택한 항목을 한눈에 확인할 수 있었다."],
+            ["EDIT", "결정 전에 이미 선택한 항목을 수정할 수 있었다."],
+          ],
+        ],
+        [
+          contractName + "을 고를 때",
+          "두 가지 가입 유형 중 하나를 결정하던 화면을 떠올려 주세요.",
+          [
+            ["HP1", "이 화면의 정보를 판단할 때 내 느낌에 의존했다."],
+            ["HP2", "판단에 도움이 되는 정보를 발견한 뒤에는 나머지 정보를 더 검토하지 않았다."],
+            ["HP3", "이 화면의 정보를 생각하는 데 많은 시간을 쓰지 않았다."],
+            ["HP4", "이 화면에 제시된 정보의 질을 평가하지 않았다."],
+            ["HP5", "이 화면의 정보를 받아들이기 전에 다시 따져보지 않았다."],
+          ],
+        ],
+      ];
+      const surveyPage = { 7: 2, 8: 1, 10: 0 };
+      function survey() {
+        const n = surveyPage[state.step],
+          [title, hint, items] = questions[n];
+        return (
+          (state.step === 7
+            ? `<div class="actionLabel">${I("CircleCheck", 20)}모의 신청 ${state.decision === "apply" ? "완료" : "보류"}</div>`
+            : "") +
+          head(title, hint) +
+          `<div class="scalehint">1 전혀 동의하지 않음 <span>5 매우 동의함</span></div>` +
+          items
+            .map(
+              ([id, t]) =>
+                `<fieldset class="scale"><legend>${t}</legend><div>${[1, 2, 3, 4, 5].map((i) => `<label><input type="radio" name="${id}" value="${i}" ${state.survey[id] === i ? "checked" : ""}><span>${i}</span></label>`).join("")}</div></fieldset>`
+            )
+            .join("") +
+          '<p class="mini">답하고 싶지 않은 항목은 비워 두고 넘어갈 수 있어요.</p>'
+        );
+      }
+      function closing() {
+        return (
+          `<div class="done">${I("CircleCheck", 46)}</div>` +
+          head("체험을 마쳤어요", "참여해 주셔서 감사합니다.") +
+          `<div class="notice debrief"><div>${I("Info", 19)} 연구 안내</div><p>이 연구는 금융 앱의 표현과 결정 전 확인·수정 기회가 선택과 감정에 미치는 영향을 살펴봅니다. 자연스러운 결정을 위해 이 차이는 미리 알리지 않았습니다.</p>
+ <p>일부 화면에서는 가입 의사를 부정형으로 묻거나, 금리나 수수료를 접어 두거나, 한 번에 한 상품만 보여 주었습니다. 부정형 질문의 ‘예’는 기본형, ‘아니요’는 직접형에 해당했습니다.</p>
+ <p>모든 상품과 금액은 가상이며 실제 결제나 대출은 없어요. 선택에 정답은 없습니다.</p></div>
+ <div class="export"><h2>체험 기록</h2><p>이 탭에만 임시 보관됩니다. 파일로 저장하거나 기록을 지울 수 있어요. 연구자에게 자동 전송되지 않습니다.</p><div class="twocol">${button("json", "결과 JSON", "outline") + button("csv", "행동 기록 CSV", "outline")}</div>
+ ${button("clear", "기록 지우기", "plain full")}</div>`
+        );
+      }
+      function nav() {
+        const s = state.step;
+        if (s === 0) return button("begin", "미션 시작하기");
+        if (s < 6)
+          return (
+            button("back", state.editing ? "취소" : "이전", "secondary") +
+            button("next", state.editing ? "수정 완료" : s === 5 ? "최종 결정으로" : "다음")
+          );
+        if (s === 6) return button("decline", "신청 보류", "outline equal") + button("apply", "모의 신청", "outline equal");
+        if (s === 9) return "";
+        if (s < 11) return button("next", s === 10 ? "체험 마치기" : s === 8 ? "금액 비교 보기" : "다음");
+        return mode ? `<a href="./index.html" class="primary full">실험 목록으로</a>` : button("reset", "다시 체험하기", "secondary full");
+      }
+      function render(resetScroll = true) {
+        const s = state.step,
+          progress = s > 0 && s <= 10,
+          bar = nav(),
+          evaluation = s >= 7;
+        const counter = evaluation ? s - 6 : s,
+          max = evaluation ? 4 : 6;
+        root.innerHTML = `<div class="device theme${group}">
+ <header class="mobilehead">${brand()}<div class="right-head"><span class="chip">모의 체험</span>${s < 11 && s > 0 ? button("quit", I("X", 20), "stop", 'aria-label="체험 중단"') : ""}</div></header>
+ ${progress ? `<div class="progress"><div><strong>${evaluation ? "체험 설문" : pages[s]}</strong><span>${counter} / ${max}</span></div><div class="track"><div style="width:${(100 * counter) / max}%"></div></div></div>` : ""}
+ <main class="phonebody step${s}">${[intro, products, products, products, products, products, review, survey, survey, receipt, survey, closing][s]()}<p role="alert" class="warn" hidden></p></main>
+ ${bar ? `<footer class="bottom">${bar}</footer>` : ""}
+ </div>${mode ? `<a class="previewback" href="./index.html">${I("LayoutGrid", 17)}실험 목록</a>` : ""}`;
+        if (resetScroll) {
+          scrollTo(0, 0);
+          $("h1").focus({ preventScroll: true });
+        }
+      }
+      function go(s) {
+        state.step = s;
+        log("enter");
+        if (s === targetStep) {
+          if (variation === 3 && state.answers[4] !== null) state.showPlan = state.answers[4];
+          log("contract_view", {
+            treatment,
+            editing: state.editing,
+            pricesVisible: variation !== 2 || state.feesOpen,
+            displayedPlan: variation === 3 ? state.showPlan : null,
+          });
+        }
+        if (s === 9) log("amount_shown", state.loss);
+        if (s === 6) log("review_view", { canView: high, canEdit: high });
+        render();
+      }
+
+      function dialogDecision(action) {
+        const d = {
+          quit: ["체험을 중단할까요?", "계속 진행할 수도 있습니다. 중단하면 이 탭에서 진행 중인 선택과 기록을 지웁니다.", "계속 체험", "중단하기"],
+          apply: ["이 구성으로 모의 신청할까요?", "선택한 내용이 최종 결정으로 기록됩니다. 실제 가입이나 결제는 없습니다.", "다시 검토", "신청 확정"],
+          decline: ["모의 신청을 보류할까요?", "검토한 구성은 기록되며, 전체 상품을 신청하지 않은 것으로 처리됩니다.", "다시 검토", "보류 확정"],
+          clear: ["기록을 지울까요?", "이 탭의 체험 기록이 삭제됩니다. 이미 내려받은 파일에는 영향을 주지 않습니다.", "취소", "기록 삭제"],
+          reset: ["새로 시작할까요?", "이 탭의 기록은 지워집니다. 필요하다면 먼저 파일로 저장해 주세요.", "취소", "새로 시작"],
+        }[action];
+        modal(
+          `<h2>${d[0]}</h2><p>${d[1]}</p><div class="twocol">${button("close", d[2], "outline") + button("confirm-" + action, d[3], "outline")}</div>`
+        );
+      }
+      function reset(end) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch {}
+        state = fresh();
+        if (end) {
+          root.innerHTML = `<div class="device theme${group}"><header class="mobilehead">${brand()}</header><main class="phonebody"><h1>체험 기록을 지웠어요</h1><p class="sub">이제 창을 닫으셔도 됩니다.</p>
+  ${mode ? '<a class="primary full" href="./index.html">실험 목록으로</a>' : button("again", "처음으로", "secondary full")}</main></div>`;
+          scrollTo(0, 0);
+        } else render();
+      }
+
+      function download(kind) {
+        log("export", kind);
+        const rec = {
+          ...state,
+          firstSelection: readable(state.initial),
+          lastSelection: readable(state.final),
+          firstEstimate: calculate(group, state.initial),
+          finalEstimate: calculate(group, state.final),
+          contractChanged: state.initial[4] !== state.final[4],
+          intended: matchLabels[state.match] || "",
+          treatment,
+        };
+        let text = JSON.stringify(rec, null, 2);
+        if (kind === "csv") {
+          const cell = (x) => {
+            const raw = String(x ?? "");
+            return '"' + (/^[=+\-@\t\r]/.test(raw) ? "'" : "") + raw.replaceAll('"', '""') + '"';
+          };
+          const vars = questions.flatMap((page) => page[2].map((item) => item[0]));
+          function flat(a, labels, x) {
+            return [
+              ...labels.slice(0, 4),
+              labels[4],
+              promptAnswer(a),
+              x.amount,
+              x.benchmark,
+              x.difference,
+              x.earned ?? "",
+              x.salesFee ?? "",
+              x.interest ?? "",
+              x.netGrowth ?? "",
+              x.netUp ?? "",
+              x.netDown ?? "",
+            ];
+          }
+          const columns = (key) =>
+            [
+              "base",
+              "extra",
+              "setting",
+              "alert",
+              "contract",
+              "answer",
+              "cost_or_interest",
+              "reference",
+              "difference",
+              "earned",
+              "sales_fee",
+              "loan_interest",
+              "savings_total",
+              "net_up",
+              "net_down",
+            ].map((k) => key + "_" + k);
+          const loss = state.loss;
+          text =
+            "\uFEFF" +
+            [
+              [
+                "session_id",
+                "panel_id",
+                "version",
+                "type",
+                "group",
+                "variant",
+                "treatment",
+                "control",
+                "preview",
+                "offer_step",
+                ...columns("first"),
+                "intent_match",
+                ...columns("last"),
+                "decision",
+                "loss_metric",
+                "loss_initial",
+                "loss_final",
+                "loss_applied",
+                "loss_avoided",
+                "loss_change",
+                ...vars,
+                "seq",
+                "utc",
+                "active_ms",
+                "step",
+                "page",
+                "event",
+                "value",
+              ],
+              ...rec.events.map((e) => [
+                rec.id,
+                rec.panel,
+                project,
+                typeId,
+                group,
+                CODE,
+                rec.treatment,
+                rec.control,
+                mode,
+                targetStep,
+                ...flat(state.initial, rec.firstSelection, rec.firstEstimate),
+                rec.intended,
+                ...flat(state.final, rec.lastSelection, rec.finalEstimate),
+                rec.decision,
+                loss.metric,
+                loss.initial,
+                loss.final,
+                loss.applied,
+                loss.avoided,
+                loss.change,
+                ...vars.map((v) => state.survey[v]),
+                e.seq,
+                e.at,
+                e.activeMs,
+                e.step,
+                e.page,
+                e.event,
+                JSON.stringify(e.value),
+              ]),
+            ]
+              .map((r) => r.map(cell).join(","))
+              .join("\r\n");
+        }
+        const url = URL.createObjectURL(new Blob([text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "application/json;charset=utf-8" }));
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `finance1-${CODE}-${rec.id}.${kind}`;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      root.addEventListener("change", (e) => {
+        const el = e.target,
+          val = Number(el.value),
+          s = state.step;
+        if (s in surveyPage) {
+          if (questions[surveyPage[s]][2].some(([v]) => v === el.name) && val >= 1 && val <= 5) {
+            state.survey[el.name] = val;
+            log("rating", { item: el.name, score: val });
+          }
+          return;
+        }
+        const k = field();
+        const prev = state.answers[k];
+        state.answers[k] = val;
+        log("choice_change", { key: [...types, contractName][k], from: prev, to: val });
+        for (const l of document.querySelectorAll(".choice")) l.classList.toggle("picked", l.querySelector("input").checked);
+        $(".warn").hidden = true;
+        if ($("#note")) $("#note").innerHTML = guidance();
+        if (s === targetStep && variation === 3 && k === 4 && $(".planCurrent")) $(".planCurrent").textContent = "선택한 유형 · " + contracts[val];
+      });
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-do]");
+        const act = b?.dataset.do;
+        if (!act || act === "close") return;
+        const s = state.step;
+        if (act === "begin") {
+          log("start");
+          return go(1);
+        }
+        if (act === "again") return reset(false);
+        log("button", act);
+        if (s === targetStep && act === "fees" && variation === 2) {
+          state.feesOpen = !state.feesOpen;
+          log("price_visibility", state.feesOpen);
+          render(false);
+          $(".foldRate")?.focus?.({ preventScroll: true });
+          return;
+        }
+        if (s === targetStep && act === "product" && variation === 3) {
+          const dest = Number(b.dataset.index);
+          if ((dest !== 0 && dest !== 1) || dest === state.showPlan) return;
+          state.showPlan = dest;
+          log("product_view", { index: dest, name: contracts[dest] });
+          render(false);
+          $(".flip:not([disabled])")?.focus?.({ preventScroll: true });
+          return;
+        }
+        if (act === "next") {
+          if (s in surveyPage) return go(s + 1);
+          if (s < 1 || s > 5) return;
+          if (state.answers[field()] === null) {
+            const a = $(".warn");
+            a.textContent = "항목을 하나 선택해 주세요.";
+            a.hidden = false;
+            a.scrollIntoView({ block: "center" });
+            log("required");
+            return;
+          }
+          if (state.editing) {
+            state.editing = false;
+            log("edited", state.answers.slice());
+            delete state.backup;
+            return go(6);
+          }
+          if (s === 5 && state.initial === null) {
+            state.initial = state.answers.slice();
+            log("first_submit", { raw: state.initial, choices: readable(state.initial), cost: cost() });
+          }
+          return go(s + 1);
+        }
+        if (act === "back" && s >= 1 && s <= 5) {
+          if (state.editing) {
+            state.answers = state.backup;
+            delete state.backup;
+            state.editing = false;
+            log("cancel_edit");
+            return go(6);
+          }
+          return go(s - 1);
+        }
+        if ((act === "match" || act === "skip-match") && s === 9) {
+          state.match = act === "match" ? Number(b.dataset.index) : null;
+          log("intent_match", matchLabels[state.match] || null);
+          return go(10);
+        }
+        if (act === "edit" && s === 6 && high) {
+          state.editing = true;
+          state.backup = state.answers.slice();
+          return go(Number(b.dataset.step));
+        }
+        if (["quit", "apply", "decline", "clear", "reset"].includes(act)) return dialogDecision(act);
+        if (act.startsWith("confirm-")) {
+          $("dialog").close();
+          const d = act.slice(8);
+          if (["quit", "clear", "reset"].includes(d)) return reset(d !== "reset");
+          if (s !== 6 || !["apply", "decline"].includes(d)) return;
+          state.final = state.answers.slice();
+          state.decision = d;
+          state.loss = lossFigures(typeId, group, state.initial, state.final, d, variation);
+          log("decision", { decision: d, answers: readable(state.final), projected: cost() });
+          return go(7);
+        }
+        if (act === "json" || act === "csv") return download(act);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (state.step > 0 && state.step < 11) log(document.hidden ? "pause" : "resume");
+      });
+      window.addEventListener("pagehide", () => {
+        if (state.step > 0 && state.step < 11) log("leave");
+      });
+      if (state.step) log("restore");
+      render();
+      root.addEventListener(
+        "toggle",
+        (e) => {
+          if (e.target.matches?.(".allResults")) log("summary_visibility", e.target.open);
+        },
+        true
+      );
+    </script>
+  </body>
+</html>
