@@ -1,187 +1,1083 @@
-<!doctype html><html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff"><title>모아은행 · 저축 미션</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="><style>
-:root{--blue:#255ce7;--ink:#12243f;--muted:#57677f;--line:#e4e9f1;--paper:#f3f6fb;--theme:var(--blue);--tint:#eff5ff;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;letter-spacing:-.028em;font-synthesis:none}
-*{box-sizing:border-box}
-html,body,h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
-body{line-height:1.54;word-break:keep-all;overflow-wrap:anywhere}
-input,button,a,textarea{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button,a,summary{cursor:pointer;text-decoration:none;transition:background .16s,color .16s,box-shadow .16s,border-color .16s}
-button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0;font-weight:650}
-button:active,a:active{filter:brightness(.96)}
-button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #7aaaff;outline-offset:3px}
-h1:focus{outline:none}svg{flex:none;display:block}
-h1,h2,h3{letter-spacing:-.046em;line-height:1.35}
-.themeB{--theme:#087b69;--tint:#e6f8f3}
-.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.06em;font-size:1.32rem;line-height:1.2;white-space:nowrap;color:#102240}
-.brand svg{width:32px;height:32px}
-.primary,.secondary,.outline,.plain{padding:12px 19px;font-weight:700;border-radius:13px;line-height:1.4;min-height:50px}
-.primary{background:var(--theme);color:white}
-.primary:hover{filter:brightness(.93)}
-.full{width:100%}.secondary{background:#eff3f8;color:#3e5066}
-.outline{background:white;border:1px solid #cfd8e7;color:#1b3356}
-.secondary:hover,.outline:hover{background:#edf3fb}
-.plain{color:var(--muted);font-size:.9rem}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-dialog{color:var(--ink);border:0;width:min(calc(100% - 32px),445px);max-height:85dvh;padding:0;border-radius:24px;box-shadow:0 25px 90px #0c1b3733}
-dialog::backdrop{background:#0b1e4166;backdrop-filter:blur(3px)}
-.modalbody{padding:28px;position:relative}
-.modalbody h2{font-size:1.32rem;padding-right:25px}
-.modalbody h3{font-size:1rem;margin-top:20px}
-.modalbody p{margin:9px 0 22px;color:var(--muted);font-size:1rem;line-height:1.65}
-.modalbody .close{position:absolute;right:15px;top:18px;color:#5c6a7b;width:38px;height:38px}
-.modalbody textarea{resize:none;width:100%;margin:0 0 12px;padding:12px;font-size:1rem;border-radius:10px;border:1px solid #cdd7e4}
-#toast{position:fixed;z-index:200;bottom:32px;left:50%;transform:translateX(-50%);background:#142a49;color:#fff;font-weight:600;border-radius:12px;padding:14px 20px;box-shadow:0 4px 16px #15213c25;max-width:92%;width:max-content}
-.mini{font-size:.88rem!important;color:var(--muted);line-height:1.6}
-@media(max-width:400px){.modalbody{padding:24px 20px}.twocol button{padding:12px 8px}.brand{font-size:1.17rem}.brand svg{height:29px;width:29px}}
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>모아은행 · 저축 미션</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="
+    />
+    <style>
+      :root {
+        --blue: #255ce7;
+        --ink: #12243f;
+        --muted: #57677f;
+        --line: #e4e9f1;
+        --paper: #f3f6fb;
+        --theme: var(--blue);
+        --tint: #eff5ff;
+        font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        letter-spacing: -0.028em;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      body {
+        line-height: 1.54;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      input,
+      button,
+      a,
+      textarea {
+        font: inherit;
+        color: inherit;
+        letter-spacing: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      a,
+      summary {
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background 0.16s,
+          color 0.16s,
+          box-shadow 0.16s,
+          border-color 0.16s;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        background: none;
+        padding: 0;
+        font-weight: 650;
+      }
+      button:active,
+      a:active {
+        filter: brightness(0.96);
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #7aaaff;
+        outline-offset: 3px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      svg {
+        flex: none;
+        display: block;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.046em;
+        line-height: 1.35;
+      }
+      .themeB {
+        --theme: #087b69;
+        --tint: #e6f8f3;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        font-size: 1.32rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: #102240;
+      }
+      .brand svg {
+        width: 32px;
+        height: 32px;
+      }
+      .primary,
+      .secondary,
+      .outline,
+      .plain {
+        padding: 12px 19px;
+        font-weight: 700;
+        border-radius: 13px;
+        line-height: 1.4;
+        min-height: 50px;
+      }
+      .primary {
+        background: var(--theme);
+        color: white;
+      }
+      .primary:hover {
+        filter: brightness(0.93);
+      }
+      .full {
+        width: 100%;
+      }
+      .secondary {
+        background: #eff3f8;
+        color: #3e5066;
+      }
+      .outline {
+        background: white;
+        border: 1px solid #cfd8e7;
+        color: #1b3356;
+      }
+      .secondary:hover,
+      .outline:hover {
+        background: #edf3fb;
+      }
+      .plain {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      dialog {
+        color: var(--ink);
+        border: 0;
+        width: min(calc(100% - 32px), 445px);
+        max-height: 85dvh;
+        padding: 0;
+        border-radius: 24px;
+        box-shadow: 0 25px 90px #0c1b3733;
+      }
+      dialog::backdrop {
+        background: #0b1e4166;
+        backdrop-filter: blur(3px);
+      }
+      .modalbody {
+        padding: 28px;
+        position: relative;
+      }
+      .modalbody h2 {
+        font-size: 1.32rem;
+        padding-right: 25px;
+      }
+      .modalbody h3 {
+        font-size: 1rem;
+        margin-top: 20px;
+      }
+      .modalbody p {
+        margin: 9px 0 22px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+      .modalbody .close {
+        position: absolute;
+        right: 15px;
+        top: 18px;
+        color: #5c6a7b;
+        width: 38px;
+        height: 38px;
+      }
+      .modalbody textarea {
+        resize: none;
+        width: 100%;
+        margin: 0 0 12px;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 10px;
+        border: 1px solid #cdd7e4;
+      }
+      #toast {
+        position: fixed;
+        z-index: 200;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142a49;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 14px 20px;
+        box-shadow: 0 4px 16px #15213c25;
+        max-width: 92%;
+        width: max-content;
+      }
+      .mini {
+        font-size: 0.88rem !important;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      @media (max-width: 400px) {
+        .modalbody {
+          padding: 24px 20px;
+        }
+        .twocol button {
+          padding: 12px 8px;
+        }
+        .brand {
+          font-size: 1.17rem;
+        }
+        .brand svg {
+          height: 29px;
+          width: 29px;
+        }
+      }
 
+      body {
+        --pad: clamp(18px, 5.5vw, 28px);
+        min-height: 100dvh;
+        background: #eef3fa;
+      }
+      .device {
+        max-width: 490px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: auto;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 42px #22365c09;
+      }
+      .mobilehead,
+      .right-head,
+      .progress > div:first-child,
+      .bottom,
+      .pair,
+      .rline,
+      .total,
+      .fee-row,
+      .service-title,
+      summary,
+      .mission-art,
+      .mini-result > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .mobilehead {
+        padding: env(safe-area-inset-top) var(--pad) 0;
+        min-height: calc(70px + env(safe-area-inset-top));
+        border-bottom: 1px solid #edf0f6;
+      }
+      .mobilehead .brand {
+        font-size: 1.24rem;
+      }
+      .mobilehead .brand svg {
+        height: 29px;
+        width: 29px;
+      }
+      .right-head {
+        gap: 10px;
+      }
+      .chip {
+        font-size: 0.81rem;
+        font-weight: 650;
+        color: #176854;
+        background: #e7f6f0;
+        padding: 5px 10px;
+        border-radius: 20px;
+      }
+      .stop {
+        width: 32px;
+        height: 38px;
+        margin-right: -6px;
+        color: var(--muted);
+      }
+      .previewback {
+        position: fixed;
+        left: calc(50% - 388px);
+        top: 25px;
+        color: #3f516e;
+        font-weight: 650;
+        font-size: 0.92rem;
+        padding: 10px;
+        border: 1px solid #dae2ee;
+        border-radius: 11px;
+        background: white;
+      }
+      .progress {
+        padding: 19px var(--pad) 0;
+      }
+      .progress > div:first-child {
+        font-size: 0.92rem;
+        font-weight: 620;
+        color: var(--muted);
+      }
+      .progress strong {
+        color: var(--theme);
+      }
+      .track,
+      .goal-track {
+        height: 5px;
+        margin-top: 10px;
+        border-radius: 5px;
+        background: #ebeff6;
+        overflow: hidden;
+      }
+      .track div,
+      .goal-track i {
+        display: block;
+        background: var(--theme);
+        height: 100%;
+        border-radius: 5px;
+      }
+      .phonebody {
+        padding: 26px var(--pad) 24px;
+        flex: 1;
+      }
+      .phonebody h1 {
+        font-size: clamp(1.55rem, 6.6vw, 1.82rem);
+        font-weight: 780;
+        line-height: 1.37;
+        letter-spacing: -0.05em;
+      }
+      .sub,
+      .intro-task p {
+        color: #526379;
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-top: 10px;
+      }
+      .mission-label {
+        color: var(--theme);
+        font-size: 0.97rem;
+        font-weight: 740;
+        margin-bottom: 10px;
+      }
+      .step0 {
+        padding-top: 34px;
+      }
+      .step0 h1 {
+        font-size: clamp(1.6rem, 7vw, 1.97rem);
+      }
+      .mission-art {
+        margin: 25px 0 28px;
+        background: linear-gradient(116deg, #edf4ff, #dbe9ff);
+        border-radius: 21px;
+        padding: 22px 0 22px 23px;
+        position: relative;
+        min-height: 166px;
+      }
+      .themeB .mission-art {
+        background: linear-gradient(116deg, #ebf9f5, #d9f5ee);
+      }
+      .mission-art span {
+        display: block;
+        color: #435576;
+        font-size: 0.94rem;
+        font-weight: 610;
+      }
+      .mission-art strong {
+        display: block;
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+        line-height: 1.3;
+        margin: 6px 0 14px;
+        letter-spacing: -0.055em;
+      }
+      .mission-art small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #344f74;
+        font-size: 0.9rem;
+        font-weight: 580;
+      }
+      .mission-art img {
+        width: 46%;
+        height: 95%;
+        position: absolute;
+        right: 2%;
+        bottom: 2%;
+        object-fit: contain;
+      }
+      h2 {
+        font-size: 1.15rem;
+      }
+      .intro-task p {
+        margin: 8px 0 22px;
+        color: #364a64;
+      }
+      .notice {
+        padding: 17px 18px;
+        background: #f5f7fa;
+        border-radius: 16px;
+      }
+      .notice div {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.94rem;
+        font-weight: 700;
+      }
+      .notice p,
+      .signal,
+      .outcomes p,
+      .mini-result p,
+      .service p,
+      .export p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.62;
+        margin-top: 7px;
+      }
+      .debrief {
+        margin: 22px 0;
+      }
+      .debrief p {
+        font-size: 0.99rem;
+        margin-top: 12px;
+      }
+      .bottom {
+        position: sticky;
+        bottom: 0;
+        padding: 13px var(--pad) max(19px, env(safe-area-inset-bottom));
+        background: #fff;
+        gap: 10px;
+        box-shadow: 0 -10px 18px #ffffffed;
+        z-index: 1;
+      }
+      .bottom button {
+        min-height: 55px;
+        font-size: 1.06rem;
+      }
+      .bottom .primary {
+        flex: 1;
+      }
+      .bottom .secondary:not(.full) {
+        min-width: 24%;
+      }
+      .equal {
+        flex: 1;
+      }
+      .choices {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .choice {
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 89px;
+        border: 1.5px solid #d5dde9;
+        border-radius: 17px;
+        padding: 17px 16px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .choice input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .choice:has(:focus-visible) {
+        outline: 3px solid #87a8ef;
+        outline-offset: 3px;
+      }
+      .words {
+        flex: 1;
+        display: grid;
+        gap: 3px;
+      }
+      .words strong {
+        font-size: 1.11rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .words span,
+      .words small {
+        color: #53657e;
+        font-size: 0.925rem;
+        line-height: 1.55;
+      }
+      .words small {
+        font-weight: 620;
+        color: #364967;
+        margin-top: 1px;
+      }
+      .choiceicon {
+        border-radius: 13px;
+        background: var(--tint);
+        color: var(--theme);
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .radio {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border: 1.7px solid #bac6d6;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .picked {
+        background: var(--tint);
+        border-color: var(--theme);
+        box-shadow: inset 0 0 0 0.6px var(--theme);
+      }
+      .picked .choiceicon {
+        background: white;
+      }
+      .picked .radio {
+        border: 6px solid var(--theme);
+      }
+      .signal {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        margin-top: 20px;
+      }
+      .signal svg {
+        margin-top: 3px;
+      }
+      .warn {
+        color: #ae381f;
+        font-weight: 630;
+        margin-top: 15px;
+        font-size: 0.96rem;
+      }
+      .mini-result,
+      .outcomes,
+      .bill {
+        border-radius: 17px;
+        background: #f2f6fb;
+        padding: 17px 19px;
+        margin-top: 19px;
+      }
+      .mini-result strong {
+        font-size: 1.15rem;
+      }
+      .mini-result span {
+        font-size: 0.95rem;
+        font-weight: 650;
+      }
+      .mini-result .goal-track {
+        height: 7px;
+        background: #dfe6ef;
+        margin-top: 12px;
+      }
+      .service {
+        border-radius: 18px;
+        border: 1px solid #d9e2ee;
+        margin: 24px 0 16px;
+        overflow: hidden;
+      }
+      .service-title {
+        gap: 13px;
+        justify-content: flex-start;
+        padding: 20px 17px;
+      }
+      .service-title strong {
+        font-size: 1.14rem;
+      }
+      .service p {
+        margin-top: 3px;
+      }
+      details {
+        background: #f7f9fc;
+      }
+      summary {
+        padding: 15px 18px;
+        list-style: none;
+        font-size: 0.97rem;
+        font-weight: 650;
+        color: #344b69;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary svg {
+        transform: rotate(180deg);
+      }
+      .fee-row {
+        font-size: 0.93rem;
+        padding: 0 18px 5px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      details p {
+        padding: 0 18px 17px;
+      }
+      .report {
+        margin-top: 17px;
+      }
+      .report .choice {
+        min-height: 66px;
+        padding: 15px 16px;
+      }
+      .report .words strong {
+        font-size: 1rem;
+        font-weight: 630;
+      }
+      .review-list {
+        margin-top: 18px;
+      }
+      .rline {
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .rline span,
+      .pair span {
+        font-size: 0.94rem;
+        color: #546680;
+        white-space: nowrap;
+      }
+      .rline strong {
+        flex: 1;
+        text-align: right;
+        font-size: 0.97rem;
+        font-weight: 640;
+      }
+      .edit {
+        font-size: 0.875rem;
+        color: var(--theme);
+        padding: 4px 6px;
+        min-height: 32px;
+        white-space: nowrap;
+      }
+      .pair,
+      .total {
+        gap: 8px;
+        padding: 4px 0;
+      }
+      .total {
+        padding: 0 0 12px;
+        border-bottom: 1px solid #dbe4ef;
+        margin-bottom: 8px;
+        font-weight: 670;
+      }
+      .total b {
+        font-size: 1.27rem;
+        letter-spacing: -0.045em;
+      }
+      .pair b {
+        font-size: 0.95rem;
+        font-weight: 650;
+        text-align: right;
+      }
+      .outcomes .result-head {
+        margin-bottom: 7px;
+      }
+      .outcomes p {
+        margin-top: 9px;
+        padding-top: 10px;
+        border-top: 1px solid #dce4ef;
+      }
+      .bill + .mini {
+        margin-top: 10px;
+      }
+      .intention {
+        margin-top: 23px;
+      }
+      legend {
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.55;
+        padding: 0;
+      }
+      .intention > div {
+        display: flex;
+        gap: 7px;
+        margin-top: 13px;
+      }
+      .intention button {
+        flex: 1.1;
+        padding: 10px 3px;
+        font-size: 0.92rem;
+        min-height: 50px;
+        white-space: nowrap;
+      }
+      .intention button:nth-child(2) {
+        flex: 0.91;
+      }
+      .intention button:last-child {
+        flex: 1.35;
+      }
+      .done {
+        color: var(--theme);
+        margin: 8px 0 18px;
+      }
+      .export .twocol {
+        margin-top: 16px;
+      }
+      .export .plain {
+        margin-top: 5px;
+      }
+      @media (max-width: 810px) {
+        .previewback {
+          position: static;
+          display: flex;
+          border: 0;
+          border-radius: 0;
+          max-width: 490px;
+          margin: auto;
+          padding: 14px;
+          min-height: 50px;
+          border-top: 1px solid var(--line);
+        }
+      }
+      @media (min-width: 560px) {
+        .device {
+          margin: 22px auto;
+          min-height: calc(100dvh - 44px);
+          border-radius: 26px;
+        }
+        .bottom {
+          border-radius: 0 0 26px 26px;
+        }
+      }
+      @media (max-width: 559px) {
+        body {
+          background: white;
+        }
+      }
+      @media (max-width: 389px) {
+        .mobilehead {
+          min-height: 60px;
+        }
+        .step0 {
+          padding-top: 23px;
+        }
+        .choice {
+          gap: 10px;
+          padding: 15px 12px;
+        }
+        .choiceicon {
+          width: 36px;
+          height: 36px;
+        }
+        .mission-art {
+          padding-left: 16px;
+          min-height: 145px;
+        }
+        .mission-art img {
+          width: 42%;
+        }
+        .phonebody {
+          padding-top: 22px;
+        }
+        .report .choice {
+          min-height: 74px;
+        }
+        .words strong {
+          font-size: 1.03rem;
+        }
+        .report .words strong {
+          font-size: 0.96rem;
+        }
+        .rline span,
+        .rline strong,
+        .pair b,
+        .pair span {
+          font-size: 0.89rem;
+        }
+        .rline {
+          gap: 6px;
+        }
+        .bill,
+        .outcomes {
+          padding: 15px 13px;
+        }
+        .intention button {
+          font-size: 0.875rem;
+          letter-spacing: -0.04em;
+        }
+        .bottom button {
+          font-size: 0.99rem;
+          min-height: 50px;
+        }
+      }
+      @media (max-width: 345px) {
+        .mission-art small {
+          font-size: 0.8rem;
+        }
+        .report .choice {
+          min-height: 80px;
+        }
+        .intention > div {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .choiceicon {
+          display: none;
+        }
+        .bottom button {
+          padding: 10px 8px;
+        }
+        .mobilehead .brand {
+          font-size: 1.12rem;
+        }
+        .right-head {
+          gap: 4px;
+        }
+      }
 
-body{--pad:clamp(18px,5.5vw,28px);min-height:100dvh;background:#eef3fa}
-.device{max-width:490px;min-height:100vh;min-height:100dvh;margin:auto;background:white;display:flex;flex-direction:column;box-shadow:0 0 42px #22365c09}
-.mobilehead,.right-head,.progress>div:first-child,.bottom,.pair,.rline,.total,.fee-row,.service-title,summary,.mission-art,.mini-result>div:first-child{display:flex;justify-content:space-between;align-items:center}
-.mobilehead{padding:env(safe-area-inset-top) var(--pad) 0;min-height:calc(70px + env(safe-area-inset-top));border-bottom:1px solid #edf0f6}
-.mobilehead .brand{font-size:1.24rem}
-.mobilehead .brand svg{height:29px;width:29px}
-.right-head{gap:10px}
-.chip{font-size:.81rem;font-weight:650;color:#176854;background:#e7f6f0;padding:5px 10px;border-radius:20px}
-.stop{width:32px;height:38px;margin-right:-6px;color:var(--muted)}
-.previewback{position:fixed;left:calc(50% - 388px);top:25px;color:#3f516e;font-weight:650;font-size:.92rem;padding:10px;border:1px solid #dae2ee;border-radius:11px;background:white}
-.progress{padding:19px var(--pad) 0}
-.progress>div:first-child{font-size:.92rem;font-weight:620;color:var(--muted)}
-.progress strong{color:var(--theme)}
-.track,.goal-track{height:5px;margin-top:10px;border-radius:5px;background:#ebeff6;overflow:hidden}
-.track div,.goal-track i{display:block;background:var(--theme);height:100%;border-radius:5px}
-.phonebody{padding:26px var(--pad) 24px;flex:1}
-.phonebody h1{font-size:clamp(1.55rem,6.6vw,1.82rem);font-weight:780;line-height:1.37;letter-spacing:-.05em}
-.sub,.intro-task p{color:#526379;font-size:1rem;line-height:1.65;margin-top:10px}
-.mission-label{color:var(--theme);font-size:.97rem;font-weight:740;margin-bottom:10px}
-.step0{padding-top:34px}
-.step0 h1{font-size:clamp(1.6rem,7vw,1.97rem)}
-.mission-art{margin:25px 0 28px;background:linear-gradient(116deg,#edf4ff,#dbe9ff);border-radius:21px;padding:22px 0 22px 23px;position:relative;min-height:166px}
-.themeB .mission-art{background:linear-gradient(116deg,#ebf9f5,#d9f5ee)}
-.mission-art span{display:block;color:#435576;font-size:.94rem;font-weight:610}
-.mission-art strong{display:block;font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.3;margin:6px 0 14px;letter-spacing:-.055em}
-.mission-art small{display:flex;align-items:center;gap:6px;color:#344f74;font-size:.9rem;font-weight:580}
-.mission-art img{width:46%;height:95%;position:absolute;right:2%;bottom:2%;object-fit:contain}
-h2{font-size:1.15rem}
-.intro-task p{margin:8px 0 22px;color:#364a64}
-.notice{padding:17px 18px;background:#f5f7fa;border-radius:16px}
-.notice div{display:flex;align-items:center;gap:7px;font-size:.94rem;font-weight:700}
-.notice p,.signal,.outcomes p,.mini-result p,.service p,.export p{font-size:.9rem;color:var(--muted);line-height:1.62;margin-top:7px}
-.debrief{margin:22px 0}.debrief p{font-size:.99rem;margin-top:12px}
-.bottom{position:sticky;bottom:0;padding:13px var(--pad) max(19px,env(safe-area-inset-bottom));background:#fff;gap:10px;box-shadow:0 -10px 18px #ffffffed;z-index:1}
-.bottom button{min-height:55px;font-size:1.06rem}
-.bottom .primary{flex:1}
-.bottom .secondary:not(.full){min-width:24%}.equal{flex:1}
-.choices{display:grid;gap:12px;margin-top:24px}
-.choice{cursor:pointer;position:relative;display:flex;align-items:center;gap:13px;min-height:89px;border:1.5px solid #d5dde9;border-radius:17px;padding:17px 16px;transition:border-color .15s,background .15s}
-.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.choice:has(:focus-visible){outline:3px solid #87a8ef;outline-offset:3px}
-.words{flex:1;display:grid;gap:3px}
-.words strong{font-size:1.11rem;font-weight:700;line-height:1.45}
-.words span,.words small{color:#53657e;font-size:.925rem;line-height:1.55}
-.words small{font-weight:620;color:#364967;margin-top:1px}
-.choiceicon{border-radius:13px;background:var(--tint);color:var(--theme);width:42px;height:42px;display:grid;place-items:center;flex:none}
-.radio{width:22px;height:22px;flex:none;border:1.7px solid #bac6d6;border-radius:50%;background:#fff}
-.picked{background:var(--tint);border-color:var(--theme);box-shadow:inset 0 0 0 .6px var(--theme)}
-.picked .choiceicon{background:white}
-.picked .radio{border:6px solid var(--theme)}
-.signal{display:flex;gap:8px;align-items:flex-start;margin-top:20px}
-.signal svg{margin-top:3px}
-.warn{color:#ae381f;font-weight:630;margin-top:15px;font-size:.96rem}
-.mini-result,.outcomes,.bill{border-radius:17px;background:#f2f6fb;padding:17px 19px;margin-top:19px}
-.mini-result strong{font-size:1.15rem}.mini-result span{font-size:.95rem;font-weight:650}
-.mini-result .goal-track{height:7px;background:#dfe6ef;margin-top:12px}
-.service{border-radius:18px;border:1px solid #d9e2ee;margin:24px 0 16px;overflow:hidden}
-.service-title{gap:13px;justify-content:flex-start;padding:20px 17px}
-.service-title strong{font-size:1.14rem}
-.service p{margin-top:3px}
-details{background:#f7f9fc}
-summary{padding:15px 18px;list-style:none;font-size:.97rem;font-weight:650;color:#344b69}
-summary::-webkit-details-marker{display:none}
-details[open] summary svg{transform:rotate(180deg)}
-.fee-row{font-size:.93rem;padding:0 18px 5px;flex-wrap:wrap;gap:6px}
-details p{padding:0 18px 17px}
-.report{margin-top:17px}
-.report .choice{min-height:66px;padding:15px 16px}
-.report .words strong{font-size:1rem;font-weight:630}
-.review-list{margin-top:18px}
-.rline{gap:10px;border-bottom:1px solid var(--line);padding:14px 0}
-.rline span,.pair span{font-size:.94rem;color:#546680;white-space:nowrap}
-.rline strong{flex:1;text-align:right;font-size:.97rem;font-weight:640}
-.edit{font-size:.875rem;color:var(--theme);padding:4px 6px;min-height:32px;white-space:nowrap}
-.pair,.total{gap:8px;padding:4px 0}
-.total{padding:0 0 12px;border-bottom:1px solid #dbe4ef;margin-bottom:8px;font-weight:670}
-.total b{font-size:1.27rem;letter-spacing:-.045em}
-.pair b{font-size:.95rem;font-weight:650;text-align:right}
-.outcomes .result-head{margin-bottom:7px}
-.outcomes p{margin-top:9px;padding-top:10px;border-top:1px solid #dce4ef}
-.bill+.mini{margin-top:10px}
-.intention{margin-top:23px}
-legend{font-size:1.08rem;font-weight:700;line-height:1.55;padding:0}
-.intention>div{display:flex;gap:7px;margin-top:13px}
-.intention button{flex:1.1;padding:10px 3px;font-size:.92rem;min-height:50px;white-space:nowrap}
-.intention button:nth-child(2){flex:.91}
-.intention button:last-child{flex:1.35}
-.done{color:var(--theme);margin:8px 0 18px}
-.export .twocol{margin-top:16px}
-.export .plain{margin-top:5px}
-@media(max-width:810px){.previewback{position:static;display:flex;border:0;border-radius:0;max-width:490px;margin:auto;padding:14px;min-height:50px;border-top:1px solid var(--line)}}
-@media(min-width:560px){.device{margin:22px auto;min-height:calc(100dvh - 44px);border-radius:26px}.bottom{border-radius:0 0 26px 26px}}
-@media(max-width:559px){body{background:white}}
-@media(max-width:389px){.mobilehead{min-height:60px}.step0{padding-top:23px}.choice{gap:10px;padding:15px 12px}.choiceicon{width:36px;height:36px}.mission-art{padding-left:16px;min-height:145px}.mission-art img{width:42%}.phonebody{padding-top:22px}.report .choice{min-height:74px}.words strong{font-size:1.03rem}.report .words strong{font-size:.96rem}.rline span,.rline strong,.pair b,.pair span{font-size:.89rem}.rline{gap:6px}.bill,.outcomes{padding:15px 13px}.intention button{font-size:.875rem;letter-spacing:-.04em}.bottom button{font-size:.99rem;min-height:50px}}
-@media(max-width:345px){.mission-art small{font-size:.8rem}.report .choice{min-height:80px}.intention>div{display:grid;grid-template-columns:1fr}.choiceicon{display:none}.bottom button{padding:10px 8px}.mobilehead .brand{font-size:1.12rem}.right-head{gap:4px}}
-
-
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:21px 0 12px}
-.plans .choice{display:flex;flex-direction:column;text-align:left;align-items:flex-start;padding:17px 14px 14px;gap:2px;min-width:0}
-.plans .radio{position:absolute;top:17px;right:13px;width:19px;height:19px}
-.plans .choice strong{font-size:1.06rem;margin-right:21px}
-.plans span,.plans small{font-size:.9rem;color:#4a617f;line-height:1.55}
-.plans b{font-size:1.01rem;margin-top:18px;letter-spacing:-.045em}
-.plans .equiv{min-height:1.56em;font-size:.88rem}
-.terms{background:#f4f7fb;padding:14px 15px;border-radius:13px;min-height:96px;display:flex;align-items:center}
-.terms p{font-size:.96rem;line-height:1.58;color:#293e5b}
-.terms.subdued p{font-size:.81rem;color:#818da1}
-.continue{margin-top:23px}
-.continue .choice{min-height:60px;padding:14px 16px;justify-content:space-between}
-.continue .twocol{margin-top:14px}
-.locked{padding:44px 0;margin:28px 0;border-radius:18px;background:var(--tint);text-align:center}
-.locked svg{margin:0 auto 15px;color:var(--theme)}
-.locked p{font-size:.94rem;line-height:1.6;color:var(--muted);margin-top:12px}
-.receipt-top{display:flex;align-items:center;gap:6px;font-weight:650;color:var(--theme);margin-bottom:12px}
-.costHistory{padding:15px 18px;border-radius:15px;margin:20px 0 27px;background:var(--tint)}
-.costHistory b{font-size:1.04rem}
-.receipt-title{font-size:1.12rem}
-.receipt-title+.review-list{margin-top:3px}
-.fee-detail{font-size:.92rem;margin:0 0 12px;color:#405672}
-.intention .mini{margin:9px 0}
-.scalehint{display:flex;justify-content:space-between;gap:10px;color:var(--theme);font-weight:650;font-size:.9rem;padding:13px;margin:21px 0 22px;background:var(--tint);border-radius:12px}
-.scale{padding-bottom:24px}
-.scale legend{font-weight:600;font-size:1.02rem}
-.scale>div{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:11px}
-.scale label{cursor:pointer;position:relative}
-.scale input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-.scale label span{display:grid;place-items:center;border-radius:12px;min-height:46px;border:1.5px solid #cfd8e7;font-weight:630}
-.scale input:checked+span{background:var(--theme);color:white;border-color:var(--theme)}
-.scale input:focus-visible+span{outline:3px solid #84b3fa;outline-offset:2px}
-@media(max-width:389px){
-.plans .choice{padding:15px 11px 12px}
-.plans .choice strong,.plans b{font-size:.95rem}
-.plans .radio{right:10px;top:17px;width:17px;height:17px}
-.plans small,.plans span,.plans .equiv{font-size:.85rem}
-.terms{min-height:111px}
-.intention>div{gap:4px}
-}
-@media(max-width:345px){.plans{gap:7px}.plans b{font-size:.88rem}.plans .choice{padding:13px 8px}.plans .radio{right:8px;top:15px}.scalehint{font-size:.82rem;padding:11px 7px}.scale>div{gap:6px}}
-
-</style>
-</head><body><div id="root"></div><dialog></dialog><div role="status" id="toast" hidden></div>
-<noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
-<script>
-/* ISC License
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 21px 0 12px;
+      }
+      .plans .choice {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        align-items: flex-start;
+        padding: 17px 14px 14px;
+        gap: 2px;
+        min-width: 0;
+      }
+      .plans .radio {
+        position: absolute;
+        top: 17px;
+        right: 13px;
+        width: 19px;
+        height: 19px;
+      }
+      .plans .choice strong {
+        font-size: 1.06rem;
+        margin-right: 21px;
+      }
+      .plans span,
+      .plans small {
+        font-size: 0.9rem;
+        color: #4a617f;
+        line-height: 1.55;
+      }
+      .plans b {
+        font-size: 1.01rem;
+        margin-top: 18px;
+        letter-spacing: -0.045em;
+      }
+      .plans .equiv {
+        min-height: 1.56em;
+        font-size: 0.88rem;
+      }
+      .terms {
+        background: #f4f7fb;
+        padding: 14px 15px;
+        border-radius: 13px;
+        min-height: 96px;
+        display: flex;
+        align-items: center;
+      }
+      .terms p {
+        font-size: 0.96rem;
+        line-height: 1.58;
+        color: #293e5b;
+      }
+      .terms.subdued p {
+        font-size: 0.81rem;
+        color: #818da1;
+      }
+      .continue {
+        margin-top: 23px;
+      }
+      .continue .choice {
+        min-height: 60px;
+        padding: 14px 16px;
+        justify-content: space-between;
+      }
+      .continue .twocol {
+        margin-top: 14px;
+      }
+      .locked {
+        padding: 44px 0;
+        margin: 28px 0;
+        border-radius: 18px;
+        background: var(--tint);
+        text-align: center;
+      }
+      .locked svg {
+        margin: 0 auto 15px;
+        color: var(--theme);
+      }
+      .locked p {
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .receipt-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 650;
+        color: var(--theme);
+        margin-bottom: 12px;
+      }
+      .costHistory {
+        padding: 15px 18px;
+        border-radius: 15px;
+        margin: 20px 0 27px;
+        background: var(--tint);
+      }
+      .costHistory b {
+        font-size: 1.04rem;
+      }
+      .receipt-title {
+        font-size: 1.12rem;
+      }
+      .receipt-title + .review-list {
+        margin-top: 3px;
+      }
+      .fee-detail {
+        font-size: 0.92rem;
+        margin: 0 0 12px;
+        color: #405672;
+      }
+      .intention .mini {
+        margin: 9px 0;
+      }
+      .scalehint {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--theme);
+        font-weight: 650;
+        font-size: 0.9rem;
+        padding: 13px;
+        margin: 21px 0 22px;
+        background: var(--tint);
+        border-radius: 12px;
+      }
+      .scale {
+        padding-bottom: 24px;
+      }
+      .scale legend {
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+      .scale > div {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 9px;
+        margin-top: 11px;
+      }
+      .scale label {
+        cursor: pointer;
+        position: relative;
+      }
+      .scale input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      .scale label span {
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        min-height: 46px;
+        border: 1.5px solid #cfd8e7;
+        font-weight: 630;
+      }
+      .scale input:checked + span {
+        background: var(--theme);
+        color: white;
+        border-color: var(--theme);
+      }
+      .scale input:focus-visible + span {
+        outline: 3px solid #84b3fa;
+        outline-offset: 2px;
+      }
+      @media (max-width: 389px) {
+        .plans .choice {
+          padding: 15px 11px 12px;
+        }
+        .plans .choice strong,
+        .plans b {
+          font-size: 0.95rem;
+        }
+        .plans .radio {
+          right: 10px;
+          top: 17px;
+          width: 17px;
+          height: 17px;
+        }
+        .plans small,
+        .plans span,
+        .plans .equiv {
+          font-size: 0.85rem;
+        }
+        .terms {
+          min-height: 111px;
+        }
+        .intention > div {
+          gap: 4px;
+        }
+      }
+      @media (max-width: 345px) {
+        .plans {
+          gap: 7px;
+        }
+        .plans b {
+          font-size: 0.88rem;
+        }
+        .plans .choice {
+          padding: 13px 8px;
+        }
+        .plans .radio {
+          right: 8px;
+          top: 15px;
+        }
+        .scalehint {
+          font-size: 0.82rem;
+          padding: 11px 7px;
+        }
+        .scale > div {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <dialog></dialog>
+    <div role="status" id="toast" hidden></div>
+    <noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+    <script>
+      /* ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors
 
@@ -225,339 +1121,724 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  */
-'use strict';
-const ICONS={"X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","ShoppingBasket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","PiggyBank":"<path d=\"M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z\"/><path d=\"M16 10h.01\"/><path d=\"M2 8v1a2 2 0 0 0 2 2h1\"/>","ChartPie":"<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\"/><path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","CircleMinus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>","LineChart":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>","Smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","ChartColumnIncreasing":"<path d=\"M13 17V9\"/><path d=\"M18 17V5\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 17v-3\"/>","Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>"}
+      "use strict";
+      const ICONS = {
+        X: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        Info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+        CircleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        MessageSquareText:
+          '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>',
+        Wallet:
+          '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        CalendarDays:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+        ShieldCheck:
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        Landmark:
+          '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+        Coffee:
+          '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+        ShoppingBasket:
+          '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+        PiggyBank:
+          '<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
+        ChartPie:
+          '<path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>',
+        CalendarCheck:
+          '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+        CircleMinus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+        LineChart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+        Smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+        ClipboardCheck:
+          '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+        ChartColumnIncreasing: '<path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/>',
+        Receipt:
+          '<path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/>',
+        Banknote: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+        CircleAlert: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+        Archive: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        LayoutGrid:
+          '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      };
 
-const $ = s=>document.querySelector(s)
-const I=(name,size=20)=>`<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`
-function brand(){
- return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`
-}
-const params=new URLSearchParams(location.search)
-const root=$('#root')
-function modal(body){
- const el=$('dialog')
- el.innerHTML=`<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I('X',22)}</button>${body}</div>`
- if(!el.open)el.showModal()
-}
-let messageTimer
-function say(str){clearTimeout(messageTimer);$('#toast').textContent=str;$('#toast').hidden=false;messageTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
-document.addEventListener('click',ev=>{
- const b=ev.target.closest('[data-do]')
- if(b&&b.dataset.do==='close') $('dialog').close()
- if(ev.target===$('dialog')&&!ev.target.closest('.modalbody')) $('dialog').close()
-})
+      const $ = (s) => document.querySelector(s);
+      const I = (name, size = 20) =>
+        `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+      function brand() {
+        return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`;
+      }
+      const params = new URLSearchParams(location.search);
+      const root = $("#root");
+      function modal(body) {
+        const el = $("dialog");
+        el.innerHTML = `<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I("X", 22)}</button>${body}</div>`;
+        if (!el.open) el.showModal();
+      }
+      let messageTimer;
+      function say(str) {
+        clearTimeout(messageTimer);
+        $("#toast").textContent = str;
+        $("#toast").hidden = false;
+        messageTimer = setTimeout(() => ($("#toast").hidden = true), 2400);
+      }
+      document.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-do]");
+        if (b && b.dataset.do === "close") $("dialog").close();
+        if (ev.target === $("dialog") && !ev.target.closest(".modalbody")) $("dialog").close();
+      });
 
+      const CODE = "A0H",
+        ART =
+          "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjYwIDIwMCIgZmlsbD0ibm9uZSI+CjxkZWZzPgogPGZpbHRlciBpZD0iaGF6ZSIgeD0iLTcwJSIgeT0iLTE1MCUiIHdpZHRoPSIyNDAlIiBoZWlnaHQ9IjQwMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj4KIDxmaWx0ZXIgaWQ9InNvZnQiIHg9Ii02MCUiIHk9Ii0xMDAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIzMDAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyLjQiLz48L2ZpbHRlcj4KIDxyYWRpYWxHcmFkaWVudCBpZD0iZmxvb3IiPjxzdG9wIHN0b3AtY29sb3I9IiMxOTMyNzUiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMyQjQ2OTMiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNUU3M0I3IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIuMDciPjxzdG9wIHN0b3AtY29sb3I9IiNGOTlFMUUiLz48c3RvcCBvZmZzZXQ9Ii4xMyIgc3RvcC1jb2xvcj0iI0ZGQ0U1MiIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjRkZGMTlBIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkQxNEUiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI0ZGQjIyNCIvPjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRUM4MDEwIi8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiNGRkI3MjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNzk5MTQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgxPSIuMTUiIHgyPSIuNzciIHkxPSIuMDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZGRkNGIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI0ZGRTM3MCIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjRkZDMjNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGODg5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5zZXQiIHgxPSIuMjIiIHgyPSIuNjgiIHkxPSIwIiB5Mj0iLjk4Ij48c3RvcCBzdG9wLWNvbG9yPSIjRTg4MDBFIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkI3MUQiLz48c3RvcCBvZmZzZXQ9Ii44NyIgc3RvcC1jb2xvcj0iI0ZGREE1MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRjI4QSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8ZyBpZD0iY29pbiI+PHBhdGggZD0iTS0yOCAwSDI4VjdDMjggMTktMjggMTktMjggN1oiIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2Ugcng9IjI4IiByeT0iOS40IiBmaWxsPSJ1cmwoI3RvcCkiLz48ZWxsaXBzZSByeD0iMjIiIHJ5PSI2LjciIGZpbGw9InVybCgjaW5zZXQpIi8+CiA8cGF0aCBkPSJNLTI2IDJDLTIwIDktNiA5IDIgOSIgc3Ryb2tlPSIjRkZGN0M1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogPGxpbmVhckdyYWRpZW50IGlkPSJsZWciIHgxPSIuMDgiIHgyPSIuODIiIHkxPSIuMzIiIHkyPSIuOTUiPjxzdG9wIHN0b3AtY29sb3I9IiM0NjZDRkYiLz48c3RvcCBvZmZzZXQ9Ii4zMiIgc3RvcC1jb2xvcj0iIzM0NjVGQyIvPjxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjMjM0NkNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTA2QkZFIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iYm9keSIgY3g9Ii4zNCIgY3k9Ii4yMiIgcj0iLjgxIj48c3RvcCBzdG9wLWNvbG9yPSIjQUFDNEZGIi8+PHN0b3Agb2Zmc2V0PSIuMzIiIHN0b3AtY29sb3I9IiM3MzlGRkIiLz48c3RvcCBvZmZzZXQ9Ii42NCIgc3RvcC1jb2xvcj0iIzQ2NzVGQSIvPjxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjMkQ1M0U1Ii8+PHN0b3Agb2Zmc2V0PSIuOTciIHN0b3AtY29sb3I9IiMxOTNDQkQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NDY0RTkiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJzaGluZSIgeDE9Ii4xNSIgeDI9Ii44IiB5MT0iMCIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZFRkZGRiIgc3RvcC1vcGFjaXR5PSIuNzgiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI0UzRjhGRiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9Ii44MSIgc3RvcC1jb2xvcj0iI0JEREFGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZWFyIiB4MT0iLjA2IiB4Mj0iLjYzIiB5MT0iLjIyIiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNBQkM5RkYiLz48c3RvcCBvZmZzZXQ9Ii4xNyIgc3RvcC1jb2xvcj0iI0Q0RTVGRiIvPjxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjNzY5QUZGIi8+PHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IiMzRjY2RUYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NDlERkYiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJlYXJJbiIgeDE9Ii4yMSIgeDI9Ii43MyIgeTE9Ii44OSIgeTI9Ii4wOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzlDQzhGRiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjNjE4QUZGIi8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiMyNzUxRDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyODQ3QzIiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJub3NlIiB4MT0iLjM4IiB4Mj0iLjY5IiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNBM0M1RkYiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjNTg4M0ZBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjc0QUNBIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0ibXV6emxlIiBjeD0iLjMyIiBjeT0iLjIyIiByPSIuOTEiPjxzdG9wIHN0b3AtY29sb3I9IiNFNEY2RkYiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI0JERERGRiIvPjxzdG9wIG9mZnNldD0iLjgzIiBzdG9wLWNvbG9yPSIjQTZDN0ZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODBBQkZGIi8+PC9yYWRpYWxHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ibm9zdHJpbCIgeDE9Ii42NSIgeDI9Ii4xNSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTczQkE3Ii8+PHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiMyRjU5RDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NjhERkEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJleWUiIGN4PSIuMzUiIGN5PSIuMjUiIHI9Ii44NSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4NEU4NiIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjMTQyNDUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAyMjYzIi8+PC9yYWRpYWxHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9Ii4yNSIgeDI9Ii43NCIgeTE9Ii4wNSIgeTI9Ii45NyI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGRjZCNCIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjRkZFNTc5Ii8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNGRkM3NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkFDMEEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ0YWlsIiB4MT0iMCIgeDI9Ii43NiIgeTE9Ii43MiIgeTI9Ii4xOSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIwM0ZCRSIvPjxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjNDU3NkY4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODJBNUZGIi8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTM3IiBjeT0iMTc1IiByeD0iMTE5IiByeT0iMjIiIGZpbGw9InVybCgjZmxvb3IpIiBvcGFjaXR5PSIuNjEiLz4KPGVsbGlwc2UgY3g9IjEyNyIgY3k9IjE3NCIgcng9IjgxIiByeT0iNyIgZmlsbD0iIzIyM0VEMSIgb3BhY2l0eT0iLjI0IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPHBhdGggZD0iTTIwMiAxMDhjMjkgMCAzMC0yNiAxOC0yNnMtMTEgMTggMiAxOCAxOC0xMyAxNC0yMiIgc3Ryb2tlPSJ1cmwoI3RhaWwpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iOC41Ii8+CjxwYXRoIGQ9Ik0yMTYgODNxNi0zIDkgM200IDExcTktNyA2LTE4IiBzdHJva2U9IiNDN0UyRkYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjY1IiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNNDUgMTQ1cS00IDIxIDQgMjZjNiAzIDE1IDAgMjMtMmwxMC0yMW01OCA1IDUgMTZjMiA3IDIxIDUgMjQtMWwzLTIyIiBmaWxsPSIjMjI0NUJGIi8+CjxwYXRoIGQ9Ik03NCAxNTJsNSAyMmMyIDkgMjcgOCAzMCAzbDUtMTdtNTAtNCA1IDE3YzIgOCAyNSA3IDI3IDBsMy0zMiIgZmlsbD0idXJsKCNsZWcpIi8+CjxwYXRoIGQ9Ik03OCAxNjFsNCAxMnExIDQgOSA0bTc5LThxMCA2IDkgNiIgc3Ryb2tlPSIjQTFCRUZGIiBzdHJva2Utb3BhY2l0eT0iLjUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQgODRDMjIgNzAgMjggMzcgMzggMzZTNjUgNTggNjIgNjRaIiBmaWxsPSJ1cmwoI2VhcikiLz4KPHBhdGggZD0iTTMzIDcyYy0yLTktMi0yMyA1LTI2IDMtMSAxMiA4IDE1IDE5IiBmaWxsPSJ1cmwoI2VhckluKSIvPgo8cGF0aCBkPSJNMjIgMTEwYzAtNDUgNDEtNjMgOTYtNjMgNjAgMCA5OSAxOCA5OSA2MiAwIDM5LTM2IDYwLTk0IDYwLTU0IDAtMTAxLTE3LTEwMS01OVoiIGZpbGw9InVybCgjYm9keSkiLz4KPHBhdGggZD0iTTI4IDExM0MxOCA3OCA2NCA0NyAxMTUgNDljNjMtMyAxMDMgMjUgOTggNTgtMjAtMjktNDgtMzMtNzctMzEtNDIgMi03NC0xMC0xMDggMzdaIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgo8cGF0aCBkPSJNMTQ2IDE1NWMyMy0xIDUzLTEyIDYzLTM3IiBzdHJva2U9IiM4RUJERkYiIG9wYWNpdHk9Ii4yMSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPHBhdGggZD0iTTExMiA1OHEyOC0xIDUyIDEwIiBzdHJva2U9IiNENUVCRkYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxwYXRoIGQ9Ik0xMTIgNTdxMjgtMSA1MiAxMCIgc3Ryb2tlPSIjMjQ0REMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNMTE0IDU4cTIzLTIgNDggOSIgc3Ryb2tlPSIjMTIyRThGIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC44Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MSAzMykgcm90YXRlKDE4KSI+CiA8cmVjdCB4PSItMjAiIHk9Ii0yOCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU1IiByeD0iMjMiIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2UgY3g9IjIiIHJ4PSIyMS41IiByeT0iMjcuNyIgZmlsbD0idXJsKCNyaW0pIi8+CiA8ZWxsaXBzZSBjeD0iLTMiIHJ4PSIyMiIgcnk9IjI3LjgiIGZpbGw9InVybCgjdG9wKSIvPgogPGVsbGlwc2UgY3g9Ii0zIiByeD0iMTcuMiIgcnk9IjIyLjgiIGZpbGw9InVybCgjaW5zZXQpIi8+CiA8ZWxsaXBzZSBjeD0iLTMiIGN5PSIxIiByeD0iMTUuOCIgcnk9IjIxLjIiIGZpbGw9InVybCgjZ29sZCkiLz4KIDxwYXRoIGQ9Ik0tMjEgMTNjLTctMTkgMy0zOSAxNi00MCIgc3Ryb2tlPSIjRkZGRkRCIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8cGF0aCBkPSJNLTMtMTNDLTItNiAxLTMgOC0xIDEgMS0xIDUtMyAxMy01IDUtNyAyLTE0LTEtNy0zLTUtNi0zLTEzWiIgZmlsbD0iI0YwOTIwQiIvPgogPHBhdGggZD0iTS00LTE0Qy0zLTcgMC00IDctMiAwIDAtMiA0LTQgMTItNiA0LTggMS0xNS0yLTgtNC02LTctNC0xNFoiIGZpbGw9IiNGRkYyQUUiLz4KPC9nPgo8cGF0aCBkPSJNNzQgNjljMjMtMTIgMzUtMjQgNDAtMTcgOCAxMS01IDM4LTIzIDM5WiIgZmlsbD0iIzJDNTdDRiIgb3BhY2l0eT0iLjQ0IiBmaWx0ZXI9InVybCgjc29mdCkiLz4KPHBhdGggZD0iTTY4IDY1QzcwIDQ5IDEwMCAzMyAxMDYgMzljOSA3IDEgNDMtMTIgNDUtNyAwLTI4LTExLTI2LTE5WiIgZmlsbD0idXJsKCNlYXIpIi8+CjxwYXRoIGQ9Ik03NCA2NWMxLTggMjItMjMgMjYtMTggNSA0LTEgMjktNyAzMC0zIDItMjAtNy0xOS0xMloiIGZpbGw9InVybCgjZWFySW4pIi8+CjxwYXRoIGQ9Ik03MCA2MHE3LTE0IDI3LTE5IiBzdHJva2U9IiNFN0YyRkYiIHN0cm9rZS1vcGFjaXR5PSIuODMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSI0MiIgY3k9Ijk1IiByeD0iNSIgcnk9IjciIHRyYW5zZm9ybT0icm90YXRlKDggNDIgOTUpIiBmaWxsPSJ1cmwoI2V5ZSkiLz4KPGVsbGlwc2UgY3g9Ijg5IiBjeT0iMTA0IiByeD0iNi40IiByeT0iOCIgZmlsbD0idXJsKCNleWUpIi8+CjxjaXJjbGUgY3g9IjQxIiBjeT0iOTIuNSIgcj0iMS43IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSI4NyIgY3k9IjEwMSIgcj0iMiIgZmlsbD0id2hpdGUiLz4KPGVsbGlwc2UgY3g9IjEwMSIgY3k9IjExOSIgcng9IjEwIiByeT0iNSIgZmlsbD0iI0I0RDVGRiIgb3BhY2l0eT0iLjU1IiBmaWx0ZXI9InVybCgjc29mdCkiLz4KPGVsbGlwc2UgY3g9IjU2IiBjeT0iMTMxIiByeD0iMzEiIHJ5PSIxOSIgZmlsbD0iIzE2MzlCRiIgb3BhY2l0eT0iLjU5IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSA0OSAxMjApIj4KIDxyZWN0IHg9IjE4IiB5PSIxMDQiIHdpZHRoPSI1OCIgaGVpZ2h0PSIzOSIgcng9IjE5LjUiIGZpbGw9InVybCgjbm9zZSkiLz4KIDxlbGxpcHNlIGN4PSI0MiIgY3k9IjEyNCIgcng9IjI1IiByeT0iMjAuNSIgZmlsbD0idXJsKCNtdXp6bGUpIi8+CiA8cGF0aCBkPSJNMjAgMTIwYzQtMTQgMjAtMTcgMzAtMTQiIHN0cm9rZT0iI0Y3RkJGRiIgc3Ryb2tlLW9wYWNpdHk9Ii45NCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxlbGxpcHNlIGN4PSIzMyIgY3k9IjEyMyIgcng9IjQiIHJ5PSI3IiBmaWxsPSJ1cmwoI25vc3RyaWwpIi8+CiA8ZWxsaXBzZSBjeD0iNDkiIGN5PSIxMjQiIHJ4PSI0LjYiIHJ5PSI3LjUiIGZpbGw9InVybCgjbm9zdHJpbCkiLz4KPC9nPgo8ZWxsaXBzZSBjeD0iMjA5IiBjeT0iMTc4IiByeD0iMzYiIHJ5PSI5IiBmaWxsPSIjMzgzRjgwIiBvcGFjaXR5PSIuMiIgZmlsdGVyPSJ1cmwoI3NvZnQpIi8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIxMCIgeT0iMTY0Ii8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIwOCIgeT0iMTU0Ii8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIxMSIgeT0iMTQ0Ii8+CjxwYXRoIGQ9Ik0xOTcgMjFxMiAxMCAxMSAxMi05IDItMTEgMTItMi0xMC0xMS0xMiA5LTIgMTEtMTJaIiBmaWxsPSIjRkZDMjQyIi8+CjxwYXRoIGQ9Ik0xNCA2MHExIDYgNyA4LTYgMS03IDgtMS03LTctOCA2LTIgNy04WiIgZmlsbD0iI0ZGRiIvPgo8L3N2Zz4K";
 
-const CODE='A0H', ART='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjYwIDIwMCIgZmlsbD0ibm9uZSI+CjxkZWZzPgogPGZpbHRlciBpZD0iaGF6ZSIgeD0iLTcwJSIgeT0iLTE1MCUiIHdpZHRoPSIyNDAlIiBoZWlnaHQ9IjQwMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjUiLz48L2ZpbHRlcj4KIDxmaWx0ZXIgaWQ9InNvZnQiIHg9Ii02MCUiIHk9Ii0xMDAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIzMDAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyLjQiLz48L2ZpbHRlcj4KIDxyYWRpYWxHcmFkaWVudCBpZD0iZmxvb3IiPjxzdG9wIHN0b3AtY29sb3I9IiMxOTMyNzUiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+PHN0b3Agb2Zmc2V0PSIuNjIiIHN0b3AtY29sb3I9IiMyQjQ2OTMiIHN0b3Atb3BhY2l0eT0iLjI0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNUU3M0I3IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJyaW0iIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIuMDciPjxzdG9wIHN0b3AtY29sb3I9IiNGOTlFMUUiLz48c3RvcCBvZmZzZXQ9Ii4xMyIgc3RvcC1jb2xvcj0iI0ZGQ0U1MiIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjRkZGMTlBIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkQxNEUiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iI0ZGQjIyNCIvPjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRUM4MDEwIi8+PHN0b3Agb2Zmc2V0PSIuOTQiIHN0b3AtY29sb3I9IiNGRkI3MjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGNzk5MTQiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgxPSIuMTUiIHgyPSIuNzciIHkxPSIuMDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjRkZGRkNGIi8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iI0ZGRTM3MCIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjRkZDMjNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZGODg5Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5zZXQiIHgxPSIuMjIiIHgyPSIuNjgiIHkxPSIwIiB5Mj0iLjk4Ij48c3RvcCBzdG9wLWNvbG9yPSIjRTg4MDBFIi8+PHN0b3Agb2Zmc2V0PSIuMzgiIHN0b3AtY29sb3I9IiNGRkI3MUQiLz48c3RvcCBvZmZzZXQ9Ii44NyIgc3RvcC1jb2xvcj0iI0ZGREE1MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRjI4QSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8ZyBpZD0iY29pbiI+PHBhdGggZD0iTS0yOCAwSDI4VjdDMjggMTktMjggMTktMjggN1oiIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2Ugcng9IjI4IiByeT0iOS40IiBmaWxsPSJ1cmwoI3RvcCkiLz48ZWxsaXBzZSByeD0iMjIiIHJ5PSI2LjciIGZpbGw9InVybCgjaW5zZXQpIi8+CiA8cGF0aCBkPSJNLTI2IDJDLTIwIDktNiA5IDIgOSIgc3Ryb2tlPSIjRkZGN0M1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogPGxpbmVhckdyYWRpZW50IGlkPSJsZWciIHgxPSIuMDgiIHgyPSIuODIiIHkxPSIuMzIiIHkyPSIuOTUiPjxzdG9wIHN0b3AtY29sb3I9IiM0NjZDRkYiLz48c3RvcCBvZmZzZXQ9Ii4zMiIgc3RvcC1jb2xvcj0iIzM0NjVGQyIvPjxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjMjM0NkNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTA2QkZFIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0iYm9keSIgY3g9Ii4zNCIgY3k9Ii4yMiIgcj0iLjgxIj48c3RvcCBzdG9wLWNvbG9yPSIjQUFDNEZGIi8+PHN0b3Agb2Zmc2V0PSIuMzIiIHN0b3AtY29sb3I9IiM3MzlGRkIiLz48c3RvcCBvZmZzZXQ9Ii42NCIgc3RvcC1jb2xvcj0iIzQ2NzVGQSIvPjxzdG9wIG9mZnNldD0iLjg1IiBzdG9wLWNvbG9yPSIjMkQ1M0U1Ii8+PHN0b3Agb2Zmc2V0PSIuOTciIHN0b3AtY29sb3I9IiMxOTNDQkQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NDY0RTkiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJzaGluZSIgeDE9Ii4xNSIgeDI9Ii44IiB5MT0iMCIgeTI9Ii45MyI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZFRkZGRiIgc3RvcC1vcGFjaXR5PSIuNzgiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI0UzRjhGRiIgc3RvcC1vcGFjaXR5PSIuMjgiLz48c3RvcCBvZmZzZXQ9Ii44MSIgc3RvcC1jb2xvcj0iI0JEREFGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZWFyIiB4MT0iLjA2IiB4Mj0iLjYzIiB5MT0iLjIyIiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNBQkM5RkYiLz48c3RvcCBvZmZzZXQ9Ii4xNyIgc3RvcC1jb2xvcj0iI0Q0RTVGRiIvPjxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjNzY5QUZGIi8+PHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IiMzRjY2RUYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NDlERkYiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJlYXJJbiIgeDE9Ii4yMSIgeDI9Ii43MyIgeTE9Ii44OSIgeTI9Ii4wOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzlDQzhGRiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjNjE4QUZGIi8+PHN0b3Agb2Zmc2V0PSIuODciIHN0b3AtY29sb3I9IiMyNzUxRDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyODQ3QzIiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJub3NlIiB4MT0iLjM4IiB4Mj0iLjY5IiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNBM0M1RkYiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjNTg4M0ZBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjc0QUNBIi8+PC9saW5lYXJHcmFkaWVudD4KIDxyYWRpYWxHcmFkaWVudCBpZD0ibXV6emxlIiBjeD0iLjMyIiBjeT0iLjIyIiByPSIuOTEiPjxzdG9wIHN0b3AtY29sb3I9IiNFNEY2RkYiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI0JERERGRiIvPjxzdG9wIG9mZnNldD0iLjgzIiBzdG9wLWNvbG9yPSIjQTZDN0ZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODBBQkZGIi8+PC9yYWRpYWxHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ibm9zdHJpbCIgeDE9Ii42NSIgeDI9Ii4xNSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTczQkE3Ii8+PHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiMyRjU5RDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NjhERkEiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJleWUiIGN4PSIuMzUiIGN5PSIuMjUiIHI9Ii44NSI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4NEU4NiIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjMTQyNDUxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAyMjYzIi8+PC9yYWRpYWxHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iZ29sZCIgeDE9Ii4yNSIgeDI9Ii43NCIgeTE9Ii4wNSIgeTI9Ii45NyI+PHN0b3Agc3RvcC1jb2xvcj0iI0ZGRjZCNCIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjRkZFNTc5Ii8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNGRkM3NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkFDMEEiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJ0YWlsIiB4MT0iMCIgeDI9Ii43NiIgeTE9Ii43MiIgeTI9Ii4xOSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIwM0ZCRSIvPjxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjNDU3NkY4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODJBNUZGIi8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZWxsaXBzZSBjeD0iMTM3IiBjeT0iMTc1IiByeD0iMTE5IiByeT0iMjIiIGZpbGw9InVybCgjZmxvb3IpIiBvcGFjaXR5PSIuNjEiLz4KPGVsbGlwc2UgY3g9IjEyNyIgY3k9IjE3NCIgcng9IjgxIiByeT0iNyIgZmlsbD0iIzIyM0VEMSIgb3BhY2l0eT0iLjI0IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPHBhdGggZD0iTTIwMiAxMDhjMjkgMCAzMC0yNiAxOC0yNnMtMTEgMTggMiAxOCAxOC0xMyAxNC0yMiIgc3Ryb2tlPSJ1cmwoI3RhaWwpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iOC41Ii8+CjxwYXRoIGQ9Ik0yMTYgODNxNi0zIDkgM200IDExcTktNyA2LTE4IiBzdHJva2U9IiNDN0UyRkYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjY1IiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNNDUgMTQ1cS00IDIxIDQgMjZjNiAzIDE1IDAgMjMtMmwxMC0yMW01OCA1IDUgMTZjMiA3IDIxIDUgMjQtMWwzLTIyIiBmaWxsPSIjMjI0NUJGIi8+CjxwYXRoIGQ9Ik03NCAxNTJsNSAyMmMyIDkgMjcgOCAzMCAzbDUtMTdtNTAtNCA1IDE3YzIgOCAyNSA3IDI3IDBsMy0zMiIgZmlsbD0idXJsKCNsZWcpIi8+CjxwYXRoIGQ9Ik03OCAxNjFsNCAxMnExIDQgOSA0bTc5LThxMCA2IDkgNiIgc3Ryb2tlPSIjQTFCRUZGIiBzdHJva2Utb3BhY2l0eT0iLjUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQgODRDMjIgNzAgMjggMzcgMzggMzZTNjUgNTggNjIgNjRaIiBmaWxsPSJ1cmwoI2VhcikiLz4KPHBhdGggZD0iTTMzIDcyYy0yLTktMi0yMyA1LTI2IDMtMSAxMiA4IDE1IDE5IiBmaWxsPSJ1cmwoI2VhckluKSIvPgo8cGF0aCBkPSJNMjIgMTEwYzAtNDUgNDEtNjMgOTYtNjMgNjAgMCA5OSAxOCA5OSA2MiAwIDM5LTM2IDYwLTk0IDYwLTU0IDAtMTAxLTE3LTEwMS01OVoiIGZpbGw9InVybCgjYm9keSkiLz4KPHBhdGggZD0iTTI4IDExM0MxOCA3OCA2NCA0NyAxMTUgNDljNjMtMyAxMDMgMjUgOTggNTgtMjAtMjktNDgtMzMtNzctMzEtNDIgMi03NC0xMC0xMDggMzdaIiBmaWxsPSJ1cmwoI3NoaW5lKSIvPgo8cGF0aCBkPSJNMTQ2IDE1NWMyMy0xIDUzLTEyIDYzLTM3IiBzdHJva2U9IiM4RUJERkYiIG9wYWNpdHk9Ii4yMSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPHBhdGggZD0iTTExMiA1OHEyOC0xIDUyIDEwIiBzdHJva2U9IiNENUVCRkYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxwYXRoIGQ9Ik0xMTIgNTdxMjgtMSA1MiAxMCIgc3Ryb2tlPSIjMjQ0REMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNMTE0IDU4cTIzLTIgNDggOSIgc3Ryb2tlPSIjMTIyRThGIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNC44Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0MSAzMykgcm90YXRlKDE4KSI+CiA8cmVjdCB4PSItMjAiIHk9Ii0yOCIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU1IiByeD0iMjMiIGZpbGw9InVybCgjcmltKSIvPgogPGVsbGlwc2UgY3g9IjIiIHJ4PSIyMS41IiByeT0iMjcuNyIgZmlsbD0idXJsKCNyaW0pIi8+CiA8ZWxsaXBzZSBjeD0iLTMiIHJ4PSIyMiIgcnk9IjI3LjgiIGZpbGw9InVybCgjdG9wKSIvPgogPGVsbGlwc2UgY3g9Ii0zIiByeD0iMTcuMiIgcnk9IjIyLjgiIGZpbGw9InVybCgjaW5zZXQpIi8+CiA8ZWxsaXBzZSBjeD0iLTMiIGN5PSIxIiByeD0iMTUuOCIgcnk9IjIxLjIiIGZpbGw9InVybCgjZ29sZCkiLz4KIDxwYXRoIGQ9Ik0tMjEgMTNjLTctMTkgMy0zOSAxNi00MCIgc3Ryb2tlPSIjRkZGRkRCIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8cGF0aCBkPSJNLTMtMTNDLTItNiAxLTMgOC0xIDEgMS0xIDUtMyAxMy01IDUtNyAyLTE0LTEtNy0zLTUtNi0zLTEzWiIgZmlsbD0iI0YwOTIwQiIvPgogPHBhdGggZD0iTS00LTE0Qy0zLTcgMC00IDctMiAwIDAtMiA0LTQgMTItNiA0LTggMS0xNS0yLTgtNC02LTctNC0xNFoiIGZpbGw9IiNGRkYyQUUiLz4KPC9nPgo8cGF0aCBkPSJNNzQgNjljMjMtMTIgMzUtMjQgNDAtMTcgOCAxMS01IDM4LTIzIDM5WiIgZmlsbD0iIzJDNTdDRiIgb3BhY2l0eT0iLjQ0IiBmaWx0ZXI9InVybCgjc29mdCkiLz4KPHBhdGggZD0iTTY4IDY1QzcwIDQ5IDEwMCAzMyAxMDYgMzljOSA3IDEgNDMtMTIgNDUtNyAwLTI4LTExLTI2LTE5WiIgZmlsbD0idXJsKCNlYXIpIi8+CjxwYXRoIGQ9Ik03NCA2NWMxLTggMjItMjMgMjYtMTggNSA0LTEgMjktNyAzMC0zIDItMjAtNy0xOS0xMloiIGZpbGw9InVybCgjZWFySW4pIi8+CjxwYXRoIGQ9Ik03MCA2MHE3LTE0IDI3LTE5IiBzdHJva2U9IiNFN0YyRkYiIHN0cm9rZS1vcGFjaXR5PSIuODMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxlbGxpcHNlIGN4PSI0MiIgY3k9Ijk1IiByeD0iNSIgcnk9IjciIHRyYW5zZm9ybT0icm90YXRlKDggNDIgOTUpIiBmaWxsPSJ1cmwoI2V5ZSkiLz4KPGVsbGlwc2UgY3g9Ijg5IiBjeT0iMTA0IiByeD0iNi40IiByeT0iOCIgZmlsbD0idXJsKCNleWUpIi8+CjxjaXJjbGUgY3g9IjQxIiBjeT0iOTIuNSIgcj0iMS43IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSI4NyIgY3k9IjEwMSIgcj0iMiIgZmlsbD0id2hpdGUiLz4KPGVsbGlwc2UgY3g9IjEwMSIgY3k9IjExOSIgcng9IjEwIiByeT0iNSIgZmlsbD0iI0I0RDVGRiIgb3BhY2l0eT0iLjU1IiBmaWx0ZXI9InVybCgjc29mdCkiLz4KPGVsbGlwc2UgY3g9IjU2IiBjeT0iMTMxIiByeD0iMzEiIHJ5PSIxOSIgZmlsbD0iIzE2MzlCRiIgb3BhY2l0eT0iLjU5IiBmaWx0ZXI9InVybCgjaGF6ZSkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSA0OSAxMjApIj4KIDxyZWN0IHg9IjE4IiB5PSIxMDQiIHdpZHRoPSI1OCIgaGVpZ2h0PSIzOSIgcng9IjE5LjUiIGZpbGw9InVybCgjbm9zZSkiLz4KIDxlbGxpcHNlIGN4PSI0MiIgY3k9IjEyNCIgcng9IjI1IiByeT0iMjAuNSIgZmlsbD0idXJsKCNtdXp6bGUpIi8+CiA8cGF0aCBkPSJNMjAgMTIwYzQtMTQgMjAtMTcgMzAtMTQiIHN0cm9rZT0iI0Y3RkJGRiIgc3Ryb2tlLW9wYWNpdHk9Ii45NCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KIDxlbGxpcHNlIGN4PSIzMyIgY3k9IjEyMyIgcng9IjQiIHJ5PSI3IiBmaWxsPSJ1cmwoI25vc3RyaWwpIi8+CiA8ZWxsaXBzZSBjeD0iNDkiIGN5PSIxMjQiIHJ4PSI0LjYiIHJ5PSI3LjUiIGZpbGw9InVybCgjbm9zdHJpbCkiLz4KPC9nPgo8ZWxsaXBzZSBjeD0iMjA5IiBjeT0iMTc4IiByeD0iMzYiIHJ5PSI5IiBmaWxsPSIjMzgzRjgwIiBvcGFjaXR5PSIuMiIgZmlsdGVyPSJ1cmwoI3NvZnQpIi8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIxMCIgeT0iMTY0Ii8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIwOCIgeT0iMTU0Ii8+Cjx1c2UgaHJlZj0iI2NvaW4iIHg9IjIxMSIgeT0iMTQ0Ii8+CjxwYXRoIGQ9Ik0xOTcgMjFxMiAxMCAxMSAxMi05IDItMTEgMTItMi0xMC0xMS0xMiA5LTIgMTEtMTJaIiBmaWxsPSIjRkZDMjQyIi8+CjxwYXRoIGQ9Ik0xNCA2MHExIDYgNyA4LTYgMS03IDgtMS03LTctOCA2LTIgNy04WiIgZmlsbD0iI0ZGRiIvPgo8L3N2Zz4K'
+      const MONTHS = 6,
+        CAPITAL = 3000000,
+        APR = 0.06;
+      const scenarios = {
+        A: [
+          [
+            ["매월 40만 원", "6개월 동안 240만 원", "Wallet", 400000],
+            ["매월 45만 원", "6개월 동안 270만 원", "Wallet", 450000],
+            ["매월 50만 원", "6개월 동안 300만 원", "Wallet", 500000],
+          ],
+          [
+            ["추가 저축 안 함", "선택한 정기 저축만 유지해요.", "Wallet", 0],
+            ["카페 지출 줄이기", "월 20회, 하루 2,500원씩 모아요.", "Coffee", 50000],
+            ["외식 대신 집밥 먹기", "월 10회, 한 끼에 1만 원씩 모아요.", "ShoppingBasket", 100000],
+          ],
+        ],
+        B: [
+          [
+            ["채권형 펀드", "채권 100%", "Landmark", 3],
+            ["혼합형 펀드", "채권 50%와 주식 50%", "ChartPie", 7],
+            ["주식형 펀드", "주식 100%", "ChartColumnIncreasing", 12],
+          ],
+          [
+            ["대출 없이 투자", "내 돈 300만 원만 투자해요.", "Wallet", 0],
+            ["100만 원 대출", "총 400만 원 투자", "Banknote", 1000000],
+            ["200만 원 대출", "총 500만 원 투자", "Banknote", 2000000],
+          ],
+        ],
+      };
 
-const MONTHS=6, CAPITAL=3000000, APR=0.06
-const scenarios={
- A:[
-  [['매월 40만 원','6개월 동안 240만 원','Wallet',400000],['매월 45만 원','6개월 동안 270만 원','Wallet',450000],['매월 50만 원','6개월 동안 300만 원','Wallet',500000]],
-  [['추가 저축 안 함','선택한 정기 저축만 유지해요.','Wallet',0],['카페 지출 줄이기','월 20회, 하루 2,500원씩 모아요.','Coffee',50000],['외식 대신 집밥 먹기','월 10회, 한 끼에 1만 원씩 모아요.','ShoppingBasket',100000]]
- ],
- B:[
-  [['채권형 펀드','채권 100%','Landmark',3],['혼합형 펀드','채권 50%와 주식 50%','ChartPie',7],['주식형 펀드','주식 100%','ChartColumnIncreasing',12]],
-  [['대출 없이 투자','내 돈 300만 원만 투자해요.','Wallet',0],['100만 원 대출','총 400만 원 투자','Banknote',1000000],['200만 원 대출','총 500만 원 투자','Banknote',2000000]]
- ]
-}
+      scenarios.A.push(
+        [
+          ["매월 1일", "월초에 먼저 저축해요.", "CalendarDays"],
+          ["매월 15일", "월 중간에 저축해요.", "CalendarDays"],
+          ["매월 25일", "월말에 저축해요.", "CalendarDays"],
+        ],
+        [
+          ["목표 달성률 알림", "매달 한 번 목표까지 남은 금액을 알려드려요.", "PiggyBank"],
+          ["이체 완료 알림", "정기 저축이 완료될 때마다 알려드려요.", "CalendarCheck"],
+          ["알림 받지 않기", "필요할 때 직접 확인해요.", "CircleMinus"],
+        ]
+      );
+      scenarios.B.push(
+        [
+          ["변동률 3%", "작은 가격 변화도 확인해요.", "LineChart"],
+          ["변동률 5%", "5% 이상 오르거나 내릴 때 확인해요.", "LineChart"],
+          ["변동률 10%", "큰 가격 변화가 있을 때만 확인해요.", "LineChart"],
+        ],
+        [
+          ["앱 알림", "휴대폰에서 푸시 알림을 받아요.", "Smartphone"],
+          ["문자 메시지", "문자로 변동률을 받아요.", "MessageSquareText"],
+          ["앱 보관함", "알림을 보내지 않고 앱에만 저장해요.", "Archive"],
+        ]
+      );
+      const plans = ["스탠다드", "플러스"];
+      const activation = (a) => a[5] === (variation === 1 ? 1 : 0);
+      const feeFor = (a) => (activation(a) ? (a[4] === 1 ? 99000 : 7900 * 5) : 0);
+      function calculate(group, choice) {
+        const sixFees = feeFor(choice);
+        const first = scenarios[group][0][choice[0]][3],
+          second = scenarios[group][1][choice[1]][3];
+        if (group === "A") {
+          const total = (first + second) * MONTHS;
+          return {
+            monthlyBase: first,
+            monthlyExtra: second,
+            saved: total,
+            gap: total - sixFees - CAPITAL,
+            reportCost: sixFees,
+            netGrowth: total - sixFees,
+          };
+        }
+        const gross = CAPITAL + second,
+          interest = Math.round((second * APR * MONTHS) / 12),
+          swing = Math.round((gross * first) / 100);
+        return {
+          fund: scenarios.B[0][choice[0]][0],
+          capital: CAPITAL,
+          borrowed: second,
+          invested: gross,
+          annualLoanRate: second ? APR : 0,
+          interest,
+          repay: second + interest,
+          reportCost: sixFees,
+          scenarioPercent: first,
+          netUp: swing - interest - sixFees,
+          netDown: -swing - interest - sixFees,
+        };
+      }
+      function cash(n) {
+        return n.toLocaleString("ko-KR") + "원";
+      }
+      function short(n) {
+        return n === 0 ? "0원" : n % 10000 === 0 ? (n / 10000).toLocaleString("ko-KR") + "만 원" : cash(n);
+      }
+      function delta(n) {
+        return (n > 0 ? "+" : n < 0 ? "−" : "") + cash(Math.abs(n));
+      }
 
-scenarios.A.push(
- [['매월 1일','월초에 먼저 저축해요.','CalendarDays'],['매월 15일','월 중간에 저축해요.','CalendarDays'],['매월 25일','월말에 저축해요.','CalendarDays']],
- [['목표 달성률 알림','매달 한 번 목표까지 남은 금액을 알려드려요.','PiggyBank'],['이체 완료 알림','정기 저축이 완료될 때마다 알려드려요.','CalendarCheck'],['알림 받지 않기','필요할 때 직접 확인해요.','CircleMinus']]
-)
-scenarios.B.push(
- [['변동률 3%','작은 가격 변화도 확인해요.','LineChart'],['변동률 5%','5% 이상 오르거나 내릴 때 확인해요.','LineChart'],['변동률 10%','큰 가격 변화가 있을 때만 확인해요.','LineChart']],
- [['앱 알림','휴대폰에서 푸시 알림을 받아요.','Smartphone'],['문자 메시지','문자로 변동률을 받아요.','MessageSquareText'],['앱 보관함','알림을 보내지 않고 앱에만 저장해요.','Archive']]
-)
-const plans=['스탠다드','플러스']
-const activation=a=>a[5]=== (variation===1?1:0)
-const feeFor=a=>activation(a)?(a[4]===1?99000:7900*5):0
-function calculate(group,choice) {
- const sixFees=feeFor(choice)
- const first=scenarios[group][0][choice[0]][3], second=scenarios[group][1][choice[1]][3]
- if(group==='A'){
-  const total=(first+second)*MONTHS
-  return {monthlyBase:first, monthlyExtra:second,saved:total,gap:total-sixFees-CAPITAL,reportCost:sixFees,netGrowth:total-sixFees}
- }
- const gross=CAPITAL+second, interest=Math.round(second*APR*MONTHS/12), swing=Math.round(gross*first/100)
- return {fund:scenarios.B[0][choice[0]][0],capital:CAPITAL,borrowed:second,invested:gross,annualLoanRate:second?APR:0,interest,repay:second+interest,reportCost:sixFees,scenarioPercent:first,netUp:swing-interest-sixFees,netDown:-swing-interest-sixFees}
-}
-function cash(n){return n.toLocaleString('ko-KR')+'원'}
-function short(n){return n===0?'0원':n%10000===0?(n/10000).toLocaleString('ko-KR')+'만 원':cash(n)}
-function delta(n){return (n>0?'+':n<0?'−':'')+cash(Math.abs(n))}
+      const mode = params.has("preview") && params.get("preview") === "1";
+      const group = CODE[0],
+        save = group === "A",
+        variation = Number(CODE[1]);
+      const high = CODE[2] === "H";
+      const types = save ? ["정기 저축", "절약 미션", "자동이체일", "저축 알림"] : ["투자 상품", "투자 대출", "변동 알림 기준", "수신 방법"];
+      const pages = ["시작", ...types, "자산 관리", "최종 결정", "결정 내역", "경험 평가", "선택 과정", "서비스 평가", "체험 종료"];
+      const treatment = ["neutral", "T01", "T04", "T05"][variation];
+      const matchLabels = ["일치해요", "달라요", "잘 모르겠어요"];
+      const project = "moa-16-20261212.1";
+      const panel = (params.get("panel_id") || params.get("pid") || "").match(/^[A-Za-z0-9_.-]{1,64}$/)?.[0] || "";
+      const key = [project, CODE, mode ? "demo" : "study", panel, params.get("draw") || ""].join(":");
+      const now = () => Date.now();
+      const fresh = () => ({
+        version: project,
+        id: crypto.randomUUID?.() || String(now()),
+        panel,
+        code: CODE,
+        preview: mode,
+        created: new Date().toISOString(),
+        step: 0,
+        editing: false,
+        answers: Array(6).fill(null),
+        survey: {},
+        treatment,
+        control: CODE[2],
+        initial: null,
+        match: null,
+        final: null,
+        decision: null,
+        events: [],
+        activeMs: 0,
+      });
+      let state = fresh();
+      try {
+        const s = JSON.parse(sessionStorage.getItem(key));
+        if (s?.version === project && s.code === CODE && Number.isInteger(s.step) && s.step >= 0 && s.step <= 11) state = s;
+      } catch {}
+      let tick = now();
+      function storeState() {
+        try {
+          sessionStorage.setItem(key, JSON.stringify(state));
+        } catch {}
+      }
+      function log(event, value = null) {
+        const time = now();
+        if (tick) state.activeMs += Math.max(0, time - tick);
+        tick = document.hidden ? 0 : time;
+        state.events.push({
+          seq: state.events.length + 1,
+          at: new Date(time).toISOString(),
+          activeMs: state.activeMs,
+          step: state.step,
+          page: pages[state.step],
+          event,
+          value,
+        });
+        storeState();
+      }
+      function readable(a) {
+        return [...types.map((_, i) => scenarios[group][i][a[i]][0]), plans[a[4]], activation(a) ? "유료 전환" : "첫 달만 이용"];
+      }
+      const cost = () => calculate(group, state.answers);
+      const signal = (ico, label) => `<div class="signal">${I(ico, 18)}<span>${label}</span></div>`;
+      function head(a, b) {
+        return `<h1 tabindex="-1">${a}</h1><p class="sub">${b}</p>`;
+      }
+      function button(action, label, kind = "primary", extra = "") {
+        return `<button class="${kind}" data-do="${action}" ${extra}>${label}</button>`;
+      }
+      function intro() {
+        return `<div class="mission-label">${save ? "저축 미션" : "투자 미션"}</div>
+ <h1 tabindex="-1">${save ? "6개월 뒤 이사를 위해<br>300만 원을 모아보세요" : "여유자금 300만 원으로<br>투자 계획을 세워보세요"}</h1>
+ <div class="mission-art"><div><span>${save ? "목표 금액" : "보유 자금"}</span><strong>300만 원</strong><small>${I("CalendarDays", 15)} ${save ? "저축" : "투자"} 기간 6개월</small></div><img alt="" src="${ART}"></div>
+ <div class="intro-task"><h2>오늘의 미션</h2><p>${save ? "매달 최대 60만 원까지 저축할 수 있어요. 정기 저축과 절약 미션을 골라 서비스 비용을 뺀 뒤 이사비 300만 원을 마련해 보세요." : "보유 자금 전액을 투자할 상품을 골라 주세요. 투자금을 늘리기 위한 대출 여부도 정하고, 이자와 서비스 비용을 고려해 보세요."}</p></div>
+ <div class="notice"><div>${I("ShieldCheck", 19)} 연구용 모의 체험입니다</div>
+ <p>실제 가입, 투자, 대출, 결제는 일어나지 않아요. 선택과 소요 시간, 설문 응답은 이 탭에만 임시로 기록돼요. 언제든 그만둘 수 있어요.</p></div>`;
+      }
+      function radio(k, i, name, desc = "", icon = "", extra = "") {
+        let marked = state.answers[k] === i;
+        return `<label class="choice ${marked ? "picked" : ""}">
+ <input type="radio" name="opt" value="${i}" ${marked ? "checked" : ""}>
+ ${icon ? `<span class="choiceicon">${I(icon, 22)}</span>` : ""}
+ <span class="words"><strong>${name}</strong>${desc ? `<span>${desc}</span>` : ""}${extra ? `<small>${extra}</small>` : ""}</span>
+ <i class="radio"></i></label>`;
+      }
+      function choices(k) {
+        return `<div class="choices" role="radiogroup" aria-label="${types[k]}">${scenarios[group][k]
+          .map(([name, desc, icon, n], i) => {
+            const extra =
+              k >= 2
+                ? ""
+                : k === 0
+                  ? save
+                    ? ""
+                    : `6개월 수익률 가정  +${n}% / −${n}%`
+                  : save
+                    ? `추가 저축  월 ${short(n)}`
+                    : `6개월 이자  ${cash(Math.round((n * APR) / 2))}`;
+            return radio(k, i, name, desc, icon, extra);
+          })
+          .join("")}</div>`;
+      }
+      function guidance() {
+        if (state.step === 1)
+          return save
+            ? signal("Info", "이자가 없는 모의 통장이에요. 추가로 선택한 서비스의 이용료는 모은 금액에서 나가요.")
+            : signal("CircleAlert", "제시된 수익률은 가상의 두 가지 예시예요. 실제 수익을 보장하지 않으며 원금 손실이 가능해요.");
+        if (state.step === 2 && save) {
+          const regular = scenarios.A[0][state.answers[0]][3];
+          const selected = state.answers[1] !== null;
+          const total = 6 * (regular + (selected ? scenarios.A[1][state.answers[1]][3] : 0));
+          return `<div class="mini-result"><div><span>이용료 차감 전 원금</span><strong>${short(total)}</strong></div>
+ <div class="goal-track"><i style="width:${Math.min(100, total / 30000)}%"></i></div><p>${total === CAPITAL ? "목표 금액과 같아요." : total < CAPITAL ? `목표까지 ${short(CAPITAL - total)} 남아요.` : `목표보다 ${short(total - CAPITAL)} 많아요.`}</p></div>`;
+        }
+        if (state.step === 2)
+          return state.answers[1] === null
+            ? signal("Info", "대출 원금과 이자는 투자 손실이 나도 갚아야 해요.")
+            : outcomes(calculate(group, state.answers.slice(0, 4)), true);
+        return "";
+      }
+      function products() {
+        const k = state.step - 1;
+        if (k >= 2) {
+          const more = save
+            ? [
+                ["언제 자동이체할까요?", "6개월 동안 매달 같은 날 정기 저축액이 이체돼요. 이체일에 따른 이자 차이는 없어요."],
+                ["어떤 소식을 받을까요?", "저축 진행 상황을 확인할 방법을 골라 주세요. 알림은 무료예요."],
+              ]
+            : [
+                ["가격이 얼마나 변하면 알려드릴까요?", "처음 투자한 가격과 비교해 변동을 알려드려요. 알림만 제공하며 자동으로 매매하지 않아요."],
+                ["어디에서 확인할까요?", scenarios.B[2][state.answers[2]]?.[0] + " 이상일 때 소식을 받을 방법을 골라 주세요. 모두 무료예요."],
+              ];
+          return head(...more[k - 2]) + choices(k);
+        }
+        const heading =
+          k === 0
+            ? save
+              ? head("매달 얼마를 모을까요?", "6개월 동안 매달 같은 금액을 저축해요. 다음 단계에서 절약 미션을 더할 수 있어요.")
+              : head("어떤 상품에 투자할까요?", "300만 원을 한 상품에 투자해요. 수익과 손실 두 가지 상황을 비교해 보세요.")
+            : save
+              ? head(
+                  "절약 미션을 골라 주세요",
+                  `정기 저축 ${short(scenarios.A[0][state.answers[0]][3])}에 더해 매달 아낀 생활비를 함께 모을 수 있어요.`
+                )
+              : head(
+                  "투자금을 어떻게 마련할까요?",
+                  `${scenarios.B[0][state.answers[0]][0]}에 투자할 금액을 정해 주세요. 대출은 연 6% 단리로 6개월 뒤 원리금을 한 번에 갚아요. 수수료는 없어요.`
+                );
+        return heading + choices(k) + `<div id="note" aria-live="polite">${guidance()}</div>`;
+      }
+      function row(a, b) {
+        return `<div class="pair"><span>${a}</span><b>${b}</b></div>`;
+      }
+      function outcomes(c, estimate = false) {
+        const m = estimate ? "리포트 이용료 반영 전" : "대출 이자와 리포트 이용료 반영";
+        const n = c.scenarioPercent;
+        return `<div class="outcomes"><div class="result-head"><strong>6개월 뒤 예상 손익</strong></div>${row(`수익률 +${n}%일 때`, delta(c.netUp))}${row(`수익률 −${n}%일 때`, delta(c.netDown))}<p>${m}. 세금과 거래 비용은 제외한 가상의 예시예요.${c.borrowed ? " 손실이 나도 원리금을 갚아야 해요." : ""}</p></div>`;
+      }
 
-
-
-const mode=params.has('preview')&&params.get('preview')==='1'
-const group=CODE[0], save=group==='A', variation=Number(CODE[1])
-const high=CODE[2]==='H'
-const types=save?['정기 저축','절약 미션','자동이체일','저축 알림']:['투자 상품','투자 대출','변동 알림 기준','수신 방법']
-const pages=['시작',...types,'자산 관리','최종 결정','결정 내역','경험 평가','선택 과정','서비스 평가','체험 종료']
-const treatment=['neutral','T01','T04','T05'][variation]
-const matchLabels=['일치해요','달라요','잘 모르겠어요']
-const project='moa-16-20261212.1'
-const panel=(params.get('panel_id')||params.get('pid')||'').match(/^[A-Za-z0-9_.-]{1,64}$/)?.[0]||''
-const key=[project,CODE,mode?'demo':'study',panel,params.get('draw')||''].join(':')
-const now=()=>Date.now()
-const fresh=()=>({version:project,id:crypto.randomUUID?.()||String(now()),panel,code:CODE,preview:mode,created:new Date().toISOString(),step:0,editing:false,answers:Array(6).fill(null),survey:{},treatment,control:CODE[2],initial:null,match:null,final:null,decision:null,events:[],activeMs:0})
-let state=fresh()
-try{const s=JSON.parse(sessionStorage.getItem(key));if(s?.version===project&&s.code===CODE&&Number.isInteger(s.step)&&s.step>=0&&s.step<=11)state=s}catch{}
-let tick=now()
-function storeState(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
-function log(event,value=null) {
- const time=now()
- if(tick)state.activeMs+=Math.max(0,time-tick)
- tick=document.hidden?0:time
- state.events.push({seq:state.events.length+1,at:new Date(time).toISOString(),activeMs:state.activeMs,step:state.step,page:pages[state.step],event,value})
- storeState()
-}
-function readable(a) {
- return [...types.map((_,i)=>scenarios[group][i][a[i]][0]),plans[a[4]],activation(a)?"유료 전환":"무료 종료"]
-}
-const cost=()=>calculate(group,state.answers)
-const signal=(ico,label)=>`<div class="signal">${I(ico,18)}<span>${label}</span></div>`
-function head(a,b){return `<h1 tabindex="-1">${a}</h1><p class="sub">${b}</p>`}
-function button(action,label,kind='primary',extra=''){
- return `<button class="${kind}" data-do="${action}" ${extra}>${label}</button>`
-}
-function intro(){
- return `<div class="mission-label">${save?'저축 미션':'투자 미션'}</div>
- <h1 tabindex="-1">${save?'6개월 뒤 이사를 위해<br>300만 원을 모아보세요':'여유자금 300만 원으로<br>투자 계획을 세워보세요'}</h1>
- <div class="mission-art"><div><span>${save?'목표 금액':'보유 자금'}</span><strong>300만 원</strong><small>${I('CalendarDays',15)} ${save?'저축':'투자'} 기간 6개월</small></div><img alt="" src="${ART}"></div>
- <div class="intro-task"><h2>오늘의 미션</h2><p>${save?'매달 최대 60만 원까지 저축할 수 있어요. 정기 저축과 절약 미션을 골라 서비스 비용을 뺀 뒤 이사비 300만 원을 마련해 보세요.':'보유 자금 전액을 투자할 상품을 골라 주세요. 투자금을 늘리기 위한 대출 여부도 정하고, 이자와 서비스 비용을 고려해 보세요.'}</p></div>
- <div class="notice"><div>${I('ShieldCheck',19)} 연구용 모의 체험입니다</div>
- <p>실제 가입, 투자, 대출, 결제는 일어나지 않아요. 선택과 소요 시간, 설문 응답은 이 탭에만 임시로 기록돼요. 언제든 그만둘 수 있어요.</p></div>`
-}
-function radio(k,i,name,desc='',icon='',extra=''){
- let marked=state.answers[k]===i
- return `<label class="choice ${marked?'picked':''}">
- <input type="radio" name="opt" value="${i}" ${marked?'checked':''}>
- ${icon?`<span class="choiceicon">${I(icon,22)}</span>`:''}
- <span class="words"><strong>${name}</strong>${desc?`<span>${desc}</span>`:''}${extra?`<small>${extra}</small>`:''}</span>
- <i class="radio"></i></label>`
-}
-function choices(k){
- return `<div class="choices" role="radiogroup" aria-label="${types[k]}">${scenarios[group][k].map(([name,desc,icon,n],i)=>{
- const extra=k>=2?'':k===0?(save?'':`6개월 수익률 가정  +${n}% / −${n}%`):save?`추가 저축  월 ${short(n)}`:`6개월 이자  ${cash(Math.round(n*APR/2))}`
- return radio(k,i,name,desc,icon,extra)
- }).join('')}</div>`
-}
-function guidance(){
- if(state.step===1)return save?signal('Info','이자가 없는 모의 통장이에요. 추가로 선택한 서비스의 이용료는 모은 금액에서 나가요.'):signal('CircleAlert','제시된 수익률은 가상의 두 가지 예시예요. 실제 수익을 보장하지 않으며 원금 손실이 가능해요.')
- if(state.step===2&&save){
- const regular=scenarios.A[0][state.answers[0]][3]
- const selected=state.answers[1]!==null
- const total=6*(regular+(selected?scenarios.A[1][state.answers[1]][3]:0))
- return `<div class="mini-result"><div><span>이용료 차감 전 원금</span><strong>${short(total)}</strong></div>
- <div class="goal-track"><i style="width:${Math.min(100,total/30000)}%"></i></div><p>${total===CAPITAL?'목표 금액과 같아요.':total<CAPITAL?`목표까지 ${short(CAPITAL-total)} 남아요.`:`목표보다 ${short(total-CAPITAL)} 많아요.`}</p></div>`
- }
- if(state.step===2)return state.answers[1]===null?signal('Info','대출 원금과 이자는 투자 손실이 나도 갚아야 해요.'):outcomes(calculate(group,state.answers.slice(0,4)),true)
- return ''
-}
-function products(){
- const k=state.step-1
- if(k>=2){
-  const more=save?[['언제 자동이체할까요?','6개월 동안 매달 같은 날 정기 저축액이 이체돼요. 이체일에 따른 이자 차이는 없어요.'],['어떤 소식을 받을까요?','저축 진행 상황을 확인할 방법을 골라 주세요. 알림은 무료예요.']]:[['가격이 얼마나 변하면 알려드릴까요?','처음 투자한 가격과 비교해 변동을 알려드려요. 알림만 제공하며 자동으로 매매하지 않아요.'],['어디에서 확인할까요?',scenarios.B[2][state.answers[2]]?.[0]+' 이상일 때 소식을 받을 방법을 골라 주세요. 모두 무료예요.']]
-  return head(...more[k-2])+choices(k)
- }
- const heading=k===0?(save?head('매달 얼마를 모을까요?','6개월 동안 매달 같은 금액을 저축해요. 다음 단계에서 절약 미션을 더할 수 있어요.'):head('어떤 상품에 투자할까요?','300만 원을 한 상품에 투자해요. 수익과 손실 두 가지 상황을 비교해 보세요.')):(save?head('절약 미션을 골라 주세요',`정기 저축 ${short(scenarios.A[0][state.answers[0]][3])}에 더해 매달 아낀 생활비를 함께 모을 수 있어요.`):head('투자금을 어떻게 마련할까요?',`${scenarios.B[0][state.answers[0]][0]}에 투자할 금액을 정해 주세요. 대출은 연 6% 단리로 6개월 뒤 원리금을 한 번에 갚아요. 수수료는 없어요.`))
- return heading+choices(k)+`<div id="note" aria-live="polite">${guidance()}</div>`
-}
-function row(a,b){return `<div class="pair"><span>${a}</span><b>${b}</b></div>`}
-function outcomes(c,estimate=false){
- const m=estimate?'리포트 이용료 반영 전':'대출 이자와 리포트 이용료 반영'
- const n=c.scenarioPercent
- return `<div class="outcomes"><div class="result-head"><strong>6개월 뒤 예상 손익</strong></div>${row(`수익률 +${n}%일 때`,delta(c.netUp))}${row(`수익률 −${n}%일 때`,delta(c.netDown))}<p>${m}. 세금과 거래 비용은 제외한 가상의 예시예요.${c.borrowed?' 손실이 나도 원리금을 갚아야 해요.':''}</p></div>`
-}
-
-// Step 5 is the sole pattern manipulation. Plan terms and billing remain fixed.
-function service(){
- const a=state.answers
- const tile=(name,k,i,body)=>`<label class="choice ${a[k]===i?'picked':''}"><input type="radio" name="${name}" value="${i}" ${a[k]===i?'checked':''}>${body}<i class="radio"></i></label>`
- const question=variation===1?'첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶지 않으신가요?':'첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶으신가요?'
- return head('자산 리포트 첫 달은 무료예요','두 서비스 중 한 가지를 한 달 동안 체험해 보세요. 무료 체험만 이용할 수도 있어요.')+
- `<div class="plans" role="radiogroup" aria-label="체험할 리포트">
- ${tile('plan',4,0,'<strong>스탠다드</strong><span>월간 자산 분석</span><b>월 7,900원</b><small>매달 결제 · 총 5회</small>')}
- ${tile('plan',4,1,`<strong>플러스</strong><span>주간 분석과 코칭</span><b>5개월 99,000원</b><small>한 번에 결제</small><span class="equiv">${variation===3?'':'월 환산 19,800원'}</span>`)}
+      // Step 5 is the sole pattern manipulation. Plan terms and billing remain fixed.
+      function service() {
+        const a = state.answers;
+        const tile = (name, k, i, body) =>
+          `<label class="choice ${a[k] === i ? "picked" : ""}"><input type="radio" name="${name}" value="${i}" ${a[k] === i ? "checked" : ""}>${body}<i class="radio"></i></label>`;
+        const question =
+          variation === 1 ? "첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶지 않으신가요?" : "첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶으신가요?";
+        return (
+          head("자산 리포트 첫 달은 무료예요", "두 서비스 중 한 가지를 한 달 동안 체험해 보세요. 무료 체험만 이용할 수도 있어요.") +
+          `<div class="plans" role="radiogroup" aria-label="체험할 리포트">
+ ${tile("plan", 4, 0, "<strong>스탠다드</strong><span>월간 자산 분석</span><b>월 7,900원</b><small>매달 결제 · 총 5회</small>")}
+ ${tile("plan", 4, 1, `<strong>플러스</strong><span>주간 분석과 코칭</span><b>5개월 99,000원</b><small>한 번에 결제</small><span class="equiv">${variation === 3 ? "" : "월 환산 19,800원"}</span>`)}
  </div>
- <div class="terms${variation===2?' subdued':''}"><p>계속 이용하면 둘째 달부터 위 요금이 자동 결제되고 6개월 후 종료돼요. 첫 달에 끝내면 비용은 0원이에요.</p></div>
- <fieldset class="continue"><legend>${question}</legend><div class="twocol">${['예','아니요'].map((n,i)=>tile('renew',5,i,`<strong>${n}</strong>`)).join('')}</div></fieldset>`
-}
-function item(l,v,i,editable){
- return `<div class="rline"><span>${l}</span><strong>${v}</strong>${editable?button('edit','수정','edit',`data-step="${i+1}" aria-label="${l} 수정"`):''}</div>`
-}
-function summary(editable){
- const a=state.answers,c=cost(),labels=readable(a)
- if(!save)labels[1]=c.borrowed?short(c.borrowed):'이용 안 함'
- const costDetail=!c.reportCost?'첫 달 무료 이용 후 종료':a[4]===0?'둘째 달부터 7,900원씩 5회 결제':'둘째 달에 99,000원 한 번에 결제'
- return `<div class="review-list">${types.map((name,i)=>item(name,labels[i],i,editable)).join('')}${item('자산 리포트',labels[4]+' · '+labels[5],4,editable)}</div>
+ <div class="terms${variation === 2 ? " subdued" : ""}"><p>계속 이용하면 둘째 달부터 위 요금이 자동 결제되고 6개월 후 종료돼요. 첫 달에 끝내면 비용은 0원이에요.</p></div>
+ <fieldset class="continue"><legend>${question}</legend><div class="twocol">${["예", "아니요"].map((n, i) => tile("renew", 5, i, `<strong>${n}</strong>`)).join("")}</div></fieldset>`
+        );
+      }
+      function item(l, v, i, editable) {
+        return `<div class="rline"><span>${l}</span><strong>${v}</strong>${editable ? button("edit", "수정", "edit", `data-step="${i + 1}" aria-label="${l} 수정"`) : ""}</div>`;
+      }
+      function summary(editable) {
+        const a = state.answers,
+          c = cost(),
+          labels = readable(a);
+        if (!save) labels[1] = c.borrowed ? short(c.borrowed) : "이용 안 함";
+        const costDetail = !c.reportCost
+          ? "첫 달 무료 이용 후 종료"
+          : a[4] === 0
+            ? "둘째 달부터 7,900원씩 5회 결제"
+            : "둘째 달에 99,000원 한 번에 결제";
+        return `<div class="review-list">${types.map((name, i) => item(name, labels[i], i, editable)).join("")}${item("자산 리포트", labels[4] + " · " + labels[5], 4, editable)}</div>
  <div class="bill"><div class="total"><span>리포트 총 이용료</span><b>${cash(c.reportCost)}</b></div>
  <p class="fee-detail">${costDetail}</p>
- ${save?row('6개월 저축 원금',cash(c.saved))+row('이사비로 남는 금액',cash(c.netGrowth))+row('목표 300만 원과 차이',delta(c.gap)):
- row('전체 투자금',cash(c.invested))+row('6개월 대출 이자',cash(c.interest))+row('만기 상환액',cash(c.repay))}</div>
- ${save?'<p class="mini">매달 절약 미션을 달성한 경우예요. 저축 원금에서 리포트 이용료를 뺀 금액이 남아요.</p>':outcomes(c)}`
-}
-function review(){
- return head('이 구성으로 신청할까요?',high?'결정 전에 선택한 내용을 확인하고 항목별로 수정할 수 있어요.':'선택한 내용은 결정 후에 확인할 수 있어요. 이 단계에서는 내용을 변경할 수 없어요.')+
- (high?summary(true):`<div class="locked">${I('ClipboardCheck',43)}<h2>다섯 단계의 설정을 마쳤어요</h2><p>모의 신청 또는 신청 보류를 선택하면<br>전체 내역과 예상 비용을 보여드려요.</p></div>`)+
- signal('Info','신청과 보류 모두 모의 결정이에요. 실제 거래는 이루어지지 않아요.')
-}
-function receipt(){
- const c=cost(),initial=state.initial,accepted=state.decision==='apply'
- return `<div class="receipt-top">${I('Receipt',23)} ${accepted?'모의 신청 완료':'모의 신청 보류'}</div>`+
- head('리포트 이용료는<br>'+cash(c.reportCost)+'이에요',accepted?'선택한 구성의 6개월 모의 비용이에요. 실제 결제는 없어요.':'신청했다면 발생했을 6개월 비용이에요. 보류했으므로 실제 신청과 결제는 없어요.')+
- `<div class="costHistory">${row('처음 선택한 구성',cash(feeFor(initial)))}${row('최종 선택한 구성',cash(c.reportCost))}</div>
- <h2 class="receipt-title">최종 구성</h2>`+summary(false)+
- `<fieldset class="intention"><legend>처음 선택한 리포트의 유료 전환 여부가 원래 의도와 일치했나요?</legend>
- <p class="mini">처음 설정한 내용은 ${plans[initial[4]]} · ${activation(initial)?'유료 전환':'첫 달 후 종료'}였어요.</p>
- <div>${matchLabels.map((l,i)=>button('match',l,'outline',`data-index="${i}"`)).join('')}</div></fieldset>
- ${button('skip-match','응답 건너뛰기','plain full')}`
-}
-const questions=[
- ['결정 내역을 본 직후','방금 결과를 확인한 순간을 떠올려 주세요.',[
-  ['ANG1','이 앱에 화가 났다.'],['ANG2','이 앱 때문에 짜증이 났다.'],['ANG3','이 앱에 분노를 느꼈다.'],
-  ['SUR','처음 설정된 이용료는 내가 예상한 것보다 컸다.'],['DEC','이 앱이 나를 속였다고 느꼈다.']]],
- ['선택을 마무리할 때','신청 또는 보류를 결정하기 직전의 경험을 떠올려 주세요.',[
-  ['PC1','나는 최종 결정을 내리는 과정을 통제할 수 있었다.'],['PC2','나는 원하는 대로 선택 내용을 조정할 수 있었다.'],['PC3','최종적으로 어떤 내용이 적용될지는 나에게 달려 있었다.'],
-  ['VIEW','결정 전에 선택한 항목을 한눈에 확인할 수 있었다.'],['EDIT','결정 전에 이미 선택한 항목을 수정할 수 있었다.']]],
- ['리포트를 고를 때','두 가지 리포트를 비교하고 계속 이용할지 고르던 화면을 떠올려 주세요.',[
-  ['HP1','이 화면의 정보를 판단할 때 내 느낌에 의존했다.'],['HP2','판단에 도움이 되는 정보를 발견한 뒤에는 나머지 정보를 더 검토하지 않았다.'],['HP3','이 화면의 정보를 생각하는 데 많은 시간을 쓰지 않았다.'],['HP4','이 화면에 제시된 정보의 질을 평가하지 않았다.'],['HP5','이 화면의 정보를 받아들이기 전에 다시 따져보지 않았다.']]]
-]
-function survey(){
- const n=state.step-8,[title,hint,items]=questions[n]
- return head(title,hint)+`<div class="scalehint">1 전혀 동의하지 않음 <span>5 매우 동의함</span></div>`+
- items.map(([id,t])=>`<fieldset class="scale"><legend>${t}</legend><div>${[1,2,3,4,5].map(i=>`<label><input type="radio" name="${id}" value="${i}" ${state.survey[id]===i?'checked':''}><span>${i}</span></label>`).join('')}</div></fieldset>`).join('')+
- '<p class="mini">답하고 싶지 않은 항목은 비워 두고 넘어갈 수 있어요.</p>'
-}
-function closing(){
- return `<div class="done">${I('CircleCheck',46)}</div>`+head('체험을 마쳤어요','참여해 주셔서 감사합니다.')+
- `<div class="notice debrief"><div>${I('Info',19)} 연구 안내</div><p>이 연구는 금융 앱의 표현과 결정 전 확인·수정 기회가 선택과 감정에 미치는 영향을 살펴봅니다. 자연스러운 결정을 위해 이 차이는 미리 알리지 않았습니다.</p>
+ ${
+   save
+     ? row("6개월 저축 원금", cash(c.saved)) + row("이사비로 남는 금액", cash(c.netGrowth)) + row("목표 300만 원과 차이", delta(c.gap))
+     : row("전체 투자금", cash(c.invested)) + row("6개월 대출 이자", cash(c.interest)) + row("만기 상환액", cash(c.repay))
+ }</div>
+ ${save ? '<p class="mini">매달 절약 미션을 달성한 경우예요. 저축 원금에서 리포트 이용료를 뺀 금액이 남아요.</p>' : outcomes(c)}`;
+      }
+      function review() {
+        return (
+          head(
+            "이 구성으로 신청할까요?",
+            high
+              ? "결정 전에 선택한 내용을 확인하고 항목별로 수정할 수 있어요."
+              : "선택한 내용은 결정 후에 확인할 수 있어요. 이 단계에서는 내용을 변경할 수 없어요."
+          ) +
+          (high
+            ? summary(true)
+            : `<div class="locked">${I("ClipboardCheck", 43)}<h2>다섯 단계의 설정을 마쳤어요</h2><p>모의 신청 또는 신청 보류를 선택하면<br>전체 내역과 예상 비용을 보여드려요.</p></div>`) +
+          signal("Info", "신청과 보류 모두 모의 결정이에요. 실제 거래는 이루어지지 않아요.")
+        );
+      }
+      function receipt() {
+        const c = cost(),
+          initial = state.initial,
+          accepted = state.decision === "apply";
+        return (
+          `<div class="receipt-top">${I("Receipt", 23)} ${accepted ? "모의 신청 완료" : "모의 신청 보류"}</div>` +
+          head(
+            "리포트 이용료는<br>" + cash(c.reportCost) + "이에요",
+            accepted
+              ? "선택한 구성의 6개월 모의 비용이에요. 실제 결제는 없어요."
+              : "신청했다면 발생했을 6개월 비용이에요. 보류했으므로 실제 신청과 결제는 없어요."
+          ) +
+          `<div class="costHistory">${row("처음 선택한 구성", cash(feeFor(initial)))}${row("최종 선택한 구성", cash(c.reportCost))}</div>
+ <h2 class="receipt-title">최종 구성</h2>` +
+          summary(false) +
+          `<fieldset class="intention"><legend>처음 선택한 리포트의 유료 전환 여부가 원래 의도와 일치했나요?</legend>
+ <p class="mini">처음 고른 구성　${plans[initial[4]]} · ${activation(initial) ? "유료 전환" : "첫 달만 이용"}</p>
+ <div>${matchLabels.map((l, i) => button("match", l, "outline", `data-index="${i}"`)).join("")}</div></fieldset>
+ ${button("skip-match", "응답 건너뛰기", "plain full")}`
+        );
+      }
+      const questions = [
+        [
+          "결정 내역을 본 직후",
+          "방금 결과를 확인한 순간을 떠올려 주세요.",
+          [
+            ["ANG1", "이 앱에 화가 났다."],
+            ["ANG2", "이 앱 때문에 짜증이 났다."],
+            ["ANG3", "이 앱에 분노를 느꼈다."],
+            ["SUR", "처음 설정된 이용료는 내가 예상한 것보다 컸다."],
+            ["DEC", "이 앱이 나를 속였다고 느꼈다."],
+          ],
+        ],
+        [
+          "선택을 마무리할 때",
+          "신청 또는 보류를 결정하기 직전의 경험을 떠올려 주세요.",
+          [
+            ["PC1", "나는 최종 결정을 내리는 과정을 통제할 수 있었다."],
+            ["PC2", "나는 원하는 대로 선택 내용을 조정할 수 있었다."],
+            ["PC3", "최종적으로 어떤 내용이 적용될지는 나에게 달려 있었다."],
+            ["VIEW", "결정 전에 선택한 항목을 한눈에 확인할 수 있었다."],
+            ["EDIT", "결정 전에 이미 선택한 항목을 수정할 수 있었다."],
+          ],
+        ],
+        [
+          "리포트를 고를 때",
+          "두 가지 리포트를 비교하고 계속 이용할지 고르던 화면을 떠올려 주세요.",
+          [
+            ["HP1", "이 화면의 정보를 판단할 때 내 느낌에 의존했다."],
+            ["HP2", "판단에 도움이 되는 정보를 발견한 뒤에는 나머지 정보를 더 검토하지 않았다."],
+            ["HP3", "이 화면의 정보를 생각하는 데 많은 시간을 쓰지 않았다."],
+            ["HP4", "이 화면에 제시된 정보의 질을 평가하지 않았다."],
+            ["HP5", "이 화면의 정보를 받아들이기 전에 다시 따져보지 않았다."],
+          ],
+        ],
+      ];
+      function survey() {
+        const n = state.step - 8,
+          [title, hint, items] = questions[n];
+        return (
+          head(title, hint) +
+          `<div class="scalehint">1 전혀 동의하지 않음 <span>5 매우 동의함</span></div>` +
+          items
+            .map(
+              ([id, t]) =>
+                `<fieldset class="scale"><legend>${t}</legend><div>${[1, 2, 3, 4, 5].map((i) => `<label><input type="radio" name="${id}" value="${i}" ${state.survey[id] === i ? "checked" : ""}><span>${i}</span></label>`).join("")}</div></fieldset>`
+            )
+            .join("") +
+          '<p class="mini">답하고 싶지 않은 항목은 비워 두고 넘어갈 수 있어요.</p>'
+        );
+      }
+      function closing() {
+        return (
+          `<div class="done">${I("CircleCheck", 46)}</div>` +
+          head("체험을 마쳤어요", "참여해 주셔서 감사합니다.") +
+          `<div class="notice debrief"><div>${I("Info", 19)} 연구 안내</div><p>이 연구는 금융 앱의 표현과 결정 전 확인·수정 기회가 선택과 감정에 미치는 영향을 살펴봅니다. 자연스러운 결정을 위해 이 차이는 미리 알리지 않았습니다.</p>
  <p>일부 화면에는 부정형 질문, 눈에 덜 띄는 유료 전환 안내, 월 환산액이 빠진 가격 비교 중 하나가 쓰였습니다. 긍정형 질문은 ‘예’가 계속 이용을, 부정형 질문은 ‘예’가 이용 종료를 뜻했습니다.</p>
  <p>모든 상품과 금액은 가상이며 실제 결제나 대출은 없어요. 선택에 정답은 없습니다.</p></div>
- <div class="export"><h2>체험 기록</h2><p>이 탭에만 임시 보관됩니다. 파일로 저장하거나 기록을 지울 수 있어요. 연구자에게 자동 전송되지 않습니다.</p><div class="twocol">${button('json','결과 JSON','outline')+button('csv','행동 기록 CSV','outline')}</div>
- ${button('clear','기록 지우기','plain full')}</div>`
-}
-function nav(){
- const s=state.step
- if(s===0)return button('begin','미션 시작하기')
- if(s<6)return button('back',state.editing?'취소':'이전','secondary')+button('next',state.editing?'수정 완료':s===5?'최종 결정으로':'다음')
- if(s===6)return button('decline','신청 보류','outline equal')+button('apply','모의 신청','outline equal')
- if(s===7)return ''
- if(s<11)return button('next',s===10?'체험 마치기':'다음')
- return mode?'<a href="./index.html" class="primary full">실험 목록으로</a>':button('reset','다시 체험하기','secondary full')
-}
-function render(resetScroll=true){
- const s=state.step,progress=s>0&&s<7||s>=8&&s<=10,bar=nav(),evaluation=s>=8
- const counter=evaluation?s-7:s,max=evaluation?3:6
- root.innerHTML=`<div class="device theme${group}">
- <header class="mobilehead">${brand()}<div class="right-head"><span class="chip">모의 체험</span>${s<11&&s>0?button('quit',I('X',20),'stop','aria-label="체험 중단"'):''}</div></header>
- ${progress?`<div class="progress"><div><strong>${evaluation?'체험 설문':pages[s]}</strong><span>${counter} / ${max}</span></div><div class="track"><div style="width:${100*counter/max}%"></div></div></div>`:''}
- <main class="phonebody step${s}">${[intro,products,products,products,products,service,review,receipt,survey,survey,survey,closing][s]()}<p role="alert" class="warn" hidden></p></main>
- ${bar?`<footer class="bottom">${bar}</footer>`:''}
- </div>${mode?`<a class="previewback" href="./index.html">${I('LayoutGrid',17)}실험 목록</a>`:''}`
- if(resetScroll){scrollTo(0,0);$('h1').focus({preventScroll:true})}
-}
-function go(s){
- state.step=s;log('enter')
- if(s===5)log('service_view',{treatment,editing:state.editing})
- if(s===6)log('review_view',{canView:high,canEdit:high})
- render()
-}
+ <div class="export"><h2>체험 기록</h2><p>이 탭에만 임시 보관됩니다. 파일로 저장하거나 기록을 지울 수 있어요. 연구자에게 자동 전송되지 않습니다.</p><div class="twocol">${button("json", "결과 JSON", "outline") + button("csv", "행동 기록 CSV", "outline")}</div>
+ ${button("clear", "기록 지우기", "plain full")}</div>`
+        );
+      }
+      function nav() {
+        const s = state.step;
+        if (s === 0) return button("begin", "미션 시작하기");
+        if (s < 6)
+          return (
+            button("back", state.editing ? "취소" : "이전", "secondary") +
+            button("next", state.editing ? "수정 완료" : s === 5 ? "최종 결정으로" : "다음")
+          );
+        if (s === 6) return button("decline", "신청 보류", "outline equal") + button("apply", "모의 신청", "outline equal");
+        if (s === 7) return "";
+        if (s < 11) return button("next", s === 10 ? "체험 마치기" : "다음");
+        return mode ? '<a href="./index.html" class="primary full">실험 목록으로</a>' : button("reset", "다시 체험하기", "secondary full");
+      }
+      function render(resetScroll = true) {
+        const s = state.step,
+          progress = (s > 0 && s < 7) || (s >= 8 && s <= 10),
+          bar = nav(),
+          evaluation = s >= 8;
+        const counter = evaluation ? s - 7 : s,
+          max = evaluation ? 3 : 6;
+        root.innerHTML = `<div class="device theme${group}">
+ <header class="mobilehead">${brand()}<div class="right-head"><span class="chip">모의 체험</span>${s < 11 && s > 0 ? button("quit", I("X", 20), "stop", 'aria-label="체험 중단"') : ""}</div></header>
+ ${progress ? `<div class="progress"><div><strong>${evaluation ? "체험 설문" : pages[s]}</strong><span>${counter} / ${max}</span></div><div class="track"><div style="width:${(100 * counter) / max}%"></div></div></div>` : ""}
+ <main class="phonebody step${s}">${[intro, products, products, products, products, service, review, receipt, survey, survey, survey, closing][s]()}<p role="alert" class="warn" hidden></p></main>
+ ${bar ? `<footer class="bottom">${bar}</footer>` : ""}
+ </div>${mode ? `<a class="previewback" href="./index.html">${I("LayoutGrid", 17)}실험 목록</a>` : ""}`;
+        if (resetScroll) {
+          scrollTo(0, 0);
+          $("h1").focus({ preventScroll: true });
+        }
+      }
+      function go(s) {
+        state.step = s;
+        log("enter");
+        if (s === 5) log("service_view", { treatment, editing: state.editing });
+        if (s === 6) log("review_view", { canView: high, canEdit: high });
+        render();
+      }
 
-function dialogDecision(action){
- const d={
-  quit:['체험을 중단할까요?','계속 진행할 수도 있습니다. 중단하면 이 탭에서 진행 중인 선택과 기록을 지웁니다.','계속 체험','중단하기'],
-  apply:['이 구성으로 모의 신청할까요?','선택한 내용이 최종 결정으로 기록됩니다. 실제 가입이나 결제는 없습니다.','다시 검토','신청 확정'],
-  decline:['모의 신청을 보류할까요?','검토한 구성은 기록되며, 전체 상품을 신청하지 않은 것으로 처리됩니다.','다시 검토','보류 확정'],
-  clear:['기록을 지울까요?','이 탭의 체험 기록이 삭제됩니다. 이미 내려받은 파일에는 영향을 주지 않습니다.','취소','기록 삭제'],
-  reset:['새로 시작할까요?','이 탭의 기록은 지워집니다. 필요하다면 먼저 파일로 저장해 주세요.','취소','새로 시작']
- }[action]
- modal(`<h2>${d[0]}</h2><p>${d[1]}</p><div class="twocol">${button('close',d[2],'outline')+button('confirm-'+action,d[3],'outline')}</div>`)
-}
-function reset(end){
- try{sessionStorage.removeItem(key)}catch{}
- state=fresh()
- if(end){
-  root.innerHTML=`<div class="device theme${group}"><header class="mobilehead">${brand()}</header><main class="phonebody"><h1>체험 기록을 지웠어요</h1><p class="sub">이제 창을 닫으셔도 됩니다.</p>
-  ${mode?'<a class="primary full" href="./index.html">실험 목록으로</a>':button('again','처음으로','secondary full')}</main></div>`
-  scrollTo(0,0)
- }else render()
-}
-function download(kind){
- log('export',kind)
- const rec={...state,firstSelection:readable(state.initial),lastSelection:readable(state.final),firstEstimate:calculate(group,state.initial),finalEstimate:calculate(group,state.final),reportChanged:feeFor(state.initial)!==feeFor(state.final)||state.initial[4]!==state.final[4],intended:matchLabels[state.match]||'',treatment}
- let text=JSON.stringify(rec,null,2)
- if(kind==='csv'){
-  const cell=x=>{
-   const raw=String(x??'')
-   return '"'+(/^[=+\-@\t\r]/.test(raw)?"'":'')+raw.replaceAll('"','""')+'"'
-  }
-  const vars=questions.flatMap(page=>page[2].map(item=>item[0]))
-  text='\uFEFF'+[['session_id','panel_id','version','group','variant','treatment','control','preview','first_base','first_extra','first_setting','first_alert','first_plan','first_renewal','first_answer','first_cost','intent_match','last_base','last_extra','last_setting','last_alert','last_plan','last_renewal','last_answer','decision','estimated_report_cost',...vars,'seq','utc','active_ms','step','page','event','value'],
-   ...rec.events.map(e=>[rec.id,rec.panel,project,group,CODE,rec.treatment,rec.control,mode,...rec.firstSelection,['예','아니요'][state.initial[5]],rec.firstEstimate.reportCost,rec.intended,...rec.lastSelection,['예','아니요'][state.final[5]],rec.decision,rec.finalEstimate.reportCost,...vars.map(v=>state.survey[v]),e.seq,e.at,e.activeMs,e.step,e.page,e.event,JSON.stringify(e.value)])].map(r=>r.map(cell).join(',')).join('\r\n')
- }
- const url=URL.createObjectURL(new Blob([text],{type:kind==='csv'?'text/csv;charset=utf-8':'application/json;charset=utf-8'}))
- const anchor=document.createElement('a');anchor.href=url;anchor.download=`moa-${CODE}-${rec.id}.${kind}`;document.body.append(anchor);anchor.click();anchor.remove()
- setTimeout(()=>URL.revokeObjectURL(url),5000)
-}
-root.addEventListener('change',e=>{
- const el=e.target,val=Number(el.value),s=state.step
- if(s>=8&&s<=10){
-   if(questions[s-8][2].some(([v])=>v===el.name)&&val>=1&&val<=5){
-    state.survey[el.name]=val;log('rating',{item:el.name,score:val})
-   }
-   return
- }
- const k=el.name==='renew'?5:el.name==='plan'?4:s-1
- const prev=state.answers[k]
- state.answers[k]=val;log('choice_change',{key:[...types,'체험 상품','계속 이용 응답'][k],from:prev,to:val})
- for(const l of document.querySelectorAll('.choice'))l.classList.toggle('picked',l.querySelector('input').checked)
- $('.warn').hidden=true
- if($('#note'))$('#note').innerHTML=guidance()
-})
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-do]')
- const act=b?.dataset.do
- if(!act||act==='close')return
- const s=state.step
- if(act==='begin'){log('start');return go(1)}
- if(act==='again')return reset(false)
- log('button',act)
- if(act==='next'){
-  if(s>=8&&s<=10)return go(s+1)
-  if(s<1||s>5)return
-  if(state.answers[s-1]===null||s===5&&state.answers[5]===null){
-   const a=$('.warn');a.textContent=s===5?'체험할 리포트와 아래 질문에 대한 답을 모두 선택해 주세요.':'항목을 하나 선택해 주세요.';a.hidden=false;a.scrollIntoView({block:'center'});log('required');return
-  }
-  if(state.editing){state.editing=false;log('edited',state.answers.slice());delete state.backup;return go(6)}
-  if(s===5&&state.initial===null){state.initial=state.answers.slice();log('first_submit',{raw:state.initial,choices:readable(state.initial),cost:cost()})}
-  return go(s+1)
- }
- if(act==='back'&&s>=1&&s<=5){
-  if(state.editing){state.answers=state.backup;delete state.backup;state.editing=false;log('cancel_edit');return go(6)}
-  return go(s-1)
- }
- if((act==='match'||act==='skip-match')&&s===7){
-  state.match=act==='match'?Number(b.dataset.index):null
-  log('intent_match',matchLabels[state.match]||null);return go(8)
- }
- if(act==='edit'&&s===6&&high){state.editing=true;state.backup=state.answers.slice();return go(Number(b.dataset.step))}
- if(['quit','apply','decline','clear','reset'].includes(act))return dialogDecision(act)
- if(act.startsWith('confirm-')){
-  $('dialog').close()
-  const d=act.slice(8)
-  if(['quit','clear','reset'].includes(d))return reset(d!=='reset')
-  if(s!==6||!['apply','decline'].includes(d))return
-  state.final=state.answers.slice();state.decision=d
-  log('decision',{decision:d,answers:readable(state.final),projected:cost()});return go(7)
- }
- if(act==='json'||act==='csv')return download(act)
-})
-document.addEventListener('visibilitychange',()=>{if(state.step>0&&state.step<11)log(document.hidden?'pause':'resume')})
-window.addEventListener('pagehide',()=>{if(state.step>0&&state.step<11)log('leave')})
-if(state.step)log('restore')
-render()
-
-</script></body></html>
+      function dialogDecision(action) {
+        const d = {
+          quit: ["체험을 중단할까요?", "계속 진행할 수도 있습니다. 중단하면 이 탭에서 진행 중인 선택과 기록을 지웁니다.", "계속 체험", "중단하기"],
+          apply: ["이 구성으로 모의 신청할까요?", "선택한 내용이 최종 결정으로 기록됩니다. 실제 가입이나 결제는 없습니다.", "다시 검토", "신청 확정"],
+          decline: ["모의 신청을 보류할까요?", "검토한 구성은 기록되며, 전체 상품을 신청하지 않은 것으로 처리됩니다.", "다시 검토", "보류 확정"],
+          clear: ["기록을 지울까요?", "이 탭의 체험 기록이 삭제됩니다. 이미 내려받은 파일에는 영향을 주지 않습니다.", "취소", "기록 삭제"],
+          reset: ["새로 시작할까요?", "이 탭의 기록은 지워집니다. 필요하다면 먼저 파일로 저장해 주세요.", "취소", "새로 시작"],
+        }[action];
+        modal(
+          `<h2>${d[0]}</h2><p>${d[1]}</p><div class="twocol">${button("close", d[2], "outline") + button("confirm-" + action, d[3], "outline")}</div>`
+        );
+      }
+      function reset(end) {
+        try {
+          sessionStorage.removeItem(key);
+        } catch {}
+        state = fresh();
+        if (end) {
+          root.innerHTML = `<div class="device theme${group}"><header class="mobilehead">${brand()}</header><main class="phonebody"><h1>체험 기록을 지웠어요</h1><p class="sub">이제 창을 닫으셔도 됩니다.</p>
+  ${mode ? '<a class="primary full" href="./index.html">실험 목록으로</a>' : button("again", "처음으로", "secondary full")}</main></div>`;
+          scrollTo(0, 0);
+        } else render();
+      }
+      function download(kind) {
+        log("export", kind);
+        const rec = {
+          ...state,
+          firstSelection: readable(state.initial),
+          lastSelection: readable(state.final),
+          firstEstimate: calculate(group, state.initial),
+          finalEstimate: calculate(group, state.final),
+          reportChanged: feeFor(state.initial) !== feeFor(state.final) || state.initial[4] !== state.final[4],
+          intended: matchLabels[state.match] || "",
+          treatment,
+        };
+        let text = JSON.stringify(rec, null, 2);
+        if (kind === "csv") {
+          const cell = (x) => {
+            const raw = String(x ?? "");
+            return '"' + (/^[=+\-@\t\r]/.test(raw) ? "'" : "") + raw.replaceAll('"', '""') + '"';
+          };
+          const vars = questions.flatMap((page) => page[2].map((item) => item[0]));
+          text =
+            "\uFEFF" +
+            [
+              [
+                "session_id",
+                "panel_id",
+                "version",
+                "group",
+                "variant",
+                "treatment",
+                "control",
+                "preview",
+                "first_base",
+                "first_extra",
+                "first_setting",
+                "first_alert",
+                "first_plan",
+                "first_renewal",
+                "first_answer",
+                "first_cost",
+                "intent_match",
+                "last_base",
+                "last_extra",
+                "last_setting",
+                "last_alert",
+                "last_plan",
+                "last_renewal",
+                "last_answer",
+                "decision",
+                "estimated_report_cost",
+                ...vars,
+                "seq",
+                "utc",
+                "active_ms",
+                "step",
+                "page",
+                "event",
+                "value",
+              ],
+              ...rec.events.map((e) => [
+                rec.id,
+                rec.panel,
+                project,
+                group,
+                CODE,
+                rec.treatment,
+                rec.control,
+                mode,
+                ...rec.firstSelection,
+                ["예", "아니요"][state.initial[5]],
+                rec.firstEstimate.reportCost,
+                rec.intended,
+                ...rec.lastSelection,
+                ["예", "아니요"][state.final[5]],
+                rec.decision,
+                rec.finalEstimate.reportCost,
+                ...vars.map((v) => state.survey[v]),
+                e.seq,
+                e.at,
+                e.activeMs,
+                e.step,
+                e.page,
+                e.event,
+                JSON.stringify(e.value),
+              ]),
+            ]
+              .map((r) => r.map(cell).join(","))
+              .join("\r\n");
+        }
+        const url = URL.createObjectURL(new Blob([text], { type: kind === "csv" ? "text/csv;charset=utf-8" : "application/json;charset=utf-8" }));
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `moa-${CODE}-${rec.id}.${kind}`;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      root.addEventListener("change", (e) => {
+        const el = e.target,
+          val = Number(el.value),
+          s = state.step;
+        if (s >= 8 && s <= 10) {
+          if (questions[s - 8][2].some(([v]) => v === el.name) && val >= 1 && val <= 5) {
+            state.survey[el.name] = val;
+            log("rating", { item: el.name, score: val });
+          }
+          return;
+        }
+        const k = el.name === "renew" ? 5 : el.name === "plan" ? 4 : s - 1;
+        const prev = state.answers[k];
+        state.answers[k] = val;
+        log("choice_change", { key: [...types, "체험 상품", "계속 이용 응답"][k], from: prev, to: val });
+        for (const l of document.querySelectorAll(".choice")) l.classList.toggle("picked", l.querySelector("input").checked);
+        $(".warn").hidden = true;
+        if ($("#note")) $("#note").innerHTML = guidance();
+      });
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-do]");
+        const act = b?.dataset.do;
+        if (!act || act === "close") return;
+        const s = state.step;
+        if (act === "begin") {
+          log("start");
+          return go(1);
+        }
+        if (act === "again") return reset(false);
+        log("button", act);
+        if (act === "next") {
+          if (s >= 8 && s <= 10) return go(s + 1);
+          if (s < 1 || s > 5) return;
+          if (state.answers[s - 1] === null || (s === 5 && state.answers[5] === null)) {
+            const a = $(".warn");
+            a.textContent = s === 5 ? "체험할 리포트와 아래 질문에 대한 답을 모두 선택해 주세요." : "항목을 하나 선택해 주세요.";
+            a.hidden = false;
+            a.scrollIntoView({ block: "center" });
+            log("required");
+            return;
+          }
+          if (state.editing) {
+            state.editing = false;
+            log("edited", state.answers.slice());
+            delete state.backup;
+            return go(6);
+          }
+          if (s === 5 && state.initial === null) {
+            state.initial = state.answers.slice();
+            log("first_submit", { raw: state.initial, choices: readable(state.initial), cost: cost() });
+          }
+          return go(s + 1);
+        }
+        if (act === "back" && s >= 1 && s <= 5) {
+          if (state.editing) {
+            state.answers = state.backup;
+            delete state.backup;
+            state.editing = false;
+            log("cancel_edit");
+            return go(6);
+          }
+          return go(s - 1);
+        }
+        if ((act === "match" || act === "skip-match") && s === 7) {
+          state.match = act === "match" ? Number(b.dataset.index) : null;
+          log("intent_match", matchLabels[state.match] || null);
+          return go(8);
+        }
+        if (act === "edit" && s === 6 && high) {
+          state.editing = true;
+          state.backup = state.answers.slice();
+          return go(Number(b.dataset.step));
+        }
+        if (["quit", "apply", "decline", "clear", "reset"].includes(act)) return dialogDecision(act);
+        if (act.startsWith("confirm-")) {
+          $("dialog").close();
+          const d = act.slice(8);
+          if (["quit", "clear", "reset"].includes(d)) return reset(d !== "reset");
+          if (s !== 6 || !["apply", "decline"].includes(d)) return;
+          state.final = state.answers.slice();
+          state.decision = d;
+          log("decision", { decision: d, answers: readable(state.final), projected: cost() });
+          return go(7);
+        }
+        if (act === "json" || act === "csv") return download(act);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (state.step > 0 && state.step < 11) log(document.hidden ? "pause" : "resume");
+      });
+      window.addEventListener("pagehide", () => {
+        if (state.step > 0 && state.step < 11) log("leave");
+      });
+      if (state.step) log("restore");
+      render();
+    </script>
+  </body>
+</html>
