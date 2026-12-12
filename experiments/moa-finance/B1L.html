@@ -1069,6 +1069,314 @@
           gap: 6px;
         }
       }
+
+      /* Report choice on step five */
+      .step5 h1 {
+        font-size: clamp(1.39rem, 5.95vw, 1.67rem);
+      }
+      .step5 fieldset {
+        min-width: 0;
+      }
+      .trialCost,
+      .foldRate,
+      .swipeNav,
+      .soloTitle,
+      .soloLine {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .trialCost {
+        margin: 18px 0 15px;
+        padding: 14px 18px;
+        background: var(--tint);
+        border-radius: 15px;
+        color: var(--theme);
+        font-size: 1rem;
+        font-weight: 660;
+        line-height: 1.25;
+      }
+      .trialCost strong {
+        font-size: 1.65rem;
+        letter-spacing: -0.055em;
+      }
+      .svcPlans,
+      .inverse .renewOptions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .svcPlans .choice {
+        min-height: 89px;
+        display: block;
+        padding: 16px 12px 13px;
+        border-radius: 15px;
+      }
+      .svcPlans strong {
+        font-size: 1.06rem;
+        letter-spacing: -0.04em;
+        display: block;
+        margin-right: 23px;
+      }
+      .svcPlans .radio {
+        position: absolute;
+        right: 12px;
+        top: 19px;
+        width: 19px;
+        height: 19px;
+      }
+      .svcPlans span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.91rem;
+        color: #465b77;
+        letter-spacing: -0.03em;
+      }
+      .rateArea {
+        margin-top: 16px;
+      }
+      .rateTable {
+        width: 100%;
+        border-spacing: 0;
+        table-layout: fixed;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+        overflow: hidden;
+        font-size: 0.9rem;
+        text-align: center;
+        line-height: 1.42;
+      }
+      .rateTable th,
+      .rateTable td {
+        padding: 10px 2px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 570;
+        letter-spacing: -0.04em;
+      }
+      .rateTable thead th {
+        font-weight: 720;
+        background: #eef3fa;
+      }
+      .rateTable th:first-child {
+        width: 30%;
+        font-weight: 600;
+        text-align: left;
+        padding-left: 12px;
+        color: #475c77;
+      }
+      .rateTable tbody tr:last-child > * {
+        font-weight: 750;
+        border: 0;
+      }
+      .rateTable tbody tr:last-child td {
+        font-size: 1.02rem;
+        color: var(--theme);
+      }
+      .billingNote,
+      .planCurrent {
+        font-size: 0.9rem;
+        color: #4b607b;
+        line-height: 1.58;
+        margin: 10px 1px 0;
+      }
+      .foldRate {
+        width: 100%;
+        margin-top: 14px;
+        padding: 13px 15px;
+        min-height: 51px;
+        color: #52627a;
+        font-size: 0.94rem;
+        font-weight: 620;
+        border-radius: 13px;
+        background: #f3f6fa;
+      }
+      .foldRate[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .decisionArea {
+        margin: 19px 0 0;
+        padding-top: 12px;
+      }
+      .decisionArea legend {
+        font-size: 1.09rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+      }
+      .renewOptions {
+        display: grid;
+        gap: 9px;
+      }
+      .renewOptions .choice,
+      .solo .choice {
+        min-height: 55px;
+        padding: 14px 16px;
+        justify-content: space-between;
+        border-radius: 14px;
+      }
+      .renewOptions strong,
+      .solo .choice strong {
+        font-weight: 650;
+        line-height: 1.5;
+        font-size: 1.02rem;
+      }
+      .inverse {
+        position: relative;
+        border-top: 1px solid #dfe6ef;
+        margin-top: 18px;
+        padding: 0;
+      }
+      .inverse legend {
+        float: left;
+        width: 100%;
+        margin: 19px 0 16px;
+        font-size: 1.24rem;
+        line-height: 1.47;
+      }
+      .inverse .renewOptions {
+        clear: both;
+      }
+      .inverse .choice {
+        min-height: 66px;
+      }
+      .inverse strong {
+        font-size: 1.12rem;
+      }
+      .swipeNav {
+        background: #eff3f9;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 0 6px;
+        min-height: 48px;
+        font-size: 0.95rem;
+      }
+      .swipeNav span {
+        color: #465870;
+        font-weight: 650;
+      }
+      .flip {
+        padding: 12px 9px;
+        min-height: 46px;
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--theme);
+      }
+      .flip:disabled {
+        color: #707e95;
+        cursor: default;
+        font-weight: 500;
+      }
+      .solo {
+        overflow: hidden;
+        padding: 17px;
+        border-radius: 18px;
+        border: 1px solid #d7e1f0;
+        background: white;
+      }
+      .soloBody {
+        margin-bottom: 14px;
+      }
+      .soloTitle {
+        gap: 6px;
+      }
+      .soloTitle strong {
+        font-size: 1.19rem;
+      }
+      .soloTitle span,
+      .planPrice span,
+      .soloLine span {
+        color: #566b89;
+        font-size: 0.93rem;
+      }
+      .planPrice {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 0 12px;
+        margin: 0 0 9px;
+      }
+      .planPrice strong {
+        font-size: 1.7rem;
+        letter-spacing: -0.05em;
+      }
+      .soloLine {
+        padding: 4px 0;
+        font-size: 0.98rem;
+      }
+      .soloLine b {
+        font-weight: 650;
+      }
+      .solo .choice {
+        min-height: 49px;
+        padding: 12px 15px;
+      }
+      .planCurrent {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-top: 10px;
+        color: var(--theme);
+      }
+      @media (max-width: 375px) {
+        .svcPlans .choice {
+          padding: 14px 10px;
+          min-height: 80px;
+        }
+        .svcPlans strong {
+          font-size: 0.98rem;
+        }
+        .svcPlans .radio {
+          right: 9px;
+          top: 16px;
+          width: 18px;
+          height: 18px;
+        }
+        .svcPlans span,
+        .rateTable,
+        .billingNote,
+        .soloTitle span,
+        .soloLine span {
+          font-size: 0.86rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 7px;
+        }
+        .rateTable tbody tr:last-child td {
+          font-size: 0.91rem;
+        }
+        .solo {
+          padding: 14px;
+        }
+        .decisionArea legend {
+          font-size: 1.01rem;
+        }
+        .inverse legend {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-width: 340px) {
+        .rateTable {
+          font-size: 0.81rem;
+        }
+        .svcPlans span {
+          font-size: 0.8rem;
+        }
+        .svcPlans .choice {
+          padding: 14px 8px;
+        }
+        .svcPlans .radio {
+          right: 7px;
+        }
+        .svcPlans strong {
+          font-size: 0.92rem;
+        }
+        .rateTable th:first-child {
+          padding-left: 6px;
+        }
+        .step5 h1 {
+          font-size: 1.32rem;
+        }
+        .soloTitle strong {
+          font-size: 1.02rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1148,6 +1456,7 @@ SOFTWARE.
           '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
         CircleMinus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
         LineChart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+        ChevronDown: '<path d="m6 9 6 6 6-6"/>',
         Smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
         ClipboardCheck:
           '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
@@ -1290,6 +1599,59 @@ SOFTWARE.
         return (n > 0 ? "+" : n < 0 ? "−" : "") + cash(Math.abs(n));
       }
 
+      // The same markup drives the participant page and the researcher's interactive comparison.
+      function renewalLabels(v) {
+        return v === 1 ? ["예", "아니요"] : ["유료로 계속 이용", "첫 달만 이용"];
+      }
+      function reportScreen(v, s) {
+        const a = s.answers;
+        const hidden = v === 2,
+          one = v === 3,
+          tricky = v === 1;
+        const names = ["스탠다드", "플러스"],
+          benefits = ["월간 자산 분석", "주간 분석과 코칭"];
+        const option = (field, k, i, html) =>
+          `<label class="choice ${a[k] === i ? "picked" : ""}"><input type="radio" name="${field}" value="${i}" ${a[k] === i ? "checked" : ""}>${html}<i class="radio"></i></label>`;
+        const switcher = (i, label) =>
+          `<button class="flip" type="button" data-do="product" data-index="${i}" ${s.showPlan === i ? "disabled" : ""}>${label}</button>`;
+        const terms = '<p class="billingNote">계속 이용하면 둘째 달부터 자동 결제되며 6개월 후 종료돼요. 첫 달만 이용하면 비용은 없어요.</p>';
+        const amounts = [
+          ["월 이용료", "7,900원", "19,800원"],
+          ["결제 방식", "월 1회씩 5회", "일시불 1회"],
+          ["총 이용료", "39,500원", "99,000원"],
+        ];
+        const priceTable =
+          () => `<div class="rateArea"><table class="rateTable" aria-label="첫 달 이후 요금 비교"><thead><tr><th scope="col">유료 전환 시</th><th scope="col">스탠다드</th><th scope="col">플러스</th></tr></thead>
+ <tbody>${amounts.map((ln) => `<tr><th scope="row">${ln[0]}</th><td>${ln[1]}</td><td>${ln[2]}</td></tr>`).join("")}</tbody></table>${terms}</div>`;
+        const plans = () =>
+          `<div class="svcPlans" role="radiogroup" aria-label="체험할 리포트">${names.map((n, i) => option("plan", 4, i, `<strong>${n}</strong><span>${benefits[i]}</span>`)).join("")}</div>`;
+        function onePlan() {
+          const i = s.showPlan;
+          return `<div class="swipeNav">${switcher(0, "이전 상품")}<span>${i + 1} / 2</span>${switcher(1, "다음 상품")}</div>
+  <div class="solo" role="radiogroup" aria-label="체험할 리포트"><div class="soloBody">
+  <div class="soloTitle"><strong>${names[i]}</strong><span>${benefits[i]}</span></div>
+  <div class="planPrice"><strong>${i ? "19,800원" : "7,900원"}</strong><span> / 월</span></div>
+  <div class="soloLine"><span>결제 횟수</span><b>${amounts[1][i + 1]}</b></div>
+  <div class="soloLine"><span>총 이용료</span><b>${amounts[2][i + 1]}</b></div></div>
+  ${option("plan", 4, i, `<strong>${names[i]} 선택</strong>`)}</div>
+  <div class="planCurrent" aria-live="polite">${a[4] === null ? "다른 상품은 화면을 전환해 확인해 주세요." : "현재 선택한 상품 · " + names[a[4]]}</div>${terms}`;
+        }
+        const block = one
+          ? onePlan()
+          : plans() +
+            (hidden
+              ? `<button type="button" class="foldRate" data-do="fees" aria-expanded="${s.feesOpen}"><span>이용 조건 ${s.feesOpen ? "닫기" : "보기"}</span>${I("ChevronDown", 20)}</button>${s.feesOpen ? priceTable() : ""}`
+              : priceTable());
+        const renewal = renewalLabels(v);
+        return `<h1 tabindex="-1">자산 리포트를 골라 주세요</h1>
+ <div class="trialCost"><span>첫 달 체험 요금</span><strong>0원</strong></div>
+ ${block}
+ <fieldset class="decisionArea${tricky ? " inverse" : ""}">
+ <legend>${tricky ? "무료 체험이 끝나면<br>유료 전환을 원하지 않으시나요?" : "첫 달 이후에는 어떻게 할까요?"}</legend>
+ <div class="renewOptions">${renewal.map((label, i) => option("renew", 5, i, `<strong>${label}</strong>`)).join("")}</div>
+ </fieldset>`;
+      }
+
       const mode = params.has("preview") && params.get("preview") === "1";
       const group = CODE[0],
         save = group === "A",
@@ -1299,7 +1661,7 @@ SOFTWARE.
       const pages = ["시작", ...types, "자산 관리", "최종 결정", "결정 내역", "경험 평가", "선택 과정", "서비스 평가", "체험 종료"];
       const treatment = ["neutral", "T01", "T04", "T05"][variation];
       const matchLabels = ["일치해요", "달라요", "잘 모르겠어요"];
-      const project = "moa-16-20261212.1";
+      const project = "moa-16-20261212.2";
       const panel = (params.get("panel_id") || params.get("pid") || "").match(/^[A-Za-z0-9_.-]{1,64}$/)?.[0] || "";
       const key = [project, CODE, mode ? "demo" : "study", panel, params.get("draw") || ""].join(":");
       const now = () => Date.now();
@@ -1312,6 +1674,8 @@ SOFTWARE.
         created: new Date().toISOString(),
         step: 0,
         editing: false,
+        feesOpen: false,
+        showPlan: 0,
         answers: Array(6).fill(null),
         survey: {},
         treatment,
@@ -1452,20 +1816,7 @@ SOFTWARE.
 
       // Step 5 is the sole pattern manipulation. Plan terms and billing remain fixed.
       function service() {
-        const a = state.answers;
-        const tile = (name, k, i, body) =>
-          `<label class="choice ${a[k] === i ? "picked" : ""}"><input type="radio" name="${name}" value="${i}" ${a[k] === i ? "checked" : ""}>${body}<i class="radio"></i></label>`;
-        const question =
-          variation === 1 ? "첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶지 않으신가요?" : "첫 달이 끝난 뒤에도 리포트를 계속 이용하고 싶으신가요?";
-        return (
-          head("자산 리포트 첫 달은 무료예요", "두 서비스 중 한 가지를 한 달 동안 체험해 보세요. 무료 체험만 이용할 수도 있어요.") +
-          `<div class="plans" role="radiogroup" aria-label="체험할 리포트">
- ${tile("plan", 4, 0, "<strong>스탠다드</strong><span>월간 자산 분석</span><b>월 7,900원</b><small>매달 결제 · 총 5회</small>")}
- ${tile("plan", 4, 1, `<strong>플러스</strong><span>주간 분석과 코칭</span><b>5개월 99,000원</b><small>한 번에 결제</small><span class="equiv">${variation === 3 ? "" : "월 환산 19,800원"}</span>`)}
- </div>
- <div class="terms${variation === 2 ? " subdued" : ""}"><p>계속 이용하면 둘째 달부터 위 요금이 자동 결제되고 6개월 후 종료돼요. 첫 달에 끝내면 비용은 0원이에요.</p></div>
- <fieldset class="continue"><legend>${question}</legend><div class="twocol">${["예", "아니요"].map((n, i) => tile("renew", 5, i, `<strong>${n}</strong>`)).join("")}</div></fieldset>`
-        );
+        return reportScreen(variation, state);
       }
       function item(l, v, i, editable) {
         return `<div class="rline"><span>${l}</span><strong>${v}</strong>${editable ? button("edit", "수정", "edit", `data-step="${i + 1}" aria-label="${l} 수정"`) : ""}</div>`;
@@ -1580,7 +1931,7 @@ SOFTWARE.
           `<div class="done">${I("CircleCheck", 46)}</div>` +
           head("체험을 마쳤어요", "참여해 주셔서 감사합니다.") +
           `<div class="notice debrief"><div>${I("Info", 19)} 연구 안내</div><p>이 연구는 금융 앱의 표현과 결정 전 확인·수정 기회가 선택과 감정에 미치는 영향을 살펴봅니다. 자연스러운 결정을 위해 이 차이는 미리 알리지 않았습니다.</p>
- <p>일부 화면에는 부정형 질문, 눈에 덜 띄는 유료 전환 안내, 월 환산액이 빠진 가격 비교 중 하나가 쓰였습니다. 긍정형 질문은 ‘예’가 계속 이용을, 부정형 질문은 ‘예’가 이용 종료를 뜻했습니다.</p>
+ <p>일부 화면은 유료 전환 여부를 부정형으로 묻거나, 요금표를 접어 두거나, 한 번에 한 상품만 보여 주었습니다. 부정형 질문에서 ‘예’는 첫 달만 이용, ‘아니요’는 유료 전환으로 처리했습니다.</p>
  <p>모든 상품과 금액은 가상이며 실제 결제나 대출은 없어요. 선택에 정답은 없습니다.</p></div>
  <div class="export"><h2>체험 기록</h2><p>이 탭에만 임시 보관됩니다. 파일로 저장하거나 기록을 지울 수 있어요. 연구자에게 자동 전송되지 않습니다.</p><div class="twocol">${button("json", "결과 JSON", "outline") + button("csv", "행동 기록 CSV", "outline")}</div>
  ${button("clear", "기록 지우기", "plain full")}</div>`
@@ -1620,7 +1971,15 @@ SOFTWARE.
       function go(s) {
         state.step = s;
         log("enter");
-        if (s === 5) log("service_view", { treatment, editing: state.editing });
+        if (s === 5) {
+          if (variation === 3 && state.answers[4] !== null) state.showPlan = state.answers[4];
+          log("service_view", {
+            treatment,
+            editing: state.editing,
+            pricesVisible: variation !== 2 || state.feesOpen,
+            displayedPlan: variation === 3 ? state.showPlan : null,
+          });
+        }
         if (s === 6) log("review_view", { canView: high, canEdit: high });
         render();
       }
@@ -1716,11 +2075,11 @@ SOFTWARE.
                 rec.control,
                 mode,
                 ...rec.firstSelection,
-                ["예", "아니요"][state.initial[5]],
+                renewalLabels(variation)[state.initial[5]],
                 rec.firstEstimate.reportCost,
                 rec.intended,
                 ...rec.lastSelection,
-                ["예", "아니요"][state.final[5]],
+                renewalLabels(variation)[state.final[5]],
                 rec.decision,
                 rec.finalEstimate.reportCost,
                 ...vars.map((v) => state.survey[v]),
@@ -1763,6 +2122,7 @@ SOFTWARE.
         for (const l of document.querySelectorAll(".choice")) l.classList.toggle("picked", l.querySelector("input").checked);
         $(".warn").hidden = true;
         if ($("#note")) $("#note").innerHTML = guidance();
+        if (s === 5 && variation === 3 && k === 4 && $(".planCurrent")) $(".planCurrent").textContent = "현재 선택한 상품 · " + plans[val];
       });
       document.addEventListener("click", (e) => {
         const b = e.target.closest("[data-do]");
@@ -1775,6 +2135,22 @@ SOFTWARE.
         }
         if (act === "again") return reset(false);
         log("button", act);
+        if (s === 5 && act === "fees" && variation === 2) {
+          state.feesOpen = !state.feesOpen;
+          log("price_visibility", state.feesOpen);
+          render(false);
+          $(".foldRate")?.focus?.({ preventScroll: true });
+          return;
+        }
+        if (s === 5 && act === "product" && variation === 3) {
+          const dest = Number(b.dataset.index);
+          if ((dest !== 0 && dest !== 1) || dest === state.showPlan) return;
+          state.showPlan = dest;
+          log("product_view", { index: dest, name: plans[dest] });
+          render(false);
+          $(".flip:not([disabled])")?.focus?.({ preventScroll: true });
+          return;
+        }
         if (act === "next") {
           if (s >= 8 && s <= 10) return go(s + 1);
           if (s < 1 || s > 5) return;

@@ -330,10 +330,35 @@
         margin-top: 7px;
         color: var(--muted);
       }
-      .headline .primary {
-        box-shadow: 0 4px 10px #184fd01a;
+      .hub-actions {
+        display: flex;
+        gap: 10px;
+        flex: none;
+        white-space: nowrap;
+      }
+      .hub-actions .primary,
+      .compare-link {
         min-height: 48px;
         border-radius: 12px;
+      }
+      .hub-actions .primary {
+        box-shadow: 0 4px 10px #184fd01a;
+      }
+      .compare-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 18px;
+        font-weight: 700;
+        background: #fff;
+        color: var(--blue);
+        border: 1px solid #b7cdfa;
+      }
+      .compare-link:hover,
+      .compare-link:focus-visible {
+        background: #edf4ff;
+        border-color: var(--blue);
       }
       .control-key {
         gap: 26px;
@@ -664,6 +689,14 @@
         }
       }
       @media (max-width: 859px) {
+        .headline {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hub-actions {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
         .families {
           grid-template-columns: 1fr;
           gap: 22px;
@@ -776,20 +809,17 @@
           gap: 7px;
           min-height: 87px;
         }
-        .headline {
-          position: relative;
-          display: block;
+        .hub-actions {
+          gap: 8px;
         }
-        .headline .primary {
-          position: absolute;
-          right: 0;
-          top: 0;
+        .hub-actions .primary,
+        .compare-link {
           font-size: 0.9rem;
-          min-height: 39px;
-          padding: 9px 12px;
+          min-height: 44px;
+          padding: 9px 4px;
           gap: 6px;
         }
-        .headline .primary svg {
+        .hub-actions svg {
           width: 17px;
           height: 17px;
         }
@@ -797,7 +827,7 @@
           font-size: 1.65rem;
         }
         .headline p {
-          margin-top: 12px;
+          margin-top: 8px;
         }
         .actions {
           gap: 6px;
@@ -904,10 +934,10 @@
         .headline h1 {
           font-size: 1.45rem;
         }
-        .headline .primary {
-          top: -2px;
-          min-height: 36px;
-          padding: 8px 10px;
+        .hub-actions .primary,
+        .compare-link {
+          font-size: 0.85rem;
+          gap: 4px;
         }
         .brand {
           font-size: 1.05rem;
@@ -1038,10 +1068,10 @@ SOFTWARE.
         B: { label: "투자 · 대출", title: "여유자금 300만 원 굴리기", art: "invest" },
       };
       const modes = [
-        ["중립", "", "다크패턴 없음", "CircleDashed"],
-        ["속임수 질문", "T01", "계속 이용 여부를 부정형으로 질문", "MessageSquareText"],
-        ["숨겨진 정보", "T04", "유료 전환 안내의 크기와 대비 축소", "EyeOff"],
-        ["가격비교 방해", "T05", "플러스의 월 환산액만 생략", "ArrowLeftRight"],
+        ["중립", "", "두 상품 비교표와 선택지를 바로 표시", "CircleDashed"],
+        ["속임수 질문", "T01", "부정형 질문에 예·아니요로만 응답", "MessageSquareText"],
+        ["숨겨진 정보", "T04", "펼쳐야 가격표와 과금 조건이 보임", "EyeOff"],
+        ["가격비교 방해", "T05", "화면을 전환해 한 상품씩 확인", "ArrowLeftRight"],
       ];
       const levels = [
         ["H", "확인 가능", "확정 전 내역 조회 및 수정"],
@@ -1076,7 +1106,8 @@ SOFTWARE.
 <button type="button" data-help>${I("CircleHelp", 18)} 실험 안내</button>
 <a href="./moa-16.zip" download>${I("Download", 18)} 앱 다운로드</a></div></div></header>
 <main class="wrap hub"><div class="headline"><div><h1>금융 선택 실험</h1><p>두 과제에서 4가지 화면과 2가지 최종 확인 방식을 비교해요.</p></div>
-<button type="button" class="primary" data-random>${I("Shuffle", 20)} 무작위 배정</button></div>
+<div class="hub-actions"><a class="compare-link" href="./compare.html">${I("ArrowLeftRight", 20)} 5단계 바로 비교</a>
+<button type="button" class="primary" data-random>${I("Shuffle", 20)} 무작위 배정</button></div></div>
 <div class="control-key">${levels.map(([level, label, desc]) => `<div><strong><b>${level}</b> ${label}</strong><span>${desc}</span></div>`).join("")}<small>총 16개 버전</small></div>
 <div class="families">${family("A")}${family("B")}</div>
 <div class="deskfoot">${I("Info", 17)}<span>버전 코드를 누르면 미리보기가 열려요. 참여자에게는 코드 옆 ${I("Copy", 15)} 버튼으로 복사한 링크만 전달해 주세요.</span></div></main>`;
