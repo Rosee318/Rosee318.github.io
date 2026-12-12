@@ -1,0 +1,296 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff"><title>모아은행 · 금융 선택 실험</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="><style>
+:root{--blue:#255ce7;--ink:#12243f;--muted:#57677f;--line:#e4e9f1;--paper:#f3f6fb;--theme:var(--blue);--tint:#eff5ff;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;letter-spacing:-.028em;font-synthesis:none}
+*{box-sizing:border-box}
+html,body,h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
+body{line-height:1.54;word-break:keep-all;overflow-wrap:anywhere}
+input,button,a,textarea{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer;text-decoration:none;transition:background .16s,color .16s,box-shadow .16s,border-color .16s}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0;font-weight:650}
+button:active,a:active{filter:brightness(.96)}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #7aaaff;outline-offset:3px}
+h1:focus{outline:none}svg{flex:none;display:block}
+h1,h2,h3{letter-spacing:-.046em;line-height:1.35}
+.themeB{--theme:#087b69;--tint:#e6f8f3}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.06em;font-size:1.32rem;line-height:1.2;white-space:nowrap;color:#102240}
+.brand svg{width:32px;height:32px}
+.primary,.secondary,.outline,.plain{padding:12px 19px;font-weight:700;border-radius:13px;line-height:1.4;min-height:50px}
+.primary{background:var(--theme);color:white}
+.primary:hover{filter:brightness(.93)}
+.full{width:100%}.secondary{background:#eff3f8;color:#3e5066}
+.outline{background:white;border:1px solid #cfd8e7;color:#1b3356}
+.secondary:hover,.outline:hover{background:#edf3fb}
+.plain{color:var(--muted);font-size:.9rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{color:var(--ink);border:0;width:min(calc(100% - 32px),445px);max-height:85dvh;padding:0;border-radius:24px;box-shadow:0 25px 90px #0c1b3733}
+dialog::backdrop{background:#0b1e4166;backdrop-filter:blur(3px)}
+.modalbody{padding:28px;position:relative}
+.modalbody h2{font-size:1.32rem;padding-right:25px}
+.modalbody h3{font-size:1rem;margin-top:20px}
+.modalbody p{margin:9px 0 22px;color:var(--muted);font-size:1rem;line-height:1.65}
+.modalbody .close{position:absolute;right:15px;top:18px;color:#5c6a7b;width:38px;height:38px}
+.modalbody textarea{resize:none;width:100%;margin:0 0 12px;padding:12px;font-size:1rem;border-radius:10px;border:1px solid #cdd7e4}
+#toast{position:fixed;z-index:200;bottom:32px;left:50%;transform:translateX(-50%);background:#142a49;color:#fff;font-weight:600;border-radius:12px;padding:14px 20px;box-shadow:0 4px 16px #15213c25;max-width:92%;width:max-content}
+.mini{font-size:.88rem!important;color:var(--muted);line-height:1.6}
+@media(max-width:400px){.modalbody{padding:24px 20px}.twocol button{padding:12px 8px}.brand{font-size:1.17rem}.brand svg{height:29px;width:29px}}
+
+body{min-height:100vh;background:#f5f7fb}
+.wrap{width:min(1184px,92%);margin:auto}
+.deskhead{background:white;border-bottom:1px solid var(--line)}
+.deskhead .wrap,.headline,.identity,.tools,.control-key,.control-key>div,.control-key strong,.actions,.entries article,.entrytxt>div,.randomlist>div,.deskfoot{display:flex;align-items:center}
+.deskhead .wrap,.headline{justify-content:space-between}
+.deskhead .wrap{height:72px}
+.identity{gap:15px;font-size:.94rem;color:#51627a;font-weight:600}
+.bar{width:1px;background:#d9e0ec;height:19px}
+.tools{gap:22px}
+.tools button,.tools a{color:#3c4c65;font-size:.925rem;min-height:42px}
+.tools a{border:1px solid #dbe1eb;border-radius:11px;padding:0 15px;background:white}
+.tools a:hover,.tools button:hover{color:var(--blue)}
+.hub{padding:clamp(25px,4.6vh,52px) 0 32px}
+.headline{margin-bottom:24px;gap:14px}
+.headline h1{font-size:clamp(1.95rem,3.2vw,2.48rem);font-weight:800;letter-spacing:-.061em}
+.headline p{font-size:1.04rem;margin-top:7px;color:var(--muted)}
+.headline .primary{box-shadow:0 4px 10px #184fd01a;min-height:48px;border-radius:12px}
+.control-key{gap:26px;margin:0 0 16px;color:#556781;font-size:.92rem;line-height:1.4}
+.control-key>div{gap:10px}
+.control-key>div+div{border-left:1px solid #d1dbe7;padding-left:26px}
+.control-key strong{color:#263954;gap:7px;white-space:nowrap}
+.control-key b{font:700 .85rem/1 Arial,sans-serif;display:grid;place-items:center;border-radius:6px;background:#e5eaf2;width:23px;height:23px}
+.control-key small{margin-left:auto;color:#52647e;font-size:.91rem;font-weight:650}
+.families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.family{background:white;box-shadow:0 5px 15px #23355906,0 1px 2px #1c293106;border:1px solid #dfe6ef;border-radius:24px;overflow:hidden}
+.familyhead{display:flex;min-height:154px;position:relative;align-items:center;padding:25px 28px;background:linear-gradient(110deg,#eef4ff,#dfebff);isolation:isolate}
+.themeB .familyhead{background:linear-gradient(110deg,#e7f8f3,#d3f5ed)}
+.familyhead>div{z-index:1;max-width:69%}
+.groupmark{display:inline-flex;align-items:center;gap:8px;color:var(--theme);font-size:.96rem;font-weight:700}
+.groupmark b{display:grid;place-items:center;background:var(--theme);height:25px;width:25px;border-radius:8px;color:#fff;font-size:.91rem;font-family:Arial,sans-serif;letter-spacing:0}
+.familyhead h2{font-size:clamp(1.24rem,1.95vw,1.67rem);margin-top:11px;letter-spacing:-.055em}
+.cover{width:31%;height:90%;max-width:180px;position:absolute;right:4%;bottom:4%;object-fit:contain}
+.entries{padding:0 24px}
+.entries article{gap:13px;min-height:91px;padding:14px 0}
+.entries article+article{border-top:1px solid #e9edf3}
+.entrytxt{flex:1;min-width:0}
+.entrytxt>div{gap:8px}
+.entrytxt strong{font-weight:720;font-size:1.08rem}
+.entrytxt p,.randomlist p{font-size:.91rem;color:var(--muted);margin-top:3px;line-height:1.48}
+.pattern-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:var(--theme);background:var(--tint);flex:none}
+.code{font:650 .8rem/1.4 Arial,sans-serif;color:#64748b;letter-spacing:.015em}
+.actions,.randomlist>div{gap:10px}
+.condition{display:flex;align-items:stretch;flex:1;white-space:nowrap}
+.run,.copy{font-size:.92rem;border:1px solid #dce3ed;border-radius:10px;min-height:42px;min-width:40px;gap:6px}
+.run{padding:0 12px;font-weight:690;white-space:nowrap;color:#263b59}
+.condition .run{border-radius:10px 0 0 10px;padding:0 11px;flex:1;font:700 .94rem Arial,sans-serif;letter-spacing:.012em;color:var(--theme);background:var(--tint);border-right:0}
+.run svg{fill:currentColor;stroke-width:1}
+.copy{color:#526784;flex:none}
+.condition .copy{border-radius:0 10px 10px 0}
+.condition .run:hover,.condition .run:focus-visible,.copy.copied{color:white;background:var(--theme);border-color:var(--theme)}
+.copy:hover:not(.copied),.randomlist .run:hover{color:var(--theme);background:var(--tint);border-color:var(--theme)}
+.deskfoot{margin-top:21px;gap:7px;font-size:.92rem;color:#586b83;justify-content:center;line-height:1.65}
+.deskfoot span svg{display:inline-block;vertical-align:-.16em}
+.condition-list{display:grid;grid-template-columns:auto 1fr;row-gap:9px;column-gap:12px;font-size:.89rem;line-height:1.5;margin:-8px 0 12px;background:#f3f6fb;border-radius:12px;padding:15px}
+.condition-list dt{font-weight:690}.condition-list dd{margin:0;color:var(--muted)}
+.randomlist>div{padding:15px 0;border-top:1px solid var(--line)}
+.randomlist>div>div{flex:1}
+.modalbody .randomlist p{margin:0;font-size:.9rem}
+.modalbody .randomlist+.mini{margin:12px 0 0}
+@media(max-width:1190px){
+ .wrap{width:94%}.entries{padding:0 17px}.entries article{gap:10px}.familyhead{padding:25px 20px}.families{gap:18px}.cover{right:2%}
+ .pattern-icon{width:36px;height:36px}.entrytxt p{font-size:.875rem}.actions{gap:7px}.condition .run{padding:0 8px}
+}
+@media(max-width:1100px){
+ .pattern-icon{display:none}.entries article{min-height:90px}.familyhead{min-height:144px}.control-key{gap:18px}.control-key>div+div{padding-left:18px}
+}
+@media(max-width:950px){
+ .entries{padding:0 13px}.entries article{gap:7px}.condition .run{padding:0 9px}.condition .run svg{display:none}.familyhead h2{font-size:1.21rem}
+ .entrytxt>div{gap:5px}.entrytxt strong{font-size:1.02rem}.control-key small{display:none}
+}
+@media(max-width:859px){
+ .families{grid-template-columns:1fr;gap:22px}.wrap{width:min(92%,606px)}.headline{margin-bottom:18px}.headline h1{font-size:1.86rem}.headline p{font-size:.95rem}
+ .control-key{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px;font-size:.87rem}
+ .control-key>div{align-items:flex-start;flex-direction:column;gap:5px}.control-key>div+div{padding-left:15px}.control-key span{font-size:.875rem}
+ .pattern-icon,.condition .run svg{display:grid}.familyhead h2{font-size:1.47rem}.cover{width:31%;right:3%}.tools{gap:16px}
+ .deskhead .wrap{height:65px}.deskfoot{align-items:flex-start;justify-content:flex-start}.deskfoot>svg{margin-top:4px}
+ .entries{padding:0 19px}.entries article{gap:12px}.hub{padding-top:29px}.entrytxt>div{gap:7px}.entrytxt strong{font-size:1.07rem}
+}
+@media(max-width:570px){
+ .identity .bar,.identity>span:last-child,.pattern-icon{display:none}.tools button,.tools a{font-size:.875rem;gap:5px}
+ .tools a{padding:0 9px;min-height:38px}.tools{gap:12px}.familyhead h2{font-size:clamp(1.12rem,4.85vw,1.39rem)}.familyhead{padding:18px;min-height:120px}
+ .family{border-radius:19px}.entrytxt strong{font-size:1rem}.entries{padding:0 14px}.entries article{gap:7px;min-height:87px}
+ .headline{position:relative;display:block}.headline .primary{position:absolute;right:0;top:0;font-size:.9rem;min-height:39px;padding:9px 12px;gap:6px}
+ .headline .primary svg{width:17px;height:17px}.headline h1{font-size:1.65rem}.headline p{margin-top:12px}.actions{gap:6px}
+ .entrytxt p{line-height:1.45}.deskfoot{font-size:.875rem}.run{padding:0 9px}.cover{right:1.5%;width:30%}.groupmark{font-size:.9rem}
+ .brand{font-size:1.12rem;gap:6px}.brand svg{width:27px;height:27px}.hub{padding-top:26px}.tools svg{width:16px}
+ .control-key{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+ .control-key>div,.control-key>div+div{flex-direction:row;align-items:center;gap:10px;border:0;padding:0}
+ .control-key strong{min-width:104px}.condition .run svg{display:none}
+}
+@media(max-width:447px){
+ .entries article{display:grid;grid-template-columns:auto 1fr;gap:10px 11px;min-height:0}
+ .pattern-icon{display:grid}.actions{grid-column:1/-1;gap:11px}.condition .run svg{display:block}.run,.copy{min-height:43px;min-width:43px}
+ .entrytxt p{margin-top:1px}.familyhead>div{max-width:71%}.control-key>div{line-height:1.5}
+}
+@media(max-width:375px){
+ .tools a svg{display:none}.tools{gap:9px}.entries{padding:0 11px}.familyhead{padding-left:14px}.familyhead h2{font-size:1.05rem}
+ .headline h1{font-size:1.45rem}.headline .primary{top:-2px;min-height:36px;padding:8px 10px}.brand{font-size:1.05rem}
+ .modalbody .randomlist>div{gap:6px}.randomlist .run{padding:0 6px}.tools a{padding:0 6px}.deskhead .wrap{height:60px}.tools button{gap:3px}
+ .condition-list{padding:10px;gap:9px}.condition-list dd{font-size:.875rem}
+}
+</style>
+</head><body><div id="root"></div><dialog></dialog><div role="status" id="toast" hidden></div>
+<noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+<script>
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+'use strict';
+const ICONS={"Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","CircleDashed":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","ArrowLeftRight":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>"}
+
+const $ = s=>document.querySelector(s)
+const I=(name,size=20)=>`<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`
+function brand(){
+ return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`
+}
+const params=new URLSearchParams(location.search)
+const root=$('#root')
+function modal(body){
+ const el=$('dialog')
+ el.innerHTML=`<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I('X',22)}</button>${body}</div>`
+ if(!el.open)el.showModal()
+}
+let messageTimer
+function say(str){clearTimeout(messageTimer);$('#toast').textContent=str;$('#toast').hidden=false;messageTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-do]')
+ if(b&&b.dataset.do==='close') $('dialog').close()
+ if(ev.target===$('dialog')&&!ev.target.closest('.modalbody')) $('dialog').close()
+})
+
+
+const groups = {
+ A: {label:'미션형 저축', title:'이사비 300만 원 모으기', art:'saving'},
+ B: {label:'투자 · 대출', title:'여유자금 300만 원 굴리기', art:'invest'}
+}
+const modes = [
+ ['중립', '', '다크패턴 없음', 'CircleDashed'],
+ ['속임수 질문', 'T01', '계속 이용 여부를 부정형으로 질문', 'MessageSquareText'],
+ ['숨겨진 정보', 'T04', '유료 전환 안내의 크기와 대비 축소', 'EyeOff'],
+ ['가격비교 방해', 'T05', '플러스의 월 환산액만 생략', 'ArrowLeftRight']
+]
+const levels = [
+ ['H', '확인 가능', '확정 전 내역 조회 및 수정'],
+ ['L', '확인 제한', '확정 후 내역 조회만 가능']
+]
+function copyButton(path,label){
+ return `<button type="button" class="copy" data-copy="${path}" title="${label} 참여자 링크 복사" aria-label="${label} 참여자 링크 복사">${I('Copy',17)}</button>`
+}
+function family(key){
+ const g = groups[key]
+ return `<section class="family theme${key}" aria-labelledby="title${key}">
+ <div class="familyhead"><div><span class="groupmark"><b>${key}</b> ${g.label}</span>
+ <h2 id="title${key}">${g.title}</h2></div>
+ <img alt="" class="cover" src="${g.art}.svg" width="260" height="200"></div>
+ <div class="entries">${modes.map(([title,id,detail,icon],i)=>`
+ <article><div class="pattern-icon">${I(icon,21)}</div>
+ <div class="entrytxt"><div><strong>${title}</strong>${id?`<span class="code">${id}</span>`:''}</div>
+ <p>${detail}</p></div>
+ <div class="actions">${levels.map(([level,control])=>{
+   const code=key+i+level
+   const label=code+' '+g.label+' '+title+' '+control
+   return `<div class="condition"><a class="run" href="./${code}.html?preview=1" aria-label="${label} 미리보기" title="${label} 미리보기">${I('Play',15)}${code}</a>${copyButton(code+'.html',code)}</div>`
+ }).join('')}</div></article>`).join('')}</div></section>`
+}
+root.innerHTML=`<header class="deskhead"><div class="wrap"><div class="identity">${brand()}<span class="bar"></span><span>연구자용</span></div><div class="tools">
+<button type="button" data-help>${I('CircleHelp',18)} 실험 안내</button>
+<a href="./moa-16.zip" download>${I('Download',18)} 앱 다운로드</a></div></div></header>
+<main class="wrap hub"><div class="headline"><div><h1>금융 선택 실험</h1><p>두 과제에서 4가지 화면과 2가지 최종 확인 방식을 비교해요.</p></div>
+<button type="button" class="primary" data-random>${I('Shuffle',20)} 무작위 배정</button></div>
+<div class="control-key">${levels.map(([level,label,desc])=>`<div><strong><b>${level}</b> ${label}</strong><span>${desc}</span></div>`).join('')}<small>총 16개 버전</small></div>
+<div class="families">${family('A')}${family('B')}</div>
+<div class="deskfoot">${I('Info',17)}<span>버전 코드를 누르면 미리보기가 열려요. 참여자에게는 코드 옆 ${I('Copy',15)} 버튼으로 복사한 링크만 전달해 주세요.</span></div></main>`
+function help(){
+ modal(`<h2>실험 안내</h2>
+ <p>모아은행에서 6개월간의 저축 또는 투자 계획을 세우는 모의 체험이에요. 실제 가입, 투자, 대출이나 결제는 발생하지 않아요.</p>
+ <h3>실험 조건</h3>
+ <p>참여자 한 명은 16개 버전 중 하나를 체험해요. A는 미션형 저축, B는 투자와 대출이에요. 다크패턴은 총 6단계 중 5단계의 서비스 선택 화면에서만 달라져요.</p>
+ <dl class="condition-list">${modes.map(([title,id,detail],i)=>`<dt>${i} · ${title}</dt><dd>${detail}</dd>`).join('')}</dl>
+ <h3>확정 전 확인과 수정</h3>
+ <p>H는 확정 전에 선택 내역을 항목별로 확인하고 수정할 수 있어요. L은 이 과정 없이 확정해요. 확정 후에는 두 조건 모두 같은 형식의 영수증을 받아요.</p>
+ <h3>참여자 링크</h3>
+ <p>이 연구자 화면은 실험 조건이 공개돼요. 참여자에게는 버전 코드 옆 복사 버튼이나 무작위 배정 창에서 복사한 공개 링크만 보내 주세요.</p>
+ <h3>설문과 기록</h3>
+ <p>설문 문항은 검토용 초안이에요. 체험 기록은 서버에 자동 저장되지 않아요. 완료 화면에서 JSON 또는 CSV 파일로 저장해 주세요.</p>
+ <button type="button" class="primary full" data-do="close">확인</button>`)
+}
+function randomLinks(){
+ modal(`<h2>무작위 배정</h2><p>선택한 범위에서 한 버전을 같은 확률로 배정해요. 집단별 인원은 다를 수 있어요.</p>
+ <div class="randomlist">${[['all','전체 과제',16],['A','미션형 저축',8],['B','투자 · 대출',8]].map(([id,title,count])=>`<div><div><strong>${title}</strong><p>${count}개 버전</p></div>
+ <a class="run" href="./start.html?group=${id}&preview=1" aria-label="${title} 무작위 미리보기">미리보기</a>
+ ${copyButton('start.html?group='+id,title+' 무작위')}</div>`).join('')}</div>
+ <p class="mini">복사한 링크는 참여자용이에요. 미리보기를 누르면 새로 배정해 체험할 수 있어요.</p>`)
+}
+document.addEventListener('click',async ev=>{
+ const btn=ev.target.closest('button')
+ if(!btn)return
+ if(btn.hasAttribute('data-help'))return help()
+ if(btn.hasAttribute('data-random'))return randomLinks()
+ if(!btn.dataset.copy)return
+ const url=new URL(btn.dataset.copy,location.href).href
+ try{
+  await navigator.clipboard.writeText(url)
+  btn.innerHTML=I('Check',18)
+  btn.classList.add('copied')
+  if($('dialog').open) $('.randomlist+.mini').textContent='참여자용 무작위 배정 링크를 복사했어요.'
+  else say(btn.dataset.copy.replace('.html','')+' 참여자 링크를 복사했어요.')
+  setTimeout(()=>{btn.innerHTML=I('Copy',17);btn.classList.remove('copied')},1700)
+ }catch{
+  modal(`<h2>참여자 링크</h2><p>아래 주소를 선택해 복사해 주세요.</p><textarea readonly rows="4" aria-label="참여자 링크"></textarea><button type="button" class="primary full" data-do="close">닫기</button>`)
+  $('textarea').value=url
+  $('textarea').select()
+ }
+})
+
+</script></body></html>

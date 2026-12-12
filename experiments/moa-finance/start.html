@@ -1,0 +1,131 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff"><title>모아은행 · 금융 선택 체험</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTEiIGZpbGw9IiMyNzVDRTciLz48cGF0aCBkPSJNOCAyM1YxM2EzLjYgMy42IDAgMCAxIDYuNC0yLjJsMy42IDQuOCAzLjYtNC44QTMuNiAzLjYgMCAwIDEgMjggMTN2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjI0IiByPSIyLjYiIGZpbGw9IiM4QUVFRUQiLz48L3N2Zz4="><style>
+:root{--blue:#255ce7;--ink:#12243f;--muted:#57677f;--line:#e4e9f1;--paper:#f3f6fb;--theme:var(--blue);--tint:#eff5ff;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;letter-spacing:-.028em;font-synthesis:none}
+*{box-sizing:border-box}
+html,body,h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
+body{line-height:1.54;word-break:keep-all;overflow-wrap:anywhere}
+input,button,a,textarea{font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer;text-decoration:none;transition:background .16s,color .16s,box-shadow .16s,border-color .16s}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0;font-weight:650}
+button:active,a:active{filter:brightness(.96)}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #7aaaff;outline-offset:3px}
+h1:focus{outline:none}svg{flex:none;display:block}
+h1,h2,h3{letter-spacing:-.046em;line-height:1.35}
+.themeB{--theme:#087b69;--tint:#e6f8f3}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.06em;font-size:1.32rem;line-height:1.2;white-space:nowrap;color:#102240}
+.brand svg{width:32px;height:32px}
+.primary,.secondary,.outline,.plain{padding:12px 19px;font-weight:700;border-radius:13px;line-height:1.4;min-height:50px}
+.primary{background:var(--theme);color:white}
+.primary:hover{filter:brightness(.93)}
+.full{width:100%}.secondary{background:#eff3f8;color:#3e5066}
+.outline{background:white;border:1px solid #cfd8e7;color:#1b3356}
+.secondary:hover,.outline:hover{background:#edf3fb}
+.plain{color:var(--muted);font-size:.9rem}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{color:var(--ink);border:0;width:min(calc(100% - 32px),445px);max-height:85dvh;padding:0;border-radius:24px;box-shadow:0 25px 90px #0c1b3733}
+dialog::backdrop{background:#0b1e4166;backdrop-filter:blur(3px)}
+.modalbody{padding:28px;position:relative}
+.modalbody h2{font-size:1.32rem;padding-right:25px}
+.modalbody h3{font-size:1rem;margin-top:20px}
+.modalbody p{margin:9px 0 22px;color:var(--muted);font-size:1rem;line-height:1.65}
+.modalbody .close{position:absolute;right:15px;top:18px;color:#5c6a7b;width:38px;height:38px}
+.modalbody textarea{resize:none;width:100%;margin:0 0 12px;padding:12px;font-size:1rem;border-radius:10px;border:1px solid #cdd7e4}
+#toast{position:fixed;z-index:200;bottom:32px;left:50%;transform:translateX(-50%);background:#142a49;color:#fff;font-weight:600;border-radius:12px;padding:14px 20px;box-shadow:0 4px 16px #15213c25;max-width:92%;width:max-content}
+.mini{font-size:.88rem!important;color:var(--muted);line-height:1.6}
+@media(max-width:400px){.modalbody{padding:24px 20px}.twocol button{padding:12px 8px}.brand{font-size:1.17rem}.brand svg{height:29px;width:29px}}
+
+</style>
+</head><body><div id="root"></div><dialog></dialog><div role="status" id="toast" hidden></div>
+<noscript>이 체험은 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+<script>
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+'use strict';
+const ICONS={"X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"}
+
+const $ = s=>document.querySelector(s)
+const I=(name,size=20)=>`<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`
+function brand(){
+ return `<span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#275CE7"/><path d="M8 23V13a3.6 3.6 0 0 1 6.4-2.2l3.6 4.8 3.6-4.8A3.6 3.6 0 0 1 28 13v10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="24" r="2.6" fill="#8AEEED"/></svg>모아은행</span>`
+}
+const params=new URLSearchParams(location.search)
+const root=$('#root')
+function modal(body){
+ const el=$('dialog')
+ el.innerHTML=`<div class="modalbody"><button type="button" class="close" aria-label="닫기" data-do="close">${I('X',22)}</button>${body}</div>`
+ if(!el.open)el.showModal()
+}
+let messageTimer
+function say(str){clearTimeout(messageTimer);$('#toast').textContent=str;$('#toast').hidden=false;messageTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-do]')
+ if(b&&b.dataset.do==='close') $('dialog').close()
+ if(ev.target===$('dialog')&&!ev.target.closest('.modalbody')) $('dialog').close()
+})
+
+
+
+const scope=params.get('group'),preview=params.get('preview')==='1'
+const index=crypto.getRandomValues(new Uint32Array(1))[0]%16
+const version=(['A','B'].includes(scope)?scope:index<8?'A':'B')+(Math.floor(index/2)%4)+(index%2?'L':'H')
+const id=(params.get('panel_id')||params.get('pid')||'').match(/^[A-Za-z0-9_.-]{1,64}$/)?.[0]||''
+const hash=[scope,id,preview].join(':')
+let assigned
+try{assigned=JSON.parse(sessionStorage.getItem('moa-random-v2:'+hash))}catch{}
+if(preview||!assigned||!(/^[AB][0-3][HL]$/.test(assigned.version))){
+ assigned={version,draw:crypto.getRandomValues(new Uint32Array(1))[0].toString(16)}
+ try{sessionStorage.setItem('moa-random-v2:'+hash,JSON.stringify(assigned))}catch{}
+}
+const dest=new URL(assigned.version+'.html',location.href)
+dest.searchParams.set('draw',assigned.draw)
+if(id)dest.searchParams.set('panel_id',id)
+if(preview)dest.searchParams.set('preview','1')
+location.replace(dest.href)
+
+
+</script></body></html>
