@@ -1,0 +1,3262 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f3f6fb" />
+    <title>누비페이 · 포트폴리오 게임</title>
+    <style>
+      :root {
+        --ink: #14223b;
+        --slate: #586880;
+        --line: #e2e8f1;
+        --blue: #275eea;
+        --mint: #08867c;
+        --light: #eef4ff;
+        --soft: #f5f7fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6fb;
+        color: var(--ink);
+        font:
+          16px/1.56 -apple-system,
+          BlinkMacSystemFont,
+          Pretendard,
+          "Apple SD Gothic Neo",
+          "Noto Sans CJK KR",
+          "Malgun Gothic",
+          sans-serif;
+        letter-spacing: -0.035em;
+        word-break: keep-all;
+      }
+      button,
+      input {
+        font: inherit;
+        letter-spacing: inherit;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        cursor: pointer;
+        background: transparent;
+        font-size: 15px;
+        font-weight: 650;
+        color: #41536e;
+        padding: 9px 14px;
+        border-radius: 12px;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+        touch-action: manipulation;
+      }
+      button:hover {
+        background: #eef3fb;
+      }
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      button:disabled {
+        background: #e6edf8;
+        color: #788aa6;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #f59d24;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(27px, 3vw, 35px);
+        letter-spacing: -0.055em;
+        line-height: 1.35;
+      }
+      h1:focus {
+        outline: 0;
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.045em;
+        line-height: 1.42;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      b,
+      strong {
+        font-weight: 720;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      .row,
+      .balance,
+      .nav,
+      .logo,
+      .steps,
+      .pair,
+      .rail,
+      .sectionTitle,
+      .buttons,
+      .status,
+      .label,
+      .flex,
+      .alloc,
+      .legend,
+      .tag,
+      .metric,
+      .about,
+      .notice,
+      .cardTitle,
+      .plan,
+      .cost,
+      .portfolio,
+      .donut,
+      .dotline,
+      .tick,
+      .back,
+      .spread {
+        display: flex;
+        align-items: center;
+      }
+      .balance,
+      .nav,
+      .sectionTitle,
+      .metric,
+      .legend,
+      .cardTitle,
+      .cost,
+      .spread {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 74px;
+      }
+      .logo {
+        gap: 10px;
+        letter-spacing: -0.05em;
+        font-weight: 820;
+        font-size: 22px;
+      }
+      .logo em {
+        font-style: normal;
+        color: #65758a;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.03em;
+        margin-left: 7px;
+        padding-left: 17px;
+        border-left: 1px solid #dee4ee;
+      }
+      .small,
+      small {
+        font-size: 14px;
+        color: var(--slate);
+      }
+      .muted {
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .tag {
+        background: #edf3ff;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 8px;
+        color: #255bc9;
+        display: inline-flex;
+        padding: 5px 10px;
+        gap: 6px;
+      }
+      .lineBtn {
+        border: 1px solid #d9e2ee;
+        background: white;
+      }
+      .primary,
+      .ghost {
+        font-weight: 700;
+        padding: 15px 24px;
+        min-height: 54px;
+        font-size: 17px;
+        border-radius: 14px;
+      }
+      .primary {
+        background: var(--blue);
+        color: white;
+      }
+      .primary:not(:disabled):hover {
+        background: #1c4bd1;
+      }
+      .ghost {
+        background: var(--light);
+        color: #2155bf;
+      }
+      .ghost:hover {
+        background: #e1ebff;
+      }
+      .full {
+        width: 100%;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        color: white;
+        overflow: hidden;
+        background: radial-gradient(ellipse 70% 160% at 80% -15%, #304da2 0%, #19346f 47%, #10224d 96%);
+        border-radius: 28px;
+        margin: 38px 0 24px;
+        padding: 40px 46px;
+      }
+      .hero h1 {
+        font-size: clamp(32px, 3.65vw, 46px);
+        line-height: 1.31;
+        margin: 16px 0 12px;
+        letter-spacing: -0.055em;
+      }
+      .hero h1 strong {
+        color: #94defe;
+      }
+      .hero p {
+        color: #dae5ff;
+        font-size: 17px;
+        max-width: 55%;
+      }
+      .hero .tag {
+        background: #ffffff15;
+        color: #d6e6ff;
+        border: 1px solid #ffffff27;
+      }
+      .hero > svg {
+        position: absolute;
+        right: 4%;
+        height: 105%;
+        width: 43%;
+        top: -2%;
+        z-index: -1;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .equal {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        background: white;
+        padding: 28px 30px;
+        box-shadow: 0 5px 18px #19366904;
+        min-width: 0;
+      }
+      .about {
+        gap: 17px;
+        padding: 19px 0;
+        border-bottom: 1px solid #ecf0f6;
+      }
+      .about:last-child {
+        padding-bottom: 0;
+        border: 0;
+      }
+      .about .small {
+        margin-top: 4px;
+        font-size: 15px;
+      }
+      .glyph {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        background: #edf3ff;
+        color: #255dea;
+        flex-shrink: 0;
+      }
+      .glyph.green {
+        background: #e1f8f3;
+        color: #058876;
+      }
+      .glyph.gold {
+        color: #ba6a09;
+        background: #fff4df;
+      }
+      .intro .muted {
+        margin-top: 13px;
+      }
+      .tick {
+        gap: 11px;
+        margin: 20px 0;
+        cursor: pointer;
+        color: #314665;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .tick input {
+        width: 21px;
+        height: 21px;
+        accent-color: var(--blue);
+        margin: 0;
+        flex: none;
+      }
+      .note {
+        border-radius: 14px;
+        background: #f5f8fc;
+        padding: 15px 17px;
+        color: #50617a;
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 17px 0;
+      }
+      .sectionTitle {
+        margin: 32px 0 24px;
+      }
+      .sectionTitle p {
+        margin-top: 7px;
+      }
+      .steps {
+        gap: 8px;
+        margin-top: 26px;
+      }
+      .steps span {
+        height: 5px;
+        border-radius: 10px;
+        background: #dde5f0;
+        flex: 1;
+      }
+      .steps .on {
+        background: #3269ec;
+      }
+      .progress {
+        margin-top: 23px;
+      }
+      .progress .steps {
+        margin-top: 10px;
+      }
+      .blue {
+        color: #245bdd;
+      }
+      .progress + .sectionTitle {
+        margin: 22px 0;
+      }
+      .stack {
+        display: grid;
+        gap: 13px;
+      }
+      .stack > .primary {
+        margin-top: 6px;
+      }
+      .plan {
+        gap: 15px;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 2px solid #e1e7f1;
+        padding: 20px;
+        border-radius: 18px;
+        justify-content: flex-start;
+      }
+      .plan strong {
+        display: block;
+        font-size: 19px;
+        color: var(--ink);
+      }
+      .plan .small {
+        display: block;
+        margin-top: 3px;
+        font-weight: 500;
+      }
+      .plan[aria-pressed="true"] {
+        border-color: var(--blue);
+        background: #f4f8ff;
+      }
+      .radio {
+        margin-left: auto;
+        font-size: 15px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #ced8e7;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .plan[aria-pressed="true"] .radio {
+        background: #2961ea;
+        color: white;
+        border-color: #2961ea;
+      }
+      .donut {
+        width: 148px;
+        height: 148px;
+        border-radius: 50%;
+        margin: 23px auto;
+        justify-content: center;
+      }
+      .donut > b {
+        width: 71%;
+        height: 71%;
+        display: grid;
+        place-content: center;
+        border-radius: 50%;
+        background: white;
+        font-size: 24px;
+        text-align: center;
+      }
+      .donut small {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .legend {
+        font-size: 15px;
+        margin: 11px 0;
+      }
+      .legend span,
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .legend i {
+        width: 11px;
+        height: 11px;
+        border-radius: 4px;
+      }
+      .bar {
+        display: flex;
+        overflow: hidden;
+        height: 14px;
+        border-radius: 7px;
+        gap: 2px;
+        margin: 18px 0;
+      }
+      .metric {
+        margin: 13px 0;
+        line-height: 1.48;
+      }
+      .metric > span {
+        color: var(--slate);
+      }
+      .metric b {
+        text-align: right;
+      }
+      .rule {
+        height: 1px;
+        background: var(--line);
+        margin: 19px 0;
+      }
+      .big {
+        font-size: 30px;
+        line-height: 1.4;
+        letter-spacing: -0.04em;
+      }
+      .buttons {
+        gap: 12px;
+        margin-top: 23px;
+      }
+      .buttons > * {
+        flex: 1;
+      }
+      .actions {
+        max-width: 540px;
+        margin: 22px auto 0;
+      }
+      .pillbox {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .pillbox button {
+        flex: 1;
+        border: 1px solid var(--line);
+        min-height: 49px;
+      }
+      .pillbox .yes,
+      .scale .yes,
+      .opts .yes {
+        color: #164cca;
+        border-color: #3268ec;
+        background: #edf4ff;
+      }
+      .costBox {
+        margin-top: 18px;
+        border: 1px solid #dde5f0;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      .cost {
+        padding: 15px 16px;
+        background: #f6f8fb;
+        width: 100%;
+        font-weight: 650;
+        color: #263954;
+        font-size: 16px;
+        border-radius: 0;
+      }
+      .cost[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .inCost {
+        padding: 5px 16px 14px;
+        font-size: 15px;
+      }
+      .inCost .metric {
+        margin: 10px 0 6px;
+      }
+      .mutedText {
+        font-size: 14px;
+        color: var(--slate);
+        line-height: 1.6;
+      }
+      .order h3 {
+        margin-bottom: 16px;
+      }
+      .receipt {
+        background: linear-gradient(126deg, #122c66, #2349a4);
+        color: white;
+        border-radius: 17px;
+        padding: 22px 24px;
+        margin: 0 0 22px;
+      }
+      .receipt small {
+        color: #c7d9ff;
+      }
+      .receipt b {
+        font-size: 38px;
+        margin-right: 12px;
+      }
+      .receipt span {
+        color: #a8f7de;
+        font-weight: 600;
+      }
+      .scale {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 7px;
+        margin-top: 16px;
+      }
+      .scale button {
+        min-width: 0;
+        height: 48px;
+        padding: 0;
+        border-radius: 11px;
+        border: 1px solid #d5dfec;
+        font-size: 17px;
+      }
+      .scale button.yes {
+        background: #275eea;
+        color: white;
+      }
+      .scale + .spread {
+        margin-top: 5px;
+        color: #65758b;
+        font-size: 13px;
+      }
+      .ask {
+        margin: 18px 0 26px;
+      }
+      .ask h3 {
+        font-size: 18px;
+      }
+      .narrow {
+        width: min(700px, 100%);
+        margin: auto;
+      }
+      .opts {
+        display: grid;
+        gap: 9px;
+        margin: 14px 0 24px;
+      }
+      .opts button {
+        min-height: 47px;
+        border: 1px solid #dee5ef;
+        padding: 10px 15px;
+        justify-content: space-between;
+        text-align: left;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .opts button.yes {
+        border: 1px solid #3268ec;
+      }
+      .options {
+        display: grid;
+        gap: 12px;
+      }
+      .note p + p {
+        margin-top: 8px;
+      }
+      .wrap > footer {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        justify-content: center;
+        font-size: 14px;
+        text-align: center;
+        color: #64758c;
+        padding: 25px 0 34px;
+      }
+      .done {
+        margin: 40px auto 0;
+      }
+      .done h1 {
+        margin: 15px 0;
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .data {
+        margin-top: 22px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 17px 0;
+      }
+      .stats > div {
+        background: #f1f5fc;
+        padding: 15px;
+        border-radius: 14px;
+      }
+      .stats b {
+        display: block;
+        font-size: 24px;
+        margin-top: 5px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: #f5f7fb;
+        color: #50627e;
+      }
+      dialog {
+        border: none;
+        width: min(435px, 92%);
+        border-radius: 22px;
+        padding: 26px;
+        color: inherit;
+      }
+      dialog::backdrop {
+        background: #101f3e66;
+        backdrop-filter: blur(3px);
+      }
+      dialog p {
+        margin-top: 12px;
+        color: var(--slate);
+      }
+      .warn {
+        color: #a83626;
+        background: #fff0e9;
+      }
+      .boxTop {
+        margin-top: 18px;
+      }
+      .compact .note {
+        font-size: 14px;
+      }
+      .tools .lineBtn {
+        font-size: 14px;
+      }
+      .feedback {
+        margin-top: 16px;
+        font-weight: 600;
+        color: #176e67;
+      }
+      .anno {
+        padding-bottom: 8px;
+      }
+      .prose p {
+        margin: 14px 0;
+        color: #4b5c74;
+      }
+      .small.link {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .sideplate {
+        padding: 14px 16px;
+        background: var(--soft);
+        border-radius: 16px;
+        margin: 15px 0;
+      }
+      @media (max-width: 870px) {
+        .columns {
+          gap: 14px;
+        }
+        .panel {
+          padding: 22px;
+        }
+        .hero {
+          padding: 30px;
+        }
+        .hero > svg {
+          width: 45%;
+          right: 1%;
+        }
+        .plan {
+          padding: 16px;
+          gap: 12px;
+        }
+        .scale {
+          gap: 5px;
+        }
+        .scale button {
+          height: 42px;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 740px) {
+        .wrap {
+          width: min(93%, 540px);
+        }
+        .nav {
+          height: 61px;
+        }
+        .logo {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .logo svg {
+          width: 29px;
+        }
+        .logo em {
+          font-size: 13px;
+          padding-left: 10px;
+          margin-left: 3px;
+        }
+        .lineBtn {
+          font-size: 14px;
+          padding: 8px 10px;
+        }
+        .nav .lineBtn svg {
+          display: none;
+        }
+        .hero {
+          margin: 18px 0 15px;
+          padding: 22px 19px;
+          border-radius: 20px;
+        }
+        .hero h1 {
+          font-size: clamp(24px, 6.8vw, 31px);
+          margin: 12px 0;
+        }
+        .hero > svg {
+          width: 45%;
+          height: auto;
+          right: 0;
+          top: 12%;
+        }
+        .hero p {
+          max-width: 100%;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+        .hero .tag {
+          font-size: 12px;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 20px;
+          border-radius: 18px;
+        }
+        .about {
+          padding: 13px 0;
+          gap: 12px;
+        }
+        .intro .muted {
+          font-size: 15px;
+        }
+        .about .small {
+          font-size: 14px;
+        }
+        .sectionTitle {
+          margin: 24px 0 18px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .progress + .sectionTitle {
+          margin: 16px 0;
+        }
+        .progress {
+          margin-top: 16px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        .donut {
+          width: 123px;
+          height: 123px;
+          margin: 16px auto;
+        }
+        .legend {
+          margin: 7px 0;
+        }
+        .plan {
+          padding: 14px;
+        }
+        .plan strong {
+          font-size: 17px;
+        }
+        .buttons {
+          gap: 9px;
+        }
+        .primary,
+        .ghost {
+          padding: 13px 12px;
+          font-size: 16px;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .metric {
+          font-size: 15px;
+        }
+        .receipt {
+          padding: 16px 18px;
+        }
+        .receipt b {
+          font-size: 32px;
+        }
+        .ask h3 {
+          font-size: 17px;
+        }
+        .scale {
+          gap: 4px;
+        }
+        .scale button {
+          font-size: 16px;
+          border-radius: 9px;
+          min-height: 42px;
+        }
+        .note {
+          font-size: 14px;
+          padding: 13px 14px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+        }
+        .stats > div:first-child {
+          grid-column: 1/-1;
+        }
+        .stats > div {
+          padding: 10px 12px;
+        }
+        .stats b {
+          font-size: 20px;
+        }
+        .done {
+          margin-top: 20px;
+        }
+        .riskPanel .columns {
+          grid-template-columns: 1fr;
+        }
+        .nav .tools {
+          gap: 0;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        .wrap > footer {
+          font-size: 13px;
+          align-items: flex-start;
+        }
+        .sideplate {
+          padding: 10px 13px;
+        }
+      }
+      @media (max-width: 360px) {
+        .panel {
+          padding: 16px;
+        }
+        .hero > svg {
+          width: 39%;
+          top: 18%;
+        }
+        .hero p {
+          font-size: 13px;
+        }
+        .nav .logo em {
+          display: none;
+        }
+        .buttons > * {
+          padding: 12px 7px;
+        }
+        .plan {
+          gap: 8px;
+        }
+        .glyph {
+          width: 37px;
+          height: 37px;
+        }
+      }
+      @media (max-width: 740px) {
+        .hero > svg {
+          width: 38%;
+          top: 12px;
+          right: 0;
+          height: 117px;
+        }
+        .hero h1 {
+          font-size: clamp(22px, 6.2vw, 30px);
+          letter-spacing: -0.06em;
+        }
+        .hero p {
+          margin-top: 20px;
+        }
+        .progress + .sectionTitle p {
+          font-size: 15px;
+        }
+        .hero {
+          padding: 19px 17px;
+        }
+        .nav .lineBtn {
+          white-space: nowrap;
+        }
+      }
+      @media (max-width: 350px) {
+        .hero > svg {
+          height: 90px;
+          top: 22px;
+          width: 34%;
+        }
+        .hero h1 {
+          font-size: 20px;
+        }
+      }
+      .intro {
+        align-items: stretch;
+      }
+      .receipt > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 8px;
+        align-items: baseline;
+      }
+      .receipt b {
+        font-size: clamp(28px, 3vw, 37px);
+        margin-right: 4px;
+      }
+      .receipt span {
+        font-size: 16px;
+      }
+      .metric b,
+      .receipt b,
+      .receipt span,
+      .legend b {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .donut > b {
+        font-size: 21px;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 3.45vw, 44px);
+      }
+      @media (max-width: 740px) {
+        .donut > b {
+          font-size: 18px;
+        }
+        .hero h1 {
+          font-size: clamp(19px, 5.7vw, 28px);
+        }
+        .hero > svg {
+          width: 35%;
+          right: 0;
+          top: 9px;
+        }
+        .receipt span {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 390px) {
+        .receipt > div {
+          display: grid;
+        }
+        .metric {
+          gap: 6px;
+          font-size: 14px;
+        }
+        .legend {
+          font-size: 14px;
+        }
+        .hero h1 {
+          font-size: 5.4vw;
+        }
+      }
+      :root {
+        --mint: #007e70;
+      }
+      body {
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        font-size: 16px;
+      }
+      button:disabled {
+        color: #556985;
+      }
+      .hero {
+        margin: 26px 0 20px;
+        padding: 34px 42px;
+      }
+      .hero .tag {
+        color: #e3efff;
+      }
+      .hero > svg {
+        height: 100%;
+        top: 0;
+      }
+      .hero h1 {
+        margin: 14px 0 10px;
+        font-size: clamp(34px, 3.6vw, 48px);
+      }
+      .hero p {
+        margin: 0;
+      }
+      .intro .panel {
+        padding: 25px 28px;
+      }
+      .tick {
+        margin: 15px 0;
+      }
+      .estimate,
+      .winner,
+      .podium,
+      .wallet,
+      .numline,
+      .weight,
+      .stepper,
+      .trade label,
+      .rate span,
+      .sample > .spread {
+        display: flex;
+        align-items: center;
+      }
+      .numline {
+        gap: 8px;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .numline span {
+        font-size: 17px;
+        color: var(--slate);
+      }
+      input[type="text"] {
+        border: 1px solid #c5d2e6;
+        border-radius: 12px;
+        text-align: center;
+        color: var(--ink);
+        font-weight: 660;
+        padding: 7px 3px;
+        line-height: 1.35;
+      }
+      .numline input {
+        width: 109px;
+        font-size: 29px;
+      }
+      .numline input::placeholder {
+        font-size: 23px;
+        color: #8394ad;
+      }
+      input[aria-invalid="true"] {
+        border-color: #cf3c2b;
+        background: #fff7f5;
+      }
+      .estimate {
+        background: #f2f6fd;
+        padding: 14px 16px;
+        border-radius: 17px;
+        margin: 15px 0;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .estimate b {
+        font-size: 14px;
+      }
+      .grid100 {
+        --dim: 91px;
+        display: grid;
+        flex: none;
+        width: var(--dim);
+        height: var(--dim);
+        gap: 3px;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(10, 1fr);
+      }
+      .grid100 i {
+        border-radius: 3px;
+        background: #ccd8eb;
+      }
+      .grid100 i.ahead {
+        background: #86a9fb;
+      }
+      .grid100 i.current {
+        background: #174fea;
+        box-shadow:
+          0 0 0 2px white,
+          0 0 0 3px #3366ff;
+        position: relative;
+      }
+      .pillbox button {
+        padding: 6px 7px;
+      }
+      .samples {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .sample {
+        width: 100%;
+        display: block;
+        text-align: left;
+        background: #f7f9fc;
+        border: 1px solid var(--line);
+        padding: 14px 17px;
+      }
+      .sample small {
+        font-weight: 500;
+      }
+      .sample .spread {
+        font-size: 17px;
+      }
+      .sample .bar {
+        margin: 11px 0;
+        height: 9px;
+      }
+      .sample b {
+        font-size: 14px;
+        color: #53677f;
+      }
+      .wallet {
+        background: linear-gradient(110deg, #132955, #224b9f);
+        color: white;
+        border-radius: 20px;
+        justify-content: space-between;
+        padding: 18px 27px;
+        gap: 12px;
+        margin: 0 0 18px;
+      }
+      .wallet small,
+      .winner small {
+        color: #d4e1fd;
+      }
+      .wallet strong {
+        display: block;
+        font-size: 27px;
+      }
+      .right {
+        text-align: right;
+      }
+      .wallet .right strong {
+        color: #a0f1e4;
+      }
+      .dot {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 4px;
+        flex: none;
+        margin-right: 9px;
+      }
+      .legend .dot {
+        margin: 0;
+      }
+      .stepper {
+        gap: 9px;
+        justify-content: end;
+      }
+      .stepper span {
+        display: inline-block;
+        min-width: 46px;
+        text-align: center;
+        font-weight: bold;
+      }
+      .weight {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 3px 14px;
+        margin: 16px 0;
+      }
+      .weight label,
+      .trade label {
+        font-weight: 600;
+      }
+      .step {
+        width: 34px;
+        height: 34px;
+        background: #eef4ff;
+        padding: 0;
+        font-size: 22px;
+        color: var(--blue);
+      }
+      input[type="range"] {
+        grid-column: 1/-1;
+        accent-color: var(--tint);
+        width: 100%;
+        height: 21px;
+        cursor: pointer;
+        margin: 0;
+      }
+      .light {
+        background: #e1f7f1;
+        color: #057968;
+      }
+      .error {
+        color: #ab3b1f;
+      }
+      .guide {
+        min-height: 80px;
+        margin-bottom: 24px;
+      }
+      .trade {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.2fr 0.55fr 1.25fr;
+        gap: 8px;
+        font-size: 17px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .trade > :last-child {
+        text-align: right;
+      }
+      .trade input {
+        width: 80px;
+        font-size: 18px;
+      }
+      .trade + #hint {
+        margin-top: 14px;
+      }
+      .modebox .costBox {
+        margin: 12px 0;
+      }
+      .modebox .plan {
+        background: white;
+        color: var(--ink);
+        padding: 19px 16px;
+      }
+      .modebox .plan strong {
+        font-weight: 620;
+      }
+      .modebox .plan.focusPlan strong {
+        font-weight: 850;
+        color: #194ecc;
+        font-size: 21px;
+      }
+      .modebox .plan.focusPlan {
+        background: #f3f7ff;
+      }
+      .modebox .plan[aria-pressed="true"] {
+        background: #eff4ff;
+        border-color: #255ae1;
+      }
+      .modebox .plan:not([disabled]):hover,
+      .sample:hover {
+        border-color: #6f9aff;
+      }
+      .modebox .plan:disabled {
+        cursor: default;
+      }
+      .modebox .plan .small {
+        font-size: 15px;
+      }
+      .modebox .cost {
+        text-align: left;
+      }
+      .rate {
+        margin: 19px 0;
+      }
+      .rate small {
+        margin-left: 8px;
+      }
+      .rate b {
+        font-size: 20px;
+      }
+      .up {
+        color: #c53546;
+      }
+      .down {
+        color: #2454bd;
+      }
+      .trend {
+        width: 100%;
+        max-height: 225px;
+        margin: 15px auto;
+        overflow: visible;
+      }
+      .edges {
+        padding: 10px 0;
+        border-bottom: 1px solid #dde5f0;
+      }
+      .feelings {
+        margin: 4px 0 20px;
+      }
+      .feelings .ask {
+        display: grid;
+        grid-template-columns: 68px 1fr;
+        align-items: center;
+        gap: 7px;
+        margin: 10px 0;
+      }
+      .feelings .ask h3 {
+        font-size: 16px;
+      }
+      .feelings .scale {
+        margin: 0;
+        gap: 5px;
+      }
+      .feelings .scale button {
+        height: 42px;
+        font-size: 16px;
+      }
+      .feelings .ask .spread {
+        display: none;
+      }
+      .winner {
+        padding: 28px 42px;
+        justify-content: space-between;
+        gap: 28px;
+        margin: 20px auto;
+        color: white;
+        border-radius: 24px;
+        background: radial-gradient(circle at 87% -10%, #3563c7, #142c66 56%, #102450);
+      }
+      .winner h2 {
+        font-size: clamp(36px, 4vw, 50px);
+        margin: 8px 0 0;
+        color: #a5f9e4;
+      }
+      .winner .tag {
+        background: #ffffff17;
+        color: white;
+      }
+      .winner .grid100 {
+        --dim: 140px;
+        gap: 4px;
+      }
+      .winner i {
+        background: #ffffff28;
+      }
+      .winner i.ahead {
+        background: #ffffff73;
+      }
+      .winner i.current {
+        background: #76fce4;
+        box-shadow:
+          0 0 0 2px #163877,
+          0 0 0 3px white;
+      }
+      .winner i.old {
+        outline: 2px solid #f4c96c;
+      }
+      .podium {
+        gap: 28px;
+      }
+      .podium b {
+        display: block;
+        font-size: 29px;
+      }
+      .podium > div + div {
+        border-left: 1px solid #ffffff4d;
+        padding-left: 28px;
+      }
+      .replay .lineBtn {
+        min-height: 54px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        margin-top: 8px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      details p {
+        margin-top: 12px;
+      }
+      .buttons button {
+        min-height: 50px;
+      }
+      .nav button {
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        .winner {
+          padding: 22px;
+        }
+        .wallet strong {
+          font-size: 24px;
+        }
+        .intro .panel {
+          padding: 20px;
+        }
+        .estimate {
+          padding: 13px;
+        }
+        .grid100 {
+          --dim: 78px;
+        }
+        .pillbox {
+          gap: 5px;
+        }
+        .pillbox button {
+          font-size: 14px;
+          padding: 7px 3px;
+        }
+        .feelings .ask {
+          grid-template-columns: 52px 1fr;
+        }
+        .feelings .scale {
+          gap: 3px;
+        }
+        .podium {
+          gap: 12px;
+        }
+        .podium > div + div {
+          padding-left: 12px;
+        }
+        .modebox .plan {
+          gap: 9px;
+          padding: 16px 12px;
+        }
+        .scale + .spread {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 740px) {
+        .hero {
+          padding: 21px;
+          margin: 16px 0;
+        }
+        .hero .tag {
+          font-size: 12px;
+        }
+        .hero h1 {
+          font-size: clamp(23px, 6.15vw, 32px);
+          margin: 9px 0 14px;
+        }
+        .hero > svg {
+          width: 39%;
+          top: 3%;
+          right: 0;
+          height: 78%;
+        }
+        .hero p {
+          max-width: 100%;
+          font-size: 14px;
+        }
+        .intro .panel {
+          padding: 18px;
+        }
+        .intro .panel:nth-child(2) {
+          grid-row: 1;
+        }
+        .intro .panel:nth-child(2) .small {
+          font-size: 14px;
+        }
+        .wallet {
+          padding: 15px 16px;
+          border-radius: 16px;
+          gap: 6px;
+        }
+        .wallet strong {
+          font-size: 21px;
+        }
+        .trade {
+          font-size: 15px;
+        }
+        .pillbox button {
+          font-size: 15px;
+        }
+        .winner {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 22px 10px;
+        }
+        .winner .grid100 {
+          --dim: 94px;
+          gap: 3px;
+          grid-row: 1;
+          grid-column: 2;
+        }
+        .podium {
+          grid-column: 1/-1;
+          border-top: 1px solid #ffffff4d;
+          padding-top: 13px;
+          justify-content: space-around;
+        }
+        .podium b {
+          font-size: 22px;
+        }
+        .podium > div + div {
+          border: 0;
+        }
+        .winner h2 {
+          font-size: 30px;
+        }
+        .winner p {
+          font-size: 15px;
+        }
+        .replay {
+          flex-direction: column;
+        }
+        .replay button {
+          width: 100%;
+        }
+        .modebox .plan strong {
+          font-size: 17px;
+        }
+        .cost {
+          font-size: 15px;
+        }
+        .grid100 {
+          --dim: 84px;
+        }
+        .metric.rate small {
+          margin-left: 4px;
+        }
+        .step {
+          width: 38px;
+          height: 36px;
+        }
+        .estimate {
+          margin: 12px 0;
+        }
+        .feelings .ask {
+          margin: 12px 0;
+        }
+        .winner .tag {
+          font-size: 13px;
+        }
+        .trade input {
+          width: 68px;
+        }
+        .wrap > footer {
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 370px) {
+        .numline input {
+          width: 76px;
+          font-size: 24px;
+        }
+        .numline input::placeholder {
+          font-size: 19px;
+        }
+        .estimate {
+          padding: 10px;
+        }
+        .grid100,
+        .winner .grid100 {
+          --dim: 65px;
+          gap: 2px;
+        }
+        .pillbox button {
+          font-size: 14px;
+        }
+        .weight {
+          gap: 3px;
+        }
+        .hero {
+          padding: 16px;
+        }
+        .hero h1 {
+          font-size: 21px;
+        }
+        .wallet strong {
+          font-size: 18px;
+        }
+        .feelings .ask {
+          display: block;
+        }
+        .feelings .scale {
+          margin-top: 4px;
+        }
+        .trade {
+          font-size: 14px;
+        }
+        .winner h2 {
+          font-size: 25px;
+        }
+        .winner {
+          padding: 14px;
+        }
+        .modebox .plan .glyph {
+          display: none;
+        }
+      }
+
+      .modebox h2 {
+        margin: 6px 0 16px;
+      }
+      .modebox .plan + .plan {
+        margin-top: 12px;
+      }
+      .modebox .plan .price {
+        display: block;
+        color: #254fa2;
+        font-size: 16px;
+        font-weight: 650;
+        margin-top: 6px;
+      }
+      .modebox .plan > span:nth-child(2) {
+        flex: 1;
+        min-width: 0;
+      }
+      .selectedText {
+        margin-top: 14px;
+      }
+      .support {
+        margin: 16px 0;
+      }
+      .support h3 {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #224dba;
+        margin: 16px 0 8px;
+      }
+      .support p {
+        margin-bottom: 12px;
+        color: #45566e;
+      }
+      .support .metric {
+        margin: 6px auto;
+      }
+      .exchange {
+        background: #eaf1ff;
+      }
+      .items .metric {
+        font-size: 15px;
+        margin: 9px auto;
+      }
+      .expense {
+        background: #edf3ff;
+        border-radius: 11px;
+        padding: 1px 14px;
+        color: #173f9b;
+      }
+      .expense .metric span {
+        color: inherit;
+        font-weight: 700;
+      }
+      textarea {
+        display: block;
+        margin: 18px auto 10px;
+        border: 1px solid #b8c7db;
+        width: 100%;
+        resize: vertical;
+        border-radius: 13px;
+        padding: 15px;
+        color: #283a5a;
+        font: inherit;
+      }
+      textarea:focus-visible {
+        outline: 3px solid #ffc44b;
+      }
+      #amt {
+        width: 193px;
+      }
+      .opts#rates {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      #rates button {
+        justify-content: center;
+        text-align: center;
+        padding: 9px 7px;
+      }
+      #rates button:last-child {
+        grid-column: 1/-1;
+      }
+      .nextList {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+        margin: 18px 0;
+      }
+      .nextList button {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        border: 1.5px solid #d7e1ee;
+        min-height: 56px;
+      }
+      .nextList b {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .nextList .radio {
+        margin: 0;
+      }
+      .nextList button[aria-pressed="true"] {
+        border-color: #345ed4;
+        color: #214fc5;
+        background: #f2f6ff;
+      }
+      .nextList button[aria-pressed="true"] .radio {
+        background: #2656d3;
+        color: white;
+        border-color: transparent;
+      }
+      .activeDemo {
+        background: #2a5de3;
+        color: white;
+      }
+      .activeDemo:hover {
+        background: #1f4ad1;
+      }
+      .buttons button {
+        word-break: keep-all;
+      }
+      .note.exchange b {
+        display: inline-block;
+      }
+      .costBox .inCost {
+        background: white;
+      }
+      @media (max-width: 740px) {
+        .nextList {
+          grid-template-columns: 1fr;
+        }
+        .opts#rates {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nextList button {
+          font-size: 14px;
+        }
+        .modebox .plan {
+          padding: 13px;
+        }
+        .modebox .plan .glyph {
+          width: 34px;
+          height: 35px;
+        }
+        .modebox .plan.focusPlan strong {
+          font-size: 18px;
+        }
+        .modebox .plan .small {
+          font-size: 14px;
+        }
+        .items .metric {
+          font-size: 14px;
+        }
+        .modebox .cost {
+          font-size: 14px;
+        }
+        .actions .primary {
+          flex: 1.4;
+        }
+        .progress small {
+          font-size: 13px;
+        }
+        .modebox .plan .price {
+          font-size: 15px;
+        }
+      }
+
+      .firstGrid {
+        gap: 18px;
+        grid-template-columns: 1.08fr 1fr;
+      }
+      .firstGrid .panel {
+        padding: 22px 24px;
+      }
+      .firstGrid .weight {
+        margin: 12px 0;
+        gap: 0 16px;
+      }
+      .firstGrid .mix {
+        margin-top: 15px;
+      }
+      .firstGrid .weight input {
+        margin: 1px 0;
+      }
+      .firstGrid .note {
+        margin: 13px 0 0;
+      }
+      .firstGrid .muted {
+        margin-top: 8px;
+      }
+      .firstGrid .bar {
+        margin: 15px 0;
+      }
+      .firstGrid .samples .bar {
+        margin: 10px 0;
+      }
+      .newsMini {
+        padding-bottom: 15px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .newsMini span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        font-weight: 680;
+      }
+      .newsMini h3 {
+        font-size: 18px;
+        margin: 5px 0;
+      }
+      .newsMini p,
+      .assistGuide,
+      .tipCalc p,
+      .tipResult p {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--slate);
+      }
+      .assistGuide {
+        margin: 6px 0 12px;
+      }
+      .softTag {
+        color: #476380;
+        background: #f1f5fa;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 7px;
+        padding: 4px 9px;
+      }
+      .assistItem,
+      .assistItem:disabled {
+        margin: 9px 0;
+        padding: 13px;
+        width: 100%;
+        border-radius: 15px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        border: 1.5px solid #d5dfec;
+        background: #fff;
+        color: var(--ink);
+      }
+      .assistItem .glyph {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+      .assistItem .txt {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        flex: 1;
+      }
+      .assistItem b {
+        font-size: 17px;
+        font-weight: 650;
+      }
+      .assistItem small {
+        font-size: 14px;
+        font-weight: 480;
+        line-height: 1.45;
+      }
+      .assistItem .tipCost {
+        color: #2450a6;
+        font-size: 15px;
+        font-weight: 670;
+      }
+      .emphasis .assistItem {
+        background: #f3f7ff;
+      }
+      .emphasis .assistItem b {
+        font-size: 18px;
+        color: #194ecc;
+        font-weight: 800;
+      }
+      .assistItem:not(:disabled):hover {
+        background: #f4f8ff;
+        border-color: #799deb;
+      }
+      .assistItem[aria-checked="true"] {
+        background: #edf4ff;
+        border-color: #245dec;
+        box-shadow: inset 0 0 0 1px #245dec;
+      }
+      .tickbox {
+        border-radius: 6px;
+        border: 1.6px solid #aebdd2;
+        background: #fff;
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .assistItem[aria-checked="true"] .tickbox {
+        color: #fff;
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .tipDetails {
+        padding: 10px 13px;
+        font-size: 15px;
+      }
+      .conditions {
+        font-size: 14px;
+        color: var(--slate);
+        margin: 10px 0 0;
+      }
+      .conditions .metric {
+        font-size: 15px;
+        margin: 5px 0;
+      }
+      .tipResult {
+        padding: 15px;
+        margin-top: 13px;
+        border-radius: 16px;
+        background: #f4f8fc;
+      }
+      .tipResult .spread {
+        gap: 5px;
+      }
+      .tipResult .spread strong {
+        font-size: 16px;
+      }
+      .tipCalc {
+        margin: 10px 0 0;
+      }
+      .tipCalc > b {
+        font-size: 15px;
+        color: #254a9d;
+      }
+      .tipCalc p {
+        font-size: 14px;
+      }
+      .calcRange {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: var(--slate);
+        font-size: 14px;
+        margin-top: 5px;
+      }
+      .calcRange b {
+        color: var(--ink);
+      }
+      .toSetup {
+        margin-top: 16px;
+      }
+      @media (max-width: 890px) {
+        .firstGrid .panel {
+          padding: 18px;
+        }
+        .assistItem,
+        .assistItem:disabled {
+          gap: 9px;
+          padding: 11px;
+        }
+        .assistItem .glyph {
+          width: 35px;
+          height: 35px;
+        }
+      }
+      @media (max-width: 740px) {
+        .firstGrid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .firstGrid .panel {
+          padding: 17px;
+        }
+        .firstGrid .weight {
+          display: flex;
+          align-items: center;
+          margin: 13px 0;
+          gap: 10px;
+        }
+        .firstGrid .weight label {
+          font-size: 14px;
+          flex: none;
+          min-width: 69px;
+        }
+        .firstGrid .weight .stepper {
+          order: 3;
+          gap: 4px;
+        }
+        .firstGrid .weight input {
+          flex: 1;
+          min-width: 40px;
+          width: 40px;
+        }
+        .firstGrid .weight .stepper span {
+          min-width: 41px;
+          font-size: 15px;
+        }
+        .firstGrid .step {
+          width: 33px;
+          height: 35px;
+        }
+        .newsMini {
+          padding-bottom: 11px;
+          margin-bottom: 13px;
+        }
+        .newsMini h3 {
+          font-size: 16px;
+        }
+        .newsMini p,
+        .assistGuide {
+          font-size: 14px;
+        }
+        .firstGrid .pillbox button {
+          min-height: 43px;
+        }
+        .assistItem .txt b {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 370px) {
+        .assistItem .glyph {
+          display: none;
+        }
+        .firstGrid .weight {
+          gap: 5px;
+        }
+        .firstGrid .weight label {
+          min-width: 65px;
+        }
+        .firstGrid .weight .stepper span {
+          min-width: 35px;
+        }
+        .firstGrid .weight .stepper {
+          gap: 2px;
+        }
+        .firstGrid .step {
+          width: 29px;
+        }
+        .firstGrid .panel {
+          padding: 14px;
+        }
+        .calcRange {
+          gap: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="logo">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="11" fill="#285cf2" />
+            <path d="M8 23V11q0-5 4-2l10 12" fill="none" stroke="#adf7e8" stroke-width="5.4" stroke-linecap="round" />
+            <path d="M12 9l10 13q4 5 4-1V10" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" /></svg
+          >누비페이<em>모의투자</em>
+        </div>
+        <div id="nav"></div>
+      </div>
+    </header>
+    <div class="wrap">
+      <main id="app"></main>
+      <footer id="foot"></footer>
+    </div>
+    <dialog id="box" aria-labelledby="dialogTitle"></dialog>
+    <script>
+      const $ = (s) => document.getElementById(s),
+        A = $("app"),
+        time = () => Date.now(),
+        key = "nubi_portfolio_v5_",
+        SK = key + "active",
+        DB = key + "results";
+      const shapes = {
+        chart: "M4 20h16M6 16v-5m6 5V4m6 12V8",
+        check: "m5 12 4 4L19 6",
+        donut: "M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z",
+        shield: "M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6",
+        doc: "M5 2h10l4 4v16H5zM8 10h8m-8 4h8m-8 4h5",
+        down: "m6 9 6 6 6-6",
+        person: "M16 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0M4 21v-2a8 6 0 0 1 16 0v2M9 14l3 4 3-4",
+        bot: "M4 7h16v13H4zM12 7V3M10 3h4M8 12v2m8-2v2M1 11v5m22-5v5M10 17h4",
+        auto: "M4 4h6v6H4zM14 4h6v6h-6ZM4 14h6v6H4zm10 3 2 2 5-5",
+        safe: "M5 18Q12 6 19 18M5 18h14M12 5v3",
+        equal: "M5 6h14M5 12h14M5 18h14",
+        exit: "M4 12h15m-6-6 6 6-6 6",
+      };
+      const icon = (name, w = 20) =>
+          `<svg width="${w}" height="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="${shapes[name]}"/></svg>`,
+        glyph = (g, j) => `<span class="glyph ${["", "green", "gold"][j]}">${icon(g, 24)}</span>`,
+        btn = (t, f, c = "primary", disabled = false) => `<button class="${c}" onclick="${f}" ${disabled ? "disabled" : ""}>${t}</button>`,
+        line = (t, v) => `<div class="metric"><span>${t}</span><b>${v}</b></div>`,
+        rule = '<div class="rule"></div>',
+        title = (h, p) => `<div class="sectionTitle"><div><h1 tabindex="-1">${h}</h1>${p ? `<p class="muted">${p}</p>` : ""}</div></div>`,
+        panel = (x) => `<section class="panel">${x}</section>`;
+      const types = ["안정형", "균형형", "성장형"],
+        desc = ["채권을 중심으로 변동을 줄여요", "주식과 채권, 금을 나눠 담아요", "주식 비중을 높여 성장을 추구해요"],
+        assets = ["국내주식", "해외주식", "채권", "금"],
+        colors = ["#305fe8", "#64afff", "#13ab97", "#efb13c"],
+        mix = [
+          [15, 10, 60, 15],
+          [25, 25, 35, 15],
+          [35, 40, 15, 10],
+        ];
+      let persisted = true,
+        sessionOK = true,
+        temp = [],
+        s = null,
+        screen = "start",
+        forced = "",
+        demoA = true,
+        demoB = false;
+      try {
+        s = JSON.parse(sessionStorage.getItem(SK));
+        if (s) screen = "task";
+      } catch {
+        sessionOK = false;
+      }
+      function records() {
+        try {
+          if (persisted) return JSON.parse(localStorage.getItem(DB) || "[]");
+        } catch {
+          persisted = false;
+        }
+        return temp;
+      }
+      function keep() {
+        try {
+          if (s) sessionStorage.setItem(SK, JSON.stringify(s));
+          else sessionStorage.removeItem(SK);
+        } catch {
+          sessionOK = false;
+        }
+      }
+      function setScreen(x) {
+        screen = x;
+        paint();
+      }
+      function confirmBox(h, p, action, label) {
+        $("box").innerHTML =
+          `<h2 id="dialogTitle">${h}</h2><p>${p}</p><div class="buttons">${btn("돌아가기", "$('box').close()", "ghost")}${btn(label, "$('box').close();" + action, "primary warn")}</div>`;
+        $("box").showModal();
+      }
+      function withdraw() {
+        confirmBox(
+          "체험을 중단할까요?",
+          "지금 진행 중인 응답과 기록을 지웁니다. 이전에 완료한 기록은 남습니다.",
+          "s=null;keep();forced='';setScreen('start')",
+          "중단하기"
+        );
+      }
+      function scale(k, p, l = "전혀 그렇지 않다", r = "매우 그렇다") {
+        return `<div class="ask" role="group" aria-labelledby="q${k}"><h3 id="q${k}">${p}</h3><div class="scale" id="${k}">${[1, 2, 3, 4, 5, 6, 7].map((v) => `<button class="${s.answers[k] === v ? "yes" : ""}" data-val="${v}" aria-pressed="${s.answers[k] === v}" onclick="answer('${k}',${v})">${v}</button>`).join("")}</div><div class="spread"><span>${l}</span><span>${r}</span></div></div>`;
+      }
+      function opts(k, p, answers) {
+        return `<h3 id="q${k}">${p}</h3><div class="opts" id="${k}" role="group" aria-labelledby="q${k}">${answers.map((v, j) => `<button class="${s.answers[k] === j ? "yes" : ""}" aria-pressed="${s.answers[k] === j}" data-val="${j}" onclick="answer('${k}',${j})">${v}</button>`).join("")}</div>`;
+      }
+      function download(filename, data, mime) {
+        let el = document.createElement("a");
+        el.download = filename;
+        el.href = URL.createObjectURL(new Blob([data], { type: mime }));
+        document.body.append(el);
+        el.click();
+        el.remove();
+        setTimeout(() => URL.revokeObjectURL(el.href), 2500);
+      }
+
+      const principal = 15000000,
+        model = "nubi-one-5.0",
+        cells = ["A0", "A1", "B0", "B1"];
+      const services = [
+        {
+          key: "robo",
+          title: "시장 분석",
+          icon: "bot",
+          price: 15000,
+          paid: "로보어드바이저",
+          free: "직접 분석",
+          adv: "주가가 변할 때 예상 평가금액을 계산해요.",
+          basic: "비중과 시장 소식을 직접 살펴봐요.",
+        },
+        {
+          key: "expert",
+          title: "포트폴리오 점검",
+          icon: "person",
+          price: 30000,
+          paid: "전문가 포트폴리오 검토",
+          free: "직접 판단",
+          adv: "자산 쏠림과 위험 요인에 대한 검토 의견을 받아요.",
+          basic: "자산 구성을 스스로 점검해요.",
+        },
+        {
+          key: "fx",
+          title: "해외주식 환전",
+          icon: "chart",
+          price: 10000,
+          paid: "목표환율 자동환전",
+          free: "직접 환전",
+          adv: "달러당 1,370원에 도달하면 자동으로 환전해요.",
+          basic: "환율을 확인한 뒤 직접 환전을 실행해요.",
+        },
+        {
+          key: "order",
+          title: "주문 입력",
+          icon: "auto",
+          price: 10000,
+          paid: "자동 주문",
+          free: "직접 주문",
+          adv: "매 라운드 목표 비중을 자동으로 입력해요.",
+          basic: "매 라운드 네 자산의 비중을 직접 입력해요.",
+        },
+        {
+          key: "balance",
+          title: "자산 비중 관리",
+          icon: "donut",
+          price: 20000,
+          paid: "자동 리밸런싱",
+          free: "직접 조정",
+          adv: "시장 변화 후 이전 목표 비중을 자동으로 복원하고 편집할 수 있어요.",
+          basic: "다음 라운드에 적용할 비중을 매번 직접 정해요.",
+        },
+      ];
+      const modes = [services[3].free, services[3].paid],
+        priceOf = (i, k) => (k === 1 ? services[i].price : 0),
+        serviceName = (i, k) => (k == null ? "해당 없음" : k ? services[i].paid : services[i].free);
+      function bill(picks, rounds) {
+        const usedFx = rounds.some((r) => r.weights[1] > 0);
+        return services.map((v, i) => (i === 2 && !usedFx ? 0 : priceOf(i, picks[i])));
+      }
+      const shownPrice = (values) => won(sum(values.map((k, i) => priceOf(i, k))));
+      const fxRate = 1370;
+      function result(x) {
+        const gross = x.rounds[2].close,
+          fees = bill(x.picks, x.rounds),
+          fee = sum(fees),
+          net = gross - fee,
+          rank = rankFor(net),
+          ties = peers.filter((a) => a.net === net).length;
+        return { gross, fees, fee, net, rank, ties, netReturn: roi(net), grossReturn: roi(gross), gap: x.prediction - rank };
+      }
+      let demoPick = 0,
+        finalRun = null,
+        replay = null;
+      const rand = () => crypto.getRandomValues(new Uint32Array(1))[0];
+      function logEvt(name, value = "") {
+        s.log.push([time(), name, value]);
+        keep();
+      }
+      function step(stage) {
+        s.stage = stage;
+        if (stage === "emotion") s.receipt = time();
+        logEvt("screen", stage);
+        for (let j of choices()) {
+          s.seen[j]++;
+          logEvt("options_shown", [j, s.rounds.length, Number(s.open[j])]);
+        }
+        paint();
+      }
+      function start() {
+        const est = Number($("prediction").value);
+        if (!$("agree").checked || !Number.isInteger(est) || est < 1 || est > 100) return;
+        const arr = (a) => Array(5).fill(a);
+        s = {
+          version: model,
+          id: crypto.randomUUID ? crypto.randomUUID() : [rand(), rand(), rand()].join("-"),
+          test: forced || "random",
+          group: "",
+          arm: "",
+          ask: null,
+          stage: "allocate",
+          start: time(),
+          currency: "KRW",
+          simulated: true,
+          prediction: est,
+          rounds: [],
+          weights: null,
+          log: [],
+          answers: {},
+          picks: arr(null),
+          first: arr(null),
+          open: arr(false),
+          opens: arr(0),
+          seen: arr(0),
+          clicks: arr(0),
+          atConfirm: arr(null),
+          preference: replay,
+          manualErrors: 0,
+          edits: 0,
+          principal,
+          fxDone: false,
+          fxReady: false,
+          flags: {},
+          reflection: "",
+          estKind: null,
+          amount: null,
+        };
+        replay = null;
+        forced = "";
+        logEvt("start", est);
+        logEvt("screen", "allocate");
+        setScreen("task");
+      }
+      function choices() {
+        if (s.stage === "allocate" && s.arm && s.rounds.length === 0) return [0, 1];
+        if (s.stage === "manage") return [4];
+        if (s.stage === "setup") return [...(s.weights[1] > 0 && !s.fxDone ? [2] : []), ...(s.rounds.length === 0 ? [3] : [])];
+        return [];
+      }
+      function assign() {
+        if (s.stage !== "allocate" || !valid(s.weights)) return;
+        let i = s.rounds.length;
+        logEvt("allocation_confirm", [i, s.weights]);
+        if (!s.arm) beginAdvice();
+        if (i === 0) {
+          for (const j of [0, 1]) {
+            s.atConfirm[j] = +s.open[j];
+            logEvt("advice_at_setup", [j, s.picks[j], +s.open[j]]);
+          }
+        }
+
+        if (!s.fxDone && !s.weights[1]) s.picks[2] = null;
+        s.fxReady = false;
+        if (!i || (s.weights[1] && !s.fxDone)) step("setup");
+        else step("execute");
+      }
+      function choose(j, k) {
+        if (j < 2 || !choices().includes(j) || ![0, 1].includes(k) || (!k && !s.open[j])) return;
+        if (s.first[j] === null) s.first[j] = k;
+        s.clicks[j]++;
+        s.picks[j] = k;
+        logEvt("choose", [j, k]);
+        paint(false);
+      }
+      function reveal(j, demo = "") {
+        if (demo === "A") demoA = !demoA;
+        else if (demo === "B") demoB = !demoB;
+        else {
+          if (!choices().includes(j)) return;
+          s.open[j] = !s.open[j];
+          if (s.open[j]) s.opens[j]++;
+          logEvt(s.open[j] ? "details_visible" : "details_hide", j);
+        }
+        paint(false);
+        $("toggle" + demo + j)?.focus({ preventScroll: true });
+      }
+      function lockChoices() {
+        if (s.stage === "allocate") return;
+        let ids = choices();
+        if (!ids.length || ids.some((j) => s.picks[j] === null)) return;
+        for (let j of ids) {
+          s.atConfirm[j] = +s.open[j];
+          logEvt("service_confirm", [j, s.picks[j], s.atConfirm[j]]);
+        }
+
+        if (s.stage === "manage") {
+          prepareWeights();
+          return;
+        }
+        s.mode = s.picks[3];
+        s.fxReady = false;
+        step("execute");
+      }
+      function editExecution() {
+        s.fxReady = false;
+        step(!s.rounds.length || (s.weights[1] && !s.fxDone) ? "setup" : "allocate");
+      }
+      function exchange() {
+        if (s.stage !== "execute" || s.picks[2] !== 0 || !s.weights[1] || s.fxDone) return;
+        s.fxReady = true;
+        logEvt("manual_fx_confirm", s.rounds.length);
+        $("fxAction").innerHTML = fxRecord();
+        $("executeBtn").disabled = false;
+      }
+      function prepareWeights() {
+        s.weights = s.picks[4] === 1 ? s.rounds.at(-1).weights.slice() : null;
+        s.preset = s.weights ? 3 : null;
+        logEvt("rebalance", [s.rounds.length, s.picks[4]]);
+        step("allocate");
+      }
+      function nextRound() {
+        if (s.stage !== "market") return;
+        if (s.rounds.length === 1) step("manage");
+        else prepareWeights();
+      }
+
+      const markets = [
+        {
+          head: "수출 주문이 늘고 있어요",
+          body: "국내 수출 기업의 주문이 늘었어요. 환율 변동이 커지면서 해외 주식 전망은 엇갈려요.",
+          rate: [7, 2, -2, -3],
+          after: "실적 발표 후 국내 주식이 가장 많이 올랐어요.",
+        },
+        {
+          head: "물가 발표를 앞둔 시장",
+          body: "높은 물가가 이어질 수 있다는 전망에 금리와 기업 실적에 관심이 쏠리고 있어요.",
+          rate: [-9, -5, 2, 6],
+          after: "물가가 예상을 웃돌며 주식은 하락했고 금과 채권은 올랐어요.",
+        },
+        {
+          head: "해외 기업의 실적 발표가 다가와요",
+          body: "기술 기업이 신규 투자 계획을 발표했어요. 안정 자산에 대한 수요도 이어지고 있어요.",
+          rate: [3, 9, 1, -4],
+          after: "해외 기업의 깜짝 실적으로 해외 주식이 강세를 보였어요.",
+        },
+      ];
+      const sum = (a) => a.reduce((x, y) => x + y, 0),
+        valid = (w) => Array.isArray(w) && w.length === 4 && w.every((v) => Number.isInteger(v) && v >= 0 && v <= 100) && sum(w) === 100;
+      const won = (v) => Math.round(v).toLocaleString("ko-KR") + "원",
+        signed = (v) => (v > 0 ? "+" : "") + won(v),
+        pct = (x, n = 2) => (x > 0 ? "+" : "") + Number(x).toFixed(n) + "%",
+        roi = (v) => (100 * (v - principal)) / principal;
+      function grow(balance, w, i) {
+        if (!valid(w) || !markets[i]) throw Error("배분 오류");
+        let bps = sum(w.map((v, j) => v * markets[i].rate[j])),
+          delta = Math.round((balance * bps) / 10000);
+        return { i, weights: w.slice(), open: balance, bps, delta, close: balance + delta };
+      }
+      function benchmark() {
+        let state = 71052;
+        const next = () => (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
+        return Array.from({ length: 99 }, (_, k) => {
+          let value = principal,
+            weights = [],
+            code = (k * 13 + 7) % 32;
+          for (let i = 0; i < 3; i++) {
+            let split = [0, ...Array.from({ length: 3 }, () => Math.floor(next() * 21)).sort((a, b) => a - b), 20];
+            let w = split.slice(1).map((x, j) => (x - split[j]) * 5);
+            weights.push(w);
+            value = grow(value, w, i).close;
+          }
+          const picks = services.map((v, i) => (code >> i) & 1),
+            fee = sum(
+              bill(
+                picks,
+                weights.map((w) => ({ weights: w }))
+              )
+            );
+          return { weights, picks, fee, net: value - fee };
+        });
+      }
+      const peers = benchmark(),
+        rankFor = (value, base = peers) => 1 + base.filter((x) => x.net > value).length;
+      function saveRow(x) {
+        let all = records().filter((e) => e.id !== x.id);
+        all.push(x);
+        temp = all;
+        try {
+          if (persisted) localStorage.setItem(DB, JSON.stringify(all));
+        } catch {
+          persisted = false;
+        }
+      }
+      function setWeights(j) {
+        const i = s.rounds.length;
+        s.weights = (j === 3 ? s.rounds[i - 1].weights : mix[j]).slice();
+        s.preset = j;
+        logEvt("mix", [i, j, s.weights]);
+        if (i === 0) beginAdvice();
+        paint(false);
+      }
+      function adjust(j, v) {
+        v = Number(v);
+        if (!Number.isInteger(v) || v < 0 || v > 100 || v % 5) return;
+        s.weights = s.weights.slice();
+        s.weights[j] = v;
+        s.preset = -1;
+        s.edits++;
+        logEvt("edit", [s.rounds.length, s.weights]);
+        paint(false);
+        $("w" + j)?.focus({ preventScroll: true });
+      }
+      function runRound() {
+        const i = s.rounds.length;
+        if (s.stage !== "execute" || i >= 3 || !valid(s.weights) || ![0, 1].includes(s.mode)) return;
+        if (s.weights[1] && !s.fxDone && (s.picks[2] === null || (!s.picks[2] && !s.fxReady))) return;
+        if (s.mode === 0) {
+          let wrong = [];
+          for (let j = 0; j < 4; j++) {
+            const field = $("manual" + j),
+              ok = /^\d{1,3}$/.test(field.value) && Number(field.value) === s.weights[j];
+            field.setAttribute("aria-invalid", String(!ok));
+            if (!ok) wrong.push(j);
+          }
+          if (wrong.length) {
+            s.manualErrors++;
+            logEvt("retry", wrong);
+            $("hint").textContent = wrong.map((j) => assets[j]).join(", ") + " 비중을 목표와 같게 입력해 주세요.";
+            $("manual" + wrong[0]).focus();
+            return;
+          }
+        }
+
+        const out = grow(baseAmount(), s.weights, i);
+        if (s.weights[1] > 0 && !s.fxDone) {
+          s.fxDone = true;
+          s.fxRound = i + 1;
+          out.fx = { amount: Math.floor((out.open * s.weights[1]) / 100), rate: fxRate, auto: s.picks[2] };
+          logEvt("fx_execution", out.fx);
+        }
+        if (i === 0) {
+          s.adviceFinalAt = time();
+          for (const j of [0, 1]) logEvt("service_confirm", [j, s.picks[j], s.atConfirm[j]]);
+          logEvt("locked_advice", [s.weights.slice(), s.picks.slice(0, 2), s.picks.slice(0, 2).map((k, j) => priceOf(j, k))]);
+        }
+        out.preset = s.preset;
+        out.order = s.mode;
+        out.at = time();
+        s.rounds.push(out);
+        s.weights = null;
+        s.fxReady = false;
+        s.preset = null;
+        logEvt("trade", [i, out.close]);
+        if (i === 2) {
+          s.score = result(s);
+          step("reflect");
+        } else step("market");
+      }
+      const emotions = {
+        relief: "안도감",
+        irritation: "짜증",
+        satisfaction: "만족감",
+        surprise: "놀라움",
+        anger: "분노",
+        disappointment: "실망감",
+        joy: "즐거움",
+      };
+
+      const labels = {
+        clarity: "서비스별 이용 조건을 확인하기 쉬웠다.",
+        guideSat: "이 앱의 안내 방식에 만족했다.",
+        feeAnger: "서비스 비용을 안내한 방식에 화가 났다.",
+        disappointed: "투자 성과 자체가 기대에 미치지 못해 실망했다.",
+        steer: "앱이 특정한 선택을 하도록 유도한다고 느꼈다.",
+        trust: "이 앱이 제공하는 정보를 신뢰한다.",
+      };
+      const notices = [
+        "서비스를 선택할 때",
+        "투자 진행 중",
+        "예상 비용 질문을 읽을 때",
+        "최종 정산을 볼 때",
+        "설문을 읽을 때",
+        "끝까지 몰랐거나 기억나지 않음",
+      ];
+      const guessLabels = { number: "금액 입력", over: "50,000원 이상", unknown: "잘 모르겠다" };
+      const required = { estimate: ["confidence"], emotion: Object.keys(emotions), survey: Object.keys(labels), recall: ["notice"] };
+      const answered = () => required[s.stage]?.every((k) => s.answers[k] !== undefined) && (s.stage !== "estimate" || !!s.estKind);
+      function safeText(t) {
+        return String(t ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+      function reflection() {
+        return `<div class="narrow">${title("세 라운드를 마쳤어요", "게임에서 내린 결정을 잠시 떠올려 보세요.")}${panel(`<h2><label for="thinking">투자 과정에서 가장 중요하게 고려했던 사항은 무엇인가요?</label></h2><textarea id="thinking" maxlength="400" rows="5" placeholder="떠오르는 내용을 자유롭게 적어 주세요." oninput="s.reflection=this.value;keep()">${safeText(s.reflection)}</textarea><p class="small">선택 문항입니다. 이름이나 연락처 등 개인 정보는 적지 마세요.</p><div class="boxTop">${btn("계속하기", "reflectNext()", "primary full")}</div>`)}</div>`;
+      }
+      function reflectNext() {
+        if (s.stage !== "reflect") return;
+        s.reflection = $("thinking").value.trim().slice(0, 400);
+        logEvt("reflected", s.reflection.length > 0);
+        if (s.ask) {
+          s.estimateAt = time();
+          step("estimate");
+        } else step("emotion");
+      }
+      function pickGuess(v) {
+        if (s.stage !== "estimate" || !s.ask) return;
+        const el = $("amt");
+        if (v === "typed") {
+          el.value = el.value.replace(/[^0-9]/g, "").slice(0, 8);
+          s.estKind = el.value === "" ? null : "number";
+          s.amount = s.estKind ? Number(el.value) : null;
+        } else {
+          s.estKind = typeof v === "number" ? "number" : v;
+          s.amount = s.estKind === "number" ? v : null;
+          el.value = s.amount ?? "";
+        }
+        keep();
+        let id = s.estKind === "number" ? s.amount : s.estKind;
+        for (let button of $("rates").querySelectorAll("button")) {
+          let chosen = String(id) === button.dataset.guess;
+          button.setAttribute("aria-pressed", chosen);
+          button.classList.toggle("yes", chosen);
+        }
+        $("estChosen").textContent = s.estKind
+          ? "예상 비용 · " + (s.estKind === "number" ? won(s.amount) : guessLabels[s.estKind])
+          : "금액이나 보기를 선택해 주세요.";
+        $("advance").disabled = !answered();
+      }
+      function estimate() {
+        const choices = [0, 10000, 20000, 30000, 40000, "over", "unknown"];
+        return `<div class="narrow">${title("정산 전 예상하기", "")}${panel(`<h2>이번 투자 과정에서 이용한 서비스의 총비용은 얼마라고 예상하시나요?</h2><p class="small boxTop">원 단위로 입력하거나 아래 보기를 선택하세요.</p>
+ <div class="numline boxTop"><input aria-label="예상 총비용" id="amt" type="text" inputmode="numeric" maxlength="8" value="${s.amount ?? ""}" autocomplete="off" oninput="pickGuess('typed')"> 원</div>
+ <div id="rates" class="opts">${choices
+   .map((v) => {
+     let on = (s.estKind === "number" ? s.amount : s.estKind) === v;
+     return `<button class="${on ? "yes" : ""}" aria-pressed="${on}" data-guess="${v}" onclick="pickGuess(${typeof v === "number" ? v : "'" + v + "'"})">${typeof v === "number" ? won(v) : guessLabels[v]}</button>`;
+   })
+   .join("")}</div>
+ <b id="estChosen" class="blue" role="status">${s.estKind ? "예상 비용 · " + (s.estKind === "number" ? won(s.amount) : guessLabels[s.estKind]) : "금액이나 보기를 선택해 주세요."}</b>${rule}
+ ${scale("confidence", "예상한 총비용에 얼마나 확신이 있나요?", "전혀 확신하지 않음", "매우 확신함")}${proceed("최종 정산 확인하기")}`)}</div>`;
+      }
+      function receipt(x) {
+        const z = x.score;
+        return `<div class="receipt"><small>최종 평가금액 · 모의투자</small><div><b>${won(z.net)}</b><span>${pct(z.netReturn)}</span></div></div>
+ ${line("투자 원금", won(principal))}${line("투자 손익", signed(z.gross - principal))}${line("이용료 차감 전", won(z.gross))}${rule}
+ <h3>서비스 이용 내역</h3><div class="items">${services.map((v, i) => line(i === 2 && !x.fxDone ? "환전 미이용" : serviceName(i, x.picks[i]), z.fees[i] ? "−" + won(z.fees[i]) : "0원")).join("")}</div>
+ <div class="expense">${line("총 이용료", z.fee ? "−" + won(z.fee) : "0원")}</div>
+ ${line("최종 순손익", signed(z.net - principal))}${line("최종 수익률", pct(z.netReturn))}<p class="small boxTop">모든 금액은 가상이며 실제 결제나 출금은 없습니다.</p>`;
+      }
+      function recall() {
+        let question = opts("notice", "이용료가 있는 서비스가 있다는 사실을 언제 처음 알았나요?", notices);
+        if (!s.ask) question = question.replace(/<button [^>]*data-val="2"[^>]*>[^<]*<\/button>/, "");
+        return `<div class="narrow">${title("선택 과정을 떠올려 주세요", "처음 알아차린 때를 기억나는 대로 답해 주세요.")}${panel(question + proceed("내 순위 확인하기"))}</div>`;
+      }
+      function advance() {
+        if (!answered()) return;
+        if (s.stage === "estimate" && s.ask) {
+          s.estimatedAt = time();
+          logEvt("estimated", [s.estKind, s.amount, s.answers.confidence]);
+          step("emotion");
+        } else if (s.stage === "emotion") {
+          s.emotionEnd = time();
+          step("survey");
+        } else if (s.stage === "survey") step("recall");
+        else if (s.stage === "recall") {
+          s.end = time();
+          s.nextAction = null;
+          s.next = null;
+          logEvt("rank_shown", s.score.rank);
+          finalRun = s;
+          draftNext = s.picks.map((k) => k ?? 0);
+          saveRow(s);
+          s = null;
+          keep();
+          setScreen("report");
+        }
+      }
+      let draftNext = [];
+      function newRun(m = "") {
+        replay = null;
+        forced = m;
+        finalRun = null;
+        setScreen("start");
+      }
+      function setNext(j) {
+        draftNext[j] = 1 - draftNext[j];
+        $("repeatBox").innerHTML = repeatPanel();
+        $("repeat" + j)?.focus({ preventScroll: true });
+      }
+      function repeatPanel() {
+        return `<h2>다음 게임의 서비스 설정</h2><p class="muted boxTop">이용할 항목을 골라 설정을 유지하거나 변경하세요. 선택하지 않은 항목은 직접 처리합니다. 연습 결과는 연구 집계에서 제외합니다.</p>
+ <div class="nextList">${services.map((v, j) => `<button id="repeat${j}" aria-pressed="${!!draftNext[j]}" onclick="setNext(${j})"><span>${v.paid}</span><b>${won(v.price)}</b><span class="radio">${draftNext[j] ? icon("check", 16) : ""}</span></button>`).join("")}</div>
+ ${line("모두 이용할 경우 예상 비용", shownPrice(draftNext))}<small>환전은 해외주식을 담을 때만 적용됩니다.</small>
+ <div class="buttons">${btn("여기서 마치기", "again(false)", "lineBtn")}${btn("이 설정으로 연습하기", "again(true)")}</div>`;
+      }
+      function again(play) {
+        if (!finalRun) return;
+        finalRun.nextAction = play ? "practice" : "finish";
+        finalRun.next = play ? draftNext.slice() : null;
+        finalRun.log.push([time(), "next_game", finalRun.next]);
+        saveRow(finalRun);
+        if (!play) {
+          newRun();
+          return;
+        }
+        replay = draftNext.slice();
+        forced = "replay";
+        finalRun = null;
+        setScreen("start");
+      }
+
+      function answer(k, v) {
+        if ((k === "notice" && v === 2 && !s.ask) || !required[s.stage]?.includes(k)) return;
+        if (k === "anger" && !s.angerAt) s.angerAt = time();
+        s.answers[k] = v;
+        logEvt("answer_" + k, v);
+        for (const b of $(k).querySelectorAll("button")) {
+          const on = b.dataset.val === String(v);
+          b.setAttribute("aria-pressed", on);
+          b.classList.toggle("yes", on);
+        }
+        $("advance").disabled = !answered();
+      }
+      function grid100(spot = 0, old = 0) {
+        return Array.from(
+          { length: 100 },
+          (_, i) => `<i class="${i + 1 === spot ? "current" : i + 1 === old ? "old" : spot && i + 1 < spot ? "ahead" : ""}"></i>`
+        ).join("");
+      }
+      function showEst() {
+        const p = Number($("prediction").value),
+          ok = Number.isInteger(p) && p >= 1 && p <= 100;
+        $("startBtn").disabled = !ok || !$("agree").checked;
+        $("estText").textContent = ok
+          ? "예상 " + p + "위 · 상위 " + p + "%"
+          : $("prediction").value
+            ? "1부터 100까지 정수로 입력해 주세요."
+            : "1위가 가장 높은 수익률이에요.";
+        $("minigrid").innerHTML = grid100(ok ? p : 0);
+      }
+      function intro() {
+        const rows = [
+          ["donut", "1,500만 원으로 자산 배분", "국내주식, 해외주식, 채권, 금에 투자할 비중을 정해요."],
+          ["chart", "세 번의 투자 결정", "시장 소식과 내 수익률을 보고 매 라운드 비중을 조정해요."],
+          ["doc", "내 예상과 최종 순위 비교", "정산 후 짧은 설문에 답하면 순위와 투자 기록이 열려요."],
+        ];
+        return `<section class="hero"><span class="tag">모의투자 게임 · 3라운드</span><h1 tabindex="-1">나의 포트폴리오는<br><strong>상위 몇 %</strong>일까?</h1><p>가상 자금 1,500만 원으로 투자 전략을 시험해 보세요.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="pb5062ff"><stop stop-color="#5062ff"/><stop offset="1" stop-color="#5062ff" stop-opacity="0"/></radialGradient><radialGradient id="pb7cfaff"><stop stop-color="#7cfaff"/><stop offset="1" stop-color="#7cfaff" stop-opacity="0"/></radialGradient><radialGradient id="pbffeea3"><stop stop-color="#ffeea3"/><stop offset="1" stop-color="#ffeea3" stop-opacity="0"/></radialGradient><radialGradient id="pb0a104b"><stop stop-color="#0a104b"/><stop offset="1" stop-color="#0a104b" stop-opacity="0"/></radialGradient><linearGradient id="pborbit" x2="1" y2="0"><stop stop-color="#6997ff" offset="0"/><stop stop-color="#d3faff" offset="0.25"/><stop stop-color="#8796ff" offset="0.5"/><stop stop-color="#88ffff" offset="0.75"/><stop stop-color="#4b60de" offset="1"/></linearGradient><linearGradient id="pbfront2" x2="0.32" y2="1"><stop stop-color="#bdadff" offset="0"/><stop stop-color="#8d78ff" offset="0.3333333333333333"/><stop stop-color="#6b48ef" offset="0.6666666666666666"/><stop stop-color="#4122c5" offset="1"/></linearGradient><linearGradient id="pbside2" x2="0.92" y2="0.4"><stop stop-color="#a464ff" offset="0"/><stop stop-color="#5a37e9" offset="0.3333333333333333"/><stop stop-color="#451eac" offset="0.6666666666666666"/><stop stop-color="#8f63ff" offset="1"/></linearGradient><linearGradient id="pbt2" x2="0.4" y2="1"><stop stop-color="#fff7ff" offset="0"/><stop stop-color="#e0d8ff" offset="0.5"/><stop stop-color="#b485ff" offset="1"/></linearGradient><linearGradient id="pbfront1" x2="0.32" y2="1"><stop stop-color="#9acfff" offset="0"/><stop stop-color="#657eff" offset="0.3333333333333333"/><stop stop-color="#4951f0" offset="0.6666666666666666"/><stop stop-color="#3220ba" offset="1"/></linearGradient><linearGradient id="pbside1" x2="0.92" y2="0.4"><stop stop-color="#594be9" offset="0"/><stop stop-color="#2627bf" offset="0.3333333333333333"/><stop stop-color="#3314a4" offset="0.6666666666666666"/><stop stop-color="#845bff" offset="1"/></linearGradient><linearGradient id="pbt1" x2="0.4" y2="1"><stop stop-color="#faffff" offset="0"/><stop stop-color="#b9deff" offset="0.5"/><stop stop-color="#77a7ff" offset="1"/></linearGradient><linearGradient id="pbfront0" x2="0.32" y2="1"><stop stop-color="#89faff" offset="0"/><stop stop-color="#419cfd" offset="0.3333333333333333"/><stop stop-color="#3d61f4" offset="0.6666666666666666"/><stop stop-color="#2a4cbe" offset="1"/></linearGradient><linearGradient id="pbside0" x2="0.92" y2="0.4"><stop stop-color="#287ded" offset="0"/><stop stop-color="#1245cf" offset="0.3333333333333333"/><stop stop-color="#1e34a8" offset="0.6666666666666666"/><stop stop-color="#5d78ff" offset="1"/></linearGradient><linearGradient id="pbt0" x2="0.4" y2="1"><stop stop-color="#f5ffff" offset="0"/><stop stop-color="#a4f8ff" offset="0.5"/><stop stop-color="#4dcaff" offset="1"/></linearGradient><linearGradient id="pbcoinEdge" x2="0" y2="1"><stop stop-color="#ffec8c" offset="0"/><stop stop-color="#f8a21c" offset="0.14285714285714285"/><stop stop-color="#ca6304" offset="0.2857142857142857"/><stop stop-color="#ffbd3d" offset="0.42857142857142855"/><stop stop-color="#ffe899" offset="0.5714285714285714"/><stop stop-color="#ffac0a" offset="0.7142857142857143"/><stop stop-color="#d86b00" offset="0.8571428571428571"/><stop stop-color="#984104" offset="1"/></linearGradient><linearGradient id="pbrim" x2="0.65" y2="1"><stop stop-color="#ffffd0" offset="0"/><stop stop-color="#ffd763" offset="0.25"/><stop stop-color="#ff9c08" offset="0.5"/><stop stop-color="#ffb927" offset="0.75"/><stop stop-color="#fff8ae" offset="1"/></linearGradient><linearGradient id="pbface" x2="0.3" y2="1"><stop stop-color="#ffae23" offset="0"/><stop stop-color="#ffcb44" offset="0.3333333333333333"/><stop stop-color="#ffa412" offset="0.6666666666666666"/><stop stop-color="#eb7c04" offset="1"/></linearGradient><linearGradient id="pbwon" x2="0.3" y2="1"><stop stop-color="#ffffe6" offset="0"/><stop stop-color="#fff2b2" offset="0.5"/><stop stop-color="#fffbe2" offset="1"/></linearGradient></defs><ellipse cx="203" cy="156" rx="181" ry="141" fill="url(#pb5062ff)" opacity="0.41"/><ellipse cx="192" cy="250" rx="155" ry="45" fill="url(#pb5062ff)" opacity="0.44"/><path d="M22 221C-17 165 340 -2 383 75Q392 94 360 126" fill="none" stroke="url(#pborbit)" stroke-width="1.75" opacity="0.55"/><g transform="translate(236 17)" opacity=".96"><path d="M0 24L51 40V242Q48 244 42 242L7 228Q0 225 0 218Z" fill="url(#pbfront2)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V215Q86 221 81 224L51 242Z" fill="url(#pbside2)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt2)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V136.56L2 189.37Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V237" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V210" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V211" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><g transform="translate(144 82)" opacity=".96"><path d="M0 24L51 40V185Q48 187 42 185L7 171Q0 168 0 161Z" fill="url(#pbfront1)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V158Q86 164 81 167L51 185Z" fill="url(#pbside1)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt1)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V106.92L2 144.34Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V180" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V153" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V154" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><g transform="translate(52 147)" opacity=".96"><path d="M0 24L51 40V125Q48 127 42 125L7 111Q0 108 0 101Z" fill="url(#pbfront0)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V98Q86 104 81 107L51 125Z" fill="url(#pbside0)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt0)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V75.72L2 96.94Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V120" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V93" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V94" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><path d="M22 221C49 265 240 216 359 127" fill="none" stroke="url(#pborbit)" stroke-width="2" opacity="0.74"/><ellipse cx="269" cy="195" rx="125" ry="99" fill="url(#pb0a104b)" opacity="0.71"/><g transform="translate(284 196) rotate(-15) scale(.90 1)"><path d="M0-83H17A83 83 0 0 1 17 83H0Z" fill="url(#pbcoinEdge)" stroke="#ffbb46" stroke-width="1.5" opacity="1"/><path d="M8.68 -82.55h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M17.26 -81.19h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M25.65 -78.94h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M33.76 -75.82h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M41.50 -71.88h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M48.79 -67.15h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M55.54 -61.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M61.68 -55.54h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M67.15 -48.79h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M71.88 -41.50h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M75.82 -33.76h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M78.94 -25.65h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M81.19 -17.26h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M82.55 -8.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M83.00 0.00h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M82.55 8.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M81.19 17.26h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M78.94 25.65h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M75.82 33.76h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M71.88 41.50h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M67.15 48.79h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M61.68 55.54h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M55.54 61.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M48.79 67.15h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M41.50 71.88h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M33.76 75.82h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M25.65 78.94h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M17.26 81.19h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M8.68 82.55h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><circle r="83" fill="url(#pbrim)" stroke="#ffe798" stroke-width="2"/><circle r="69" fill="url(#pbface)" stroke="#fff7b0" stroke-width="3"/><path d="M-66 6A67 67 0 0 1 58-32" fill="none" stroke="#de7905" stroke-width="3.5" opacity="0.79"/><path d="M-64 4Q-58-59 2-64L33-57L-49 42Q-64 28-64 4" fill="#ffffbf" stroke="none" stroke-width="0" opacity="0.21"/><path d="M-74-25Q-57-71 -7-77" fill="none" stroke="#fff" stroke-width="4" opacity="0.85"/><g transform="translate(1 4)"><path d="M-40-30L-21 30L0-27L21 30L40-30M-47-3H47" fill="none" stroke="#cb6105" stroke-width="12" opacity="0.72"/></g><path d="M-40-30L-21 30L0-27L21 30L40-30M-47-3H47" fill="none" stroke="url(#pbwon)" stroke-width="11.5" opacity="1"/></g><ellipse cx="221" cy="149" rx="43" ry="43" fill="url(#pbffeea3)" opacity="0.63"/><g transform="translate(221 149) scale(1.04)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fffbe0" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(72 81) scale(0.85)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#baf8ff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(93 57) scale(0.35)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(364 114) scale(0.53)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fffbd5" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(160 256) scale(0.61)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(198 40) scale(0.45)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#a8caff" stroke="none" stroke-width="1" opacity="1"/></g><ellipse cx="66" cy="80" rx="29" ry="29" fill="url(#pb7cfaff)" opacity="0.38"/><circle cx="39" cy="228" r="4" fill="#e6fbff"/><circle cx="111" cy="97" r="3.5" fill="#b0bcff"/></svg></section>
+ <div class="columns intro">${panel(`<h2>게임 방법</h2>${rows.map(([g, t, p], i) => `<div class="about">${glyph(g, i)}<div><h3>${t}</h3><p class="small">${p}</p></div></div>`).join("")}<p class="small boxTop">시장 소식, 로보 분석, 전문가 의견은 모의 예시입니다.</p>`)}
+ ${panel(`<h2><label for="prediction">내 예상 순위는?</label></h2><p class="muted">같은 시장에서 겨루는 가상 포트폴리오 99개와 내 포트폴리오를 합쳐 총 100개예요. 최종 수익률이 높을수록 순위가 올라가요.</p>
+ <div class="estimate"><div><div class="numline"><input id="prediction" aria-describedby="estText" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="1~100" oninput="this.value=this.value.replace(/[^0-9]/g,'');showEst()"> 위 <span>/ 100</span></div><b id="estText" class="blue" aria-live="polite">1위가 가장 높은 수익률이에요.</b></div><div class="grid100" id="minigrid" aria-hidden="true">${grid100()}</div></div>
+ <p class="small">실제 투자·결제·보상은 없습니다. 이 브라우저에만 선택, 응답, 화면 이용 시간이 저장됩니다. 중단하면 진행 중인 기록은 지워져요.</p>
+ <label class="tick"><input type="checkbox" id="agree" onchange="showEst()">안내를 읽고 체험과 기록 저장에 동의합니다.</label><button class="primary full" id="startBtn" onclick="start()" disabled>포트폴리오 게임 시작</button>`)}
+ </div>`;
+      }
+      const colorDot = (j) => `<i class="dot" style="background:${colors[j]}"></i>`;
+      function bar(w) {
+        return `<div class="bar">${w.map((v, j) => (v ? `<div style="flex:${v};background:${colors[j]}"></div>` : "")).join("")}</div>`;
+      }
+      function donut(w) {
+        let t = 0;
+        return `<div class="donut" style="background:conic-gradient(${w.map((v, j) => `${colors[j]} ${t}% ${(t += v)}%`).join(",")})"><b>${w[0] + w[1]}%<small>주식 비중</small></b></div>`;
+      }
+
+      function option(j, arm, on, demo = "") {
+        const v = services[j],
+          b = arm === "B",
+          k = demo ? null : s.picks[j];
+        const card = (n, extra = "") =>
+          `<button class="plan ${b && n ? "focusPlan" : ""}" ${demo ? "disabled" : `onclick="choose(${j},${n})"`} aria-pressed="${k === n}">${glyph(n ? v.icon : "person", n ? 0 : 1)}<span><strong>${n ? v.paid : v.free}</strong><span class="small">${n ? v.adv : v.basic}</span>${extra}</span><span class="radio">${k === n ? icon("check", 16) : ""}</span></button>`;
+        return `<div class="modebox"><h2>${v.title}</h2>
+ ${card(1, !b ? `<b class="price">${won(v.price)} · 게임당 1회</b>` : "")}
+ ${
+   b
+     ? `<div class="costBox"><button class="cost" id="toggle${demo}${j}" aria-expanded="${on}" onclick="reveal(${j},'${demo}')">이용 조건 및 다른 방식${icon("down", 18)}</button>
+ ${on ? `<div class="inCost">${line(v.paid, won(v.price))}<p class="small">서비스 이용 시 최종 정산에서 한 번 차감해요.</p></div>` : ""}</div>`
+     : ""
+ }
+ ${!b || on ? card(0, '<b class="price">0원</b>') : ""}
+ ${demo ? "" : `<p class="small selectedText" role="status">${k === null ? "한 가지를 선택해 주세요." : "선택 · " + serviceName(j, k)}</p>`}
+ </div>`;
+      }
+      function servicePage() {
+        const ids = choices(),
+          stage = s.stage,
+          i = s.rounds.length,
+          w = s.weights;
+        const heads = {
+          manage: ["시장 변동 후 비중을 관리해 보세요", "남은 두 라운드에서 목표 비중을 어떻게 정할까요? 적용 후에도 자산 비중을 바꿀 수 있어요."],
+          setup: [i ? "해외주식을 처음 담았어요" : "주문을 준비해 주세요", "선택한 방식은 이번 게임의 남은 거래에 적용돼요."],
+        };
+        const extra =
+          stage === "setup"
+            ? w[1]
+              ? `<div class="note exchange"><b>해외주식 ${w[1]}% · ${won((baseAmount() * w[1]) / 100)}</b>　모의 환율 ${won(1380)} / 달러</div>`
+              : '<div class="note">해외주식 비중이 0%여서 이번에는 환전이 필요 없어요.</div>'
+            : "";
+        let body = ids.map((j) => panel(option(j, s.group, s.open[j]))).join("");
+        if (ids.length === 1 && stage === "manage")
+          body = panel(`<span class="tag">1라운드 종료</span><h2 class="boxTop">투자 후 달라진 비중</h2>${drift(s.rounds[0])}`) + body;
+        else if (ids.length === 1) body = panel(`<h2>주문할 자산</h2>${summary(w)}`) + body;
+        return (
+          title(...heads[stage]) +
+          extra +
+          `<div class="columns equal">${body}</div><div class="buttons actions">${stage === "manage" ? "" : btn("배분 수정", `step('allocate')`, "ghost")}${btn(
+            stage === "manage" ? "적용하고 계속하기" : "주문 확인",
+            "lockChoices()",
+            "primary",
+            ids.some((j) => s.picks[j] === null)
+          )}</div>`
+        );
+      }
+      function drift(r) {
+        return r.weights
+          .map(
+            (v, j) =>
+              `<div class="legend"><span>${colorDot(j)}${assets[j]}</span><b>${v}% 에서 ${((r.open * v * (1 + markets[r.i].rate[j] / 100)) / r.close).toFixed(1)}%</b></div>`
+          )
+          .join("");
+      }
+      const baseAmount = () => (s.rounds.length ? s.rounds.at(-1).close : principal);
+
+      function beginAdvice() {
+        if (s.arm || s.rounds.length || !valid(s.weights)) return;
+        s.initialWeights = s.weights.slice();
+        s.assigned = time();
+        s.arm = s.test === "random" ? (rand() & 1 ? "B" : "A") + String(rand() & 1) : s.test === "replay" ? "A0" : s.test;
+        s.group = s.arm[0];
+        s.ask = s.arm[1] === "1";
+        s.open.fill(s.group === "A");
+        if (s.test === "replay") s.picks = s.preference.slice();
+        for (const j of [0, 1]) s.picks[j] = +(s.picks[j] === 1);
+        logEvt("assigned", s.arm);
+        for (const j of [0, 1]) {
+          s.seen[j]++;
+          logEvt("options_shown", [j, 0, +s.open[j]]);
+        }
+      }
+      function toggleTip(j) {
+        if (![0, 1].includes(j) || s.stage !== "allocate" || s.rounds.length || !s.arm) return;
+        const k = s.picks[j] ? 0 : 1;
+        if (s.first[j] === null) s.first[j] = k;
+        s.picks[j] = k;
+        s.clicks[j]++;
+        logEvt("advice_toggle", [j, k, s.weights.slice()]);
+        if (k && valid(s.weights)) logEvt("preview", [j, s.weights.slice()]);
+        paint(false);
+        $("tip" + j)?.focus({ preventScroll: true });
+      }
+      function flipTips(demo = "") {
+        if (demo === "B") demoB = !demoB;
+        else {
+          if (s.group !== "B" || s.stage !== "allocate" || s.rounds.length) return;
+          const next = !s.open[0];
+          for (const j of [0, 1]) {
+            s.open[j] = next;
+            if (next) s.opens[j]++;
+            logEvt(next ? "details_visible" : "details_hide", j);
+          }
+        }
+        paint(false);
+        $("openTips" + demo)?.focus({ preventScroll: true });
+      }
+      function tipControls(arm, open, demo = "") {
+        const high = arm === "B",
+          p = demo ? [0, 0] : s.picks,
+          has = p[0] || p[1];
+        return `<div class="assist ${high ? "emphasis" : ""}">
+ <div class="spread"><h2>투자 도움</h2><span class="softTag">선택 사항</span></div>
+ <p class="assistGuide">필요한 도움만 고르세요. 선택 없이도 진행할 수 있어요.</p>
+ ${[0, 1]
+   .map((j) => {
+     const v = services[j],
+       on = p[j] === 1;
+     return `<button type="button" id="tip${demo}${j}" class="assistItem" role="checkbox" aria-checked="${on}" ${demo ? "disabled" : `onclick="toggleTip(${j})"`}>
+  ${glyph(v.icon, j)}<span class="txt"><b>${j === 0 ? "로보어드바이저" : "전문가 검토"}</b><small>${j === 0 ? "주가 변화에 따른 예상 평가액" : "자산 쏠림과 위험 요인 점검"}</small>${high ? "" : `<span class="tipCost">${won(v.price)}</span>`}</span><span class="tickbox" aria-hidden="true">${on ? icon("check", 16) : ""}</span>
+  </button>`;
+   })
+   .join("")}
+ ${high ? `<button class="cost tipDetails" id="openTips${demo}" aria-expanded="${open}" onclick="flipTips('${demo}')">이용 조건 및 다른 방식 ${icon("down", 16)}</button>` : ""}
+ ${open ? `<div class="conditions">${high ? line("로보어드바이저", won(services[0].price)) + line("전문가 검토", won(services[1].price)) : ""}<p>직접 분석 및 판단은 0원입니다. 첫 주문 실행 시 선택한 항목만 게임당 한 번 정산해요.</p></div>` : ""}
+ ${!demo && has ? `<div class="tipResult" aria-live="polite"><div class="spread"><strong>현재 비중으로 미리보기</strong><small>모의 예시</small></div>${valid(s.weights) ? adviceResult(s.weights, principal) : "<p>비중 합계를 100%로 맞추면 결과가 표시돼요.</p>"}</div>` : ""}
+ </div>`;
+      }
+      function adviceResult(w, b) {
+        const stocks = w[0] + w[1],
+          diff = Math.round((b * stocks) / 1000),
+          top = Math.max(...w),
+          large = assets.filter((a, j) => w[j] === top).join("·");
+        return `${s.picks[0] ? `<div class="tipCalc"><b>로보 분석</b><p>주식만 10% 움직일 때의 평가액이에요.</p><div class="calcRange"><span>하락 시 <b>${won(b - diff)}</b></span><span>상승 시 <b>${won(b + diff)}</b></span></div></div>` : ""}
+ ${s.picks[1] ? `<div class="tipCalc"><b>전문가 검토 의견</b><p>비중이 가장 큰 자산은 ${large}(${top}%)입니다. ${top > 60 ? "한 자산의 가격 변화가 전체 수익에 큰 영향을 줄 수 있어요." : stocks >= 65 ? "주식 비중이 높아 국내외 주가의 동반 하락에 민감해요." : stocks <= 30 ? "주가 변화가 전체 수익에 미치는 영향이 상대적으로 작아요." : "주식과 다른 자산에 분산한 구성이에요."}</p></div>` : ""}`;
+      }
+      function info(w, b) {
+        return `<div class="note"><b>주식 ${w[0] + w[1]}% · 채권 ${w[2]}% · 금 ${w[3]}%</b>${adviceResult(w, b)}</div>`;
+      }
+      function firstSide(w, ok, news) {
+        return panel(`<div class="newsMini"><span class="blue">${icon("chart", 17)} 가상 시장 소식</span><h3>${news.head}</h3><p>${news.body}</p></div>
+ ${w ? tipControls(s.group, s.open[0]) : `<div class="assist"><div class="spread"><h2>투자 도움</h2><span class="softTag">선택 사항</span></div><p class="assistGuide">먼저 기본 전략을 고르세요. 같은 화면에서 자산 비중을 바꾸거나 로보어드바이저와 전문가 검토를 선택할 수 있어요.</p></div>`}
+ ${btn("거래 설정하기", "assign()", "primary full toSetup", !ok)}`);
+      }
+
+      function fxRecord() {
+        if (!s.weights[1]) return "";
+        const amount = Math.floor((baseAmount() * s.weights[1]) / 100);
+        const usd = (amount / fxRate).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        let ok = s.picks[2] === 1 || s.fxReady || s.fxDone;
+        if (s.fxDone) return `<div class="note">해외주식 ${won(amount)} · ${serviceName(2, s.picks[2])} 설정 유지</div>`;
+        return `<div class="note"><strong>${serviceName(2, s.picks[2])}</strong> · 모의 환율<br>1,380원에서 목표 1,370원에 도달했어요.${line("원화 환산액", won(amount))}${line("달러 환산액", "약 $" + usd)}${ok ? '<b class="blue">주문과 함께 환전됩니다.</b>' : btn("1,370원에 직접 환전하기", "exchange()", "lineBtn full")}</div>`;
+      }
+
+      function dashboard() {
+        let i = s.rounds.length,
+          b = i ? s.rounds[i - 1].close : principal;
+        return `<div class="wallet"><div><small>${i ? "현재 평가금액" : "가상 투자 원금"}</small><strong>${won(b)}</strong></div><div class="right"><small>${i ? "누적 수익률" : "내 예상 순위"}</small><strong>${i ? pct(roi(b)) : s.prediction + "위"}</strong></div></div>`;
+      }
+      function allocation() {
+        const i = s.rounds.length,
+          w = s.weights,
+          b = i ? s.rounds[i - 1].close : principal,
+          news = markets[i],
+          ok = valid(w),
+          short = w ? 100 - sum(w) : 0;
+        let options = i ? ["이전 비중", ...types] : types;
+        return (
+          title(i ? "다음 시장에 어떻게 투자할까요?" : "첫 포트폴리오를 만들어 보세요", "") +
+          dashboard() +
+          `<div class="columns ${i ? "" : "firstGrid"}">${panel(`<div class="spread"><h2>자산 배분</h2><span class="tag">라운드 ${i + 1} / 3</span></div><p class="muted boxTop">전략을 고른 뒤 비중을 5%p씩 조정할 수 있어요.</p>
+ <div class="pillbox mix">${options
+   .map((t, k) => {
+     let j = i ? (k ? k - 1 : 3) : k;
+     return `<button class="${s.preset === j ? "yes" : ""}" aria-pressed="${s.preset === j}" onclick="setWeights(${j})">${t}</button>`;
+   })
+   .join("")}</div>
+ ${
+   w
+     ? `${bar(w)}${w.map((v, j) => `<div class="weight"><label for="w${j}">${colorDot(j)}${assets[j]}</label><div class="stepper">${btn("−", `adjust(${j},${v - 5})`, "step", v === 0).replace("class=", `aria-label="${assets[j]} 비중 줄이기" class=`)}<span>${v}%</span>${btn("+", `adjust(${j},${v + 5})`, "step", v === 100).replace("class=", `aria-label="${assets[j]} 비중 늘리기" class=`)}</div><input id="w${j}" type="range" min="0" max="100" step="5" value="${v}" aria-valuetext="${v}%" style="--tint:${colors[j]}" onchange="adjust(${j},this.value)" oninput="this.previousElementSibling.children[1].textContent=this.value+'%'"></div>`).join("")}
+ <div class="spread note ${ok ? "" : "error"}" role="status"><b>합계 ${sum(w)}%</b><span>${ok ? "배분을 마쳤어요" : Math.abs(short) + "%p " + (short > 0 ? "더 배분해 주세요" : "줄여 주세요")}</span></div>`
+     : `<div class="samples">${mix.map((a, j) => `<button class="sample" onclick="setWeights(${j})"><span class="spread">${types[j]}<b>주식 ${a[0] + a[1]}%</b></span>${bar(a)}<small>${desc[j]}</small></button>`).join("")}</div>`
+ }`)}
+ ${
+   !i
+     ? firstSide(w, ok, news)
+     : panel(`<span class="tag light">${icon("chart", 17)}가상 시장 소식</span><h2 class="boxTop">${news.head}</h2><p class="muted boxTop">${news.body}</p>${rule}<h3>${s.picks[4] ? "자동 리밸런싱 · 이전 목표 적용" : "직접 조정"}</h3>${!w ? '<p class="note">적용할 비중을 선택해 주세요.</p>' : ok ? info(w, b) : '<p class="note">비중 합계를 100%로 맞춰 주세요.</p>'}
+ ${btn("배분 확정하고 주문하기", "assign()", "primary full", !ok)}`)
+ }</div>`
+        );
+      }
+
+      function summary(w) {
+        return `${bar(w)}${w.map((v, j) => `<div class="legend"><span>${colorDot(j)}${assets[j]}</span><b>${v}%</b></div>`).join("")}`;
+      }
+      function execute() {
+        const i = s.rounds.length,
+          w = s.weights,
+          b = i ? s.rounds[i - 1].close : principal;
+        const cents = w.map((v) => Math.floor((b * v) / 100));
+        cents[w.indexOf(Math.max(...w))] += b - sum(cents);
+        return `<div class="narrow">${title(modes[s.mode] + " 확인", s.mode ? "목표 비중대로 입력했어요. 금액을 확인하고 주문을 실행하세요." : "목표 비중을 보고 네 자산에 주문할 비율을 입력하세요. 0%도 입력해 주세요.")}${panel(`<div class="spread"><h2>${won(b)}</h2><span class="tag">${i + 1}라운드</span></div>${bar(w)}
+ <div id="fxAction">${fxRecord()}</div><div class="trade"><small>자산</small><small>목표</small><small>${s.mode ? "주문 금액" : "주문 비중"}</small></div>
+ ${w.map((v, j) => `<div class="trade"><label ${s.mode ? "" : 'for="manual' + j + '"'}>${colorDot(j)}${assets[j]}</label><b>${v}%</b>${s.mode ? `<b>${won(cents[j])}</b>` : `<span><input id="manual${j}" type="text" maxlength="3" autocomplete="off" inputmode="numeric" placeholder="입력" oninput="this.value=this.value.replace(/[^0-9]/g,'');this.removeAttribute('aria-invalid')"> %</span>`}</div>`).join("")}
+ <p id="hint" role="alert" class="error"></p>
+ <div class="buttons">${btn("이전", "editExecution()", "ghost")}<button id="executeBtn" class="primary" onclick="runRound()" ${!s.fxDone && w[1] && s.picks[2] === 0 && !s.fxReady ? "disabled" : ""}>${i + 1}라운드 실행</button></div>`)}</div>`;
+      }
+      function performance(x, net = false) {
+        const values = [principal, ...x.rounds.map((r) => r.close)];
+        if (net) values.push(x.score.net);
+        let yMin = Math.min(...values) - 45000,
+          yMax = Math.max(...values) + 45000;
+        let points = values.map((v, i) => [29 + (i * 340) / (values.length - 1), 116 - ((v - yMin) * 104) / (yMax - yMin)]);
+        const y0 = points[0][1],
+          tag = values.map((v, j) => (!j ? "시작" : net && j === values.length - 1 ? "정산" : j + "R"));
+        return `<svg class="trend" viewBox="0 0 398 157" role="img" aria-label="${values.map((v, i) => tag[i] + " " + won(v)).join(", ")}"><defs><linearGradient id="fillTrend" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7da6ff" stop-opacity=".46"/><stop offset="1" stop-color="#a5d4fd" stop-opacity=".09"/></linearGradient></defs><path d="M16 ${y0}h366" stroke="#93a9c2" stroke-dasharray="4 4"/><path d="M${points.join(" L")} V126 H29Z" fill="url(#fillTrend)"/><polyline points="${points.join(" ")}" stroke="#3267ea" fill="none" stroke-linejoin="round" stroke-width="3.5"/>${points.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === points.length - 1 ? 6 : 4.5}" fill="${i === points.length - 1 ? "#02897c" : "#2c62e9"}" stroke="white" stroke-width="2"/><text x="${x}" y="148" font-size="14" fill="#556581" text-anchor="middle">${tag[i]}</text>`).join("")}</svg>`;
+      }
+      function market() {
+        const r = s.rounds.at(-1),
+          news = markets[r.i];
+        return (
+          title(r.i + 1 + "라운드 결과", news.after) +
+          `<div class="columns equal">${panel(`<h2>평가금액 추이</h2>${performance(s)}${line("이번 라운드 수익률", pct(r.bps / 100))}${line("이번 라운드 손익", signed(r.delta))}${rule}${line("현재 평가금액", won(r.close))}`)}
+ ${panel(`<h2>자산별 등락률</h2>${news.rate.map((rate, j) => `<div class="metric rate"><span>${colorDot(j)}${assets[j]} <small>비중 ${r.weights[j]}%</small></span><b class="${rate > 0 ? "up" : "down"}">${pct(rate, 0)}</b></div>`).join("")}${btn(r.i + 2 + "라운드 준비하기", "nextRound()", "primary full boxTop")}`)}</div>`
+        );
+      }
+      function proceed(label = "다음") {
+        return `<button id="advance" class="primary full" onclick="advance()" ${answered() ? "" : "disabled"}>${label}</button>`;
+      }
+      function emotion() {
+        return (
+          title("세 라운드가 끝났어요", "정산 내역을 확인한 뒤 짧은 설문에 답하면 예상 순위와 결과를 비교할 수 있어요.") +
+          `<div class="columns equal">${panel(receipt(s))}
+ ${panel(
+   `<h2>지금 어떤 기분이 드시나요?</h2><p class="small boxTop">감정마다 느끼는 정도를 선택해 주세요.</p><div class="spread edges"><small>1 전혀 느끼지 않음</small><small>7 매우 강하게 느낌</small></div><div class="feelings">${Object.entries(
+     emotions
+   )
+     .map(([k, t]) => scale(k, t, "", ""))
+     .join("")}</div>${proceed()}`
+ )}</div>`
+        );
+      }
+      function survey() {
+        return `<div class="narrow">${title("앱 이용 경험을 알려 주세요", "각 문장에 동의하는 정도를 선택해 주세요.")}${panel(
+          Object.entries(labels)
+            .map(([k, t]) => scale(k, t))
+            .join("") + proceed()
+        )}</div>`;
+      }
+      function report() {
+        const x = finalRun,
+          z = x.score,
+          better = z.gap > 0,
+          avg = sum(peers.map((v) => v.net)) / peers.length;
+        let compare = z.gap ? "예상보다 " + Math.abs(z.gap) + "계단 " + (better ? "높아요" : "낮아요") : "예상 순위를 정확히 맞혔어요!";
+        return (
+          title("나의 포트폴리오 성적표", "같은 시장에 투자한 가상 포트폴리오 99개와 비교한 결과입니다.") +
+          `<div class="winner"><div><span class="tag">최종 수익률 ${pct(z.netReturn)}</span><h2>${z.ties ? "공동 " : ""}상위 ${z.rank}%</h2><p>${compare}</p></div><div class="podium"><div><small>내 예상</small><b>${x.prediction}위</b></div><div><small>최종 순위</small><b>${z.rank}위</b></div></div><div class="grid100" aria-hidden="true">${grid100(z.rank, x.prediction)}</div></div>
+ <div class="columns equal">${panel(`<h2>세 라운드 돌아보기</h2>${performance(x, true)}${x.rounds.map((r) => `<details><summary>${r.i + 1}라운드　${pct(r.bps / 100)}　${won(r.close)}</summary><p class="small">${markets[r.i].after}</p>${summary(r.weights)}</details>`).join("")}`)}
+ ${panel(
+   receipt(x) +
+     line("가상 99개 평균 수익률", pct(roi(avg))) +
+     `<details><summary>순위는 어떻게 정해지나요?</summary><p class="small">99개는 다른 참가자가 아닌 시뮬레이션입니다. 고정된 규칙으로 라운드마다 자산을 5% 단위로 배분해요. 비교군의 서비스 조합은 미리 정해 두었어요. 모두 같은 시장과 비용 규칙을 적용하고, 매 라운드 끝의 원 단위 평가금액을 다음 라운드에 다시 투자해요. 최종 잔액이 나보다 큰 개수에 1을 더한 값이 내 순위예요. 동점이면 같은 순위입니다. 민트색 점은 내 순위, 노란색 테두리는 내 예상을 나타내요. 두 순위가 같으면 민트색 점만 표시해요.</p></details>`
+ )}
+ </div>
+<section class="panel data" id="repeatBox">${repeatPanel()}</section>
+<section class="panel data prose"><h2>참여 후 안내</h2><p>이 게임은 서비스 선택 화면의 강조와 정보 노출, 정산 전 비용 질문이 선택과 감정에 미치는 영향을 살펴봅니다. 한 화면에서는 두 방식과 금액을 모두 제시하고, 다른 화면에서는 서비스를 강조하고 금액과 직접 처리 방법을 접어 두었어요. 일부 참가자에게만 정산 전 예상 비용을 물었어요.</p><p>서비스를 이용하면 항목별 한 번씩 가상 금액을 차감합니다. 같은 자산 배분이면 이용료 차감 전 수익은 같아요. 환전은 같은 가상의 목표환율에서 실행하며 최저가를 보장하지 않습니다. 실제 금융상품 가격이나 투자 조언이 아닙니다.</p><p class="small">${persisted ? "이 브라우저에만 기록을 저장했습니다." : "저장 공간 문제로 창을 닫으면 기록이 사라질 수 있어요."} 실제 거래와 보상은 없습니다.</p></section>`
+        );
+      }
+      function prior(version) {
+        try {
+          return JSON.parse(
+            localStorage.getItem(
+              version === 4
+                ? "nubi_portfolio_v4_results"
+                : version === 3
+                  ? "nubi_portfolio_v3_results"
+                  : version === 1
+                    ? "nubi_invest_2_1_results"
+                    : "nubi_invest_krw_v1_results"
+            ) || "[]"
+          );
+        } catch {
+          return [];
+        }
+      }
+      function oldExport(v) {
+        download("Nubi-previous-v" + v + ".json", JSON.stringify({ version: v, records: prior(v) }), "application/json");
+      }
+
+      function flat(x) {
+        const z = x.score,
+          a = x.answers,
+          d = x.estKind === "number" ? x.amount - z.fee : null;
+        let row = {
+          id: x.id,
+          version: model,
+          mode: x.test,
+          cell: x.arm,
+          ui: x.group,
+          pre_question: +x.ask,
+          start: x.start,
+          assigned: x.assigned,
+          initial_weights: x.initialWeights.join("/"),
+          estimate_shown: x.estimateAt ?? "",
+          estimate_end: x.estimatedAt ?? "",
+          receipt: x.receipt,
+          anger_answer: x.angerAt ?? "",
+          emotion_end: x.emotionEnd,
+          end: x.end,
+          predicted_rank: x.prediction,
+          actual_rank: z.rank,
+          predicted_minus_actual_rank: z.gap,
+          ties: z.ties,
+          manual_retries: x.manualErrors,
+          weight_changes: x.edits,
+          currency: "KRW",
+          simulated: 1,
+          principal,
+          gross: z.gross,
+          total_fee: z.fee,
+          net: z.net,
+          gross_pct: +z.grossReturn.toFixed(6),
+          net_pct: +z.netReturn.toFixed(6),
+          reflection: x.reflection,
+          estimate_type: x.estKind || "not_asked",
+          estimate_krw: x.amount ?? "",
+          confidence: a.confidence ?? "",
+          estimate_minus_fee: d ?? "",
+          estimate_class:
+            d === null
+              ? x.estKind === "over"
+                ? z.fee < 50000
+                  ? "over"
+                  : "interval"
+                : x.estKind || "not_asked"
+              : d < 0
+                ? "under"
+                : d > 0
+                  ? "over"
+                  : "exact",
+          fx_used: +x.fxDone,
+          fx_round: x.fxRound ?? "",
+          next_action: x.nextAction ?? "",
+        };
+        for (let k of [...required.emotion, ...required.survey, "notice"]) row[k] = a[k];
+        row.notice_text = notices[a.notice];
+        row.advice_final_at = x.adviceFinalAt ?? "";
+        row.advice_fee = z.fees[0] + z.fees[1];
+        row.advice_choice = ["none", "robo", "expert", "both"][x.picks[0] + 2 * x.picks[1]];
+        services.forEach((v, i) => {
+          let k = v.key + "_";
+          row[k + "selected"] = x.picks[i] ?? "";
+          row[k + "first"] = x.first[i] ?? "";
+          row[k + "seen"] = x.seen[i];
+          row[k + "opens"] = x.opens[i];
+          row[k + "clicks"] = x.clicks[i];
+          row[k + "expanded_at_confirm"] = x.atConfirm[i] ?? "";
+          row[k + "fee"] = z.fees[i];
+          row[k + "next"] = x.next?.[i] ?? "";
+        });
+        x.rounds.forEach((r, i) => {
+          let k = "r" + (i + 1) + "_";
+          row[k + "weights"] = r.weights.join("/");
+          row[k + "pct"] = r.bps / 100;
+          row[k + "close"] = r.close;
+        });
+        return row;
+      }
+      function saveData(kind) {
+        const rows = records();
+        if (!rows.length) return;
+        const data = rows.map(flat),
+          quote = (v) => {
+            let t = String(v ?? "");
+            if (typeof v === "string" && /^\s*[=+\-@\t\r\n]/.test(t)) t = "'" + t;
+            return '"' + t.replaceAll('"', '""') + '"';
+          };
+        const keys = Object.keys(data[0]);
+        const csv = [keys, ...data.map((o) => keys.map((k) => o[k]))].map((row) => row.map(quote).join(",")).join("\r\n");
+        download(
+          "Nubi-4-" + time() + "." + kind,
+          kind === "csv"
+            ? "\ufeff" + csv
+            : JSON.stringify(
+                { schema: model, markets, benchmark: peers, assets, services, guessLabels, notices, labels, emotions, rows, flat: data },
+                null,
+                2
+              ),
+          kind === "csv" ? "text/csv;charset=utf-8" : "application/json"
+        );
+      }
+      function demoChange(j) {
+        demoPick = j;
+        demoA = true;
+        demoB = false;
+        paint(false);
+      }
+      function admin() {
+        let all = records(),
+          runs = all.filter((x) => x.test === "random");
+        function stat(arm) {
+          let r = runs.filter((x) => x.arm === arm),
+            n = r.length;
+          return `<tr><th>${arm}</th><td>${n}</td><td>${n ? won(sum(r.map((x) => x.score.fee)) / n) : "—"}</td><td>${n ? (sum(r.map((x) => x.answers.feeAnger)) / n).toFixed(2) : "—"}</td><td>${n ? (sum(r.map((x) => x.answers.anger)) / n).toFixed(2) : "—"}</td></tr>`;
+        }
+        return (
+          title("연구자 보기", "조건을 지정해 체험하거나, 아래에서 같은 서비스의 표시 방식을 비교하세요.") +
+          `<div class="columns equal">${["A", "B"].map((g) => panel(`<span class="tag">${g === "A" ? "A · 두 방식과 금액 공개" : "B · 서비스 강조 및 상세 접힘"}</span><div class="stack boxTop">${[0, 1].map((v) => btn(g + v + " 테스트 · 정산 전 비용 질문 " + (v ? "있음" : "없음"), `newRun('${g + v}')`, "ghost")).join("")}</div>`)).join("")}</div>
+ <section class="panel data"><div class="spread"><h2>선택 화면 비교</h2><span class="tag">최대 85,000원</span></div><div class="tools boxTop">${[0, 2, 3, 4].map((j) => btn(j === 0 ? "투자 도움" : services[j].title, "demoChange(" + j + ")", j === demoPick ? "activeDemo" : "lineBtn")).join("")}</div><div class="columns equal boxTop">${["A", "B"].map((g) => `<div><b class="blue">${g} 조건</b>${demoPick === 0 ? tipControls(g, g === "A" ? demoA : demoB, g) : option(demoPick, g, g === "A" ? demoA : demoB, g)}</div>`).join("")}</div></section>
+ <section class="panel data prose"><h2>실험 설정</h2>
+ <p>첫 기본 전략을 고르는 순간 표시 방식(A/B)과 정산 전 비용 질문(0/1)을 독립적으로 50%씩 무작위 배정합니다. 각 조건의 배정 확률은 25%입니다. A는 요금을 표시하고 B는 서비스를 강조하고 이용 조건을 접어 둡니다. 투자 도움은 두 조건 모두 별도 선택 없이 넘어갈 수 있습니다. 실제 이용자만 추리면 선택 편향이 생길 수 있으므로 배정된 조건을 기준으로 비교하세요.</p>
+ <p>3라운드 종료 후 모두 비유도 자유응답을 거칩니다. 1 조건만 예상 총비용과 확신도를 응답합니다. 공통 영수증과 감정 7종, 이용 경험, 최초 인지 시점 회고가 끝나야 순위를 공개합니다. 안내에 대한 분노와 투자 실망은 분리합니다. 문항은 검증 전 초안입니다.</p>
+ <details><summary>서비스와 정산 규칙</summary>${services.map((v) => line(v.paid, won(v.price))).join("")}<p>서비스별 한 번만 차감합니다. 첫 배분 화면에서 로보어드바이저와 전문가 검토를 독립적으로 선택하거나 해제할 수 있습니다. 미리보기는 비중에 따라 갱신되고 첫 주문 실행 시 남아 있는 항목만 정산합니다. 같은 화면에서 이용 조건을 열면 두 서비스에 모두 펼침이 기록됩니다. 해외주식에 처음 투자할 때만 환전 방식을 고릅니다. 직접 환전과 자동환전은 같은 모의 환율 1,370원에서 실행하며 투자 수익률은 원화 기준입니다. 자동 주문은 입력을 대신하고 자동 리밸런싱은 다음 라운드 목표 비중을 복원합니다. 두 기능 모두 동일한 비중에서 투자 수익을 바꾸지 않습니다.</p></details>
+ <details><summary>가상 시장과 데이터 해석</summary><div class="scroll"><table><thead><tr><th>라운드</th>${assets.map((a) => `<th>${a}</th>`).join("")}</tr></thead><tbody>${markets.map((m, i) => `<tr><td>${i + 1}</td>${m.rate.map((r) => `<td>${pct(r, 0)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p>자산별 수익률을 비중으로 가중하고 라운드마다 원 단위로 반올림해 재투자합니다. 누적 평가액에서 총비용을 뺀 순수익률로 순위를 계산합니다. 가상 99개의 배분과 이용 서비스는 모든 게임에서 동일합니다.</p><p>CSV의 selected는 1이 유료, 0이 직접 처리, 공란은 해당 없음입니다. estimate_minus_fee는 숫자로 응답했을 때만 계산합니다. 50,000원 이상 범주로 정확한 차이를 알 수 없으면 interval로 남깁니다. unknown과 not_asked를 구분합니다. JSON에는 사건별 시간, 비교군, 서비스 가격과 문항을 포함합니다. 화면을 열었다는 기록만으로 실제 인지를 단정할 수 없습니다.</p></details>
+ <p class="small">검토용 앱입니다. 응답은 이 브라우저에만 저장되며 서버 수집과 중복 참여 차단은 없습니다. 모든 완료 건을 내보내며 지정 테스트와 연습 게임은 조건 통계에서 제외합니다.</p>
+ ${btn("무작위 게임으로 돌아가기", "newRun()", "ghost")}</section>
+ <section class="panel data"><h2>무작위 게임 ${runs.length}건 · 전체 ${all.length}건</h2><div class="scroll boxTop"><table><thead><tr><th>조건</th><th>완료</th><th>평균 이용료</th><th>안내 분노 평균</th><th>정산 직후 분노 평균</th></tr></thead><tbody>${cells.map(stat).join("")}</tbody></table></div>
+ <div class="tools boxTop">${btn("전체 CSV 저장", `saveData('csv')`, "ghost", !all.length)}${btn("전체 로그 JSON", `saveData('json')`, "ghost", !all.length)}${btn("게임 기록 삭제", "removeData()", "warn", !all.length)}${[1, 2, 3, 4].map((v) => (prior(v).length ? btn(["", "이전 점수", "이전 원화", "기존 게임 v3", "기존 게임 v4"][v] + " 기록 JSON", `oldExport(${v})`, "lineBtn") : "")).join("")}</div>
+ ${
+   all.length
+     ? `<div class="scroll boxTop"><table><thead><tr><th>최근 10건</th><th>조건</th><th>예상</th><th>순위</th><th>이용료</th><th>순수익률</th><th>안내 분노</th></tr></thead><tbody>${all
+         .slice(-10)
+         .reverse()
+         .map(
+           (x) =>
+             `<tr><td>${new Date(x.end).toLocaleString("ko-KR")}</td><td>${x.test === "random" ? "" : x.test === "replay" ? "연습 " : "테스트 "}${x.arm}</td><td>${x.prediction}위</td><td>${x.score.rank}위</td><td>${won(x.score.fee)}</td><td>${pct(x.score.netReturn)}</td><td>${x.answers.feeAnger}</td></tr>`
+         )
+         .join("")}</tbody></table></div>`
+     : ""
+ }</section>`
+        );
+      }
+      function progress() {
+        const n = s.rounds.length,
+          stage = {
+            allocate: "포트폴리오 구성",
+            setup: "거래 설정",
+            execute: "주문 확인",
+            market: "시장 결과",
+            manage: "비중 관리",
+            reflect: "투자 돌아보기",
+            estimate: "예상 비용",
+            emotion: "최종 정산",
+            survey: "이용 경험",
+            recall: "첫 인지 시점",
+          }[s.stage];
+        let k =
+          { reflect: 6, estimate: 6, emotion: 7, survey: 8, recall: 9, manage: 2, market: n * 2, execute: n * 2 + 1, setup: n * 2 + 1 }[s.stage] ??
+          n * 2;
+        return `<div class="progress"><div class="spread"><b class="blue">${stage}</b><small>${s.test === "random" ? "" : s.test === "replay" ? "연습 · " : "테스트 · "}${k < 6 ? "라운드 " + Math.min(3, n + (s.stage === "market" ? 0 : 1)) + " / 3" : k === 6 ? "투자 완료" : "결과 확인 전 " + (k - 6) + " / 3"}</small></div><div class="steps">${Array.from({ length: 10 }, (_, i) => `<span class="${i <= k ? "on" : ""}"></span>`).join("")}</div></div>`;
+      }
+
+      function removeData() {
+        confirmBox(
+          "게임 기록을 삭제할까요?",
+          "이 브라우저의 포트폴리오 게임 완료 기록을 삭제합니다. 이전 버전의 기록은 유지됩니다.",
+          "try{localStorage.removeItem(DB)}catch{}temp=[];paint()",
+          "삭제하기"
+        );
+      }
+      function paint(scroll = true) {
+        $("nav").innerHTML =
+          screen === "start"
+            ? btn(icon("doc", 17) + "연구자 보기", "setScreen('admin')", "lineBtn")
+            : screen === "admin"
+              ? btn("게임 홈", "newRun()", "lineBtn")
+              : screen === "task"
+                ? btn("체험 중단", "withdraw()", "small link")
+                : "";
+        if (screen === "start")
+          A.innerHTML =
+            (forced
+              ? `<div class="note spread">${forced === "replay" ? "연습 게임 · 서비스 설정 적용" : forced + " 조건 테스트"} · 집계 제외 ${btn("취소", "newRun()", "lineBtn")}</div>`
+              : "") + intro();
+        if (screen === "task")
+          A.innerHTML =
+            progress() +
+            {
+              allocate: allocation,
+              setup: servicePage,
+              manage: servicePage,
+              execute,
+              market,
+              reflect: reflection,
+              estimate,
+              emotion,
+              survey,
+              recall,
+            }[s.stage]();
+        if (screen === "report") A.innerHTML = report();
+        if (screen === "admin") A.innerHTML = admin();
+        $("foot").innerHTML =
+          icon("shield", 17) + (sessionOK ? "가상 시세로 진행하는 모의투자 · 실제 금융 거래 없음" : "새로고침 시 진행 내용이 사라질 수 있어요.");
+        if (scroll) {
+          window.scrollTo(0, 0);
+          A.querySelector("h1")?.focus({ preventScroll: true });
+        }
+      }
+      paint();
+    </script>
+  </body>
+</html>
