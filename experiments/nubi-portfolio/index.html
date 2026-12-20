@@ -1123,6 +1123,59 @@
       .estimate b {
         font-size: 14px;
       }
+      .rankHeading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #padToggle {
+        color: var(--blue);
+        border: 1px solid #c4d6ff;
+        background: #f3f7ff;
+        padding: 7px 11px;
+        font-size: 14px;
+        min-height: 40px;
+      }
+      #padToggle[aria-expanded="true"] {
+        background: var(--blue);
+        color: white;
+      }
+      #prediction {
+        background-color: white;
+        caret-color: var(--blue);
+        -webkit-text-fill-color: currentColor;
+      }
+      #prediction:focus {
+        outline: 3px solid #c6dbff;
+        border-color: var(--blue);
+      }
+      #prediction[aria-invalid="true"] {
+        border-color: #c33127;
+      }
+      #rankPad:not([hidden]) {
+        display: grid;
+        gap: 6px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0 0 15px;
+      }
+      #rankPad button {
+        min-height: 44px;
+        font-size: 19px;
+        color: var(--ink);
+        border: 1px solid #dbe4f0;
+        padding: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      #rankPad button.padEdit {
+        background-color: #f2f6fd;
+        color: var(--blue);
+        font-size: 14px;
+      }
+      #rankPad button:active {
+        background-color: #dfeaff;
+      }
       .grid100 {
         --dim: 91px;
         display: grid;
@@ -2208,7 +2261,7 @@
       }
 
       const principal = 15000000,
-        model = "nubi-one-5.0",
+        model = "nubi-one-5.0.1",
         cells = ["A0", "A1", "B0", "B1"];
       const services = [
         {
@@ -2299,8 +2352,8 @@
         paint();
       }
       function start() {
-        const est = Number($("prediction").value);
-        if (!$("agree").checked || !Number.isInteger(est) || est < 1 || est > 100) return;
+        const est = predictedRank();
+        if (!$("agree").checked || est === null) return;
         const arr = (a) => Array(5).fill(a);
         s = {
           version: model,
@@ -2730,16 +2783,71 @@
           (_, i) => `<i class="${i + 1 === spot ? "current" : i + 1 === old ? "old" : spot && i + 1 < spot ? "ahead" : ""}"></i>`
         ).join("");
       }
+      // Read the number without overwriting an IME's composition or moving the caret.
+      function rankText() {
+        return $("prediction")
+          .value.trim()
+          .replace(/[０-９]/g, (digit) => String(digit.charCodeAt(0) - 0xff10))
+          .replace(/\s*(위|%|％)$/, "");
+      }
+      function predictedRank() {
+        const value = rankText();
+        if (!/^[0-9]{1,3}$/.test(value)) return null;
+        const rank = Number(value);
+        return rank >= 1 && rank <= 100 ? rank : null;
+      }
       function showEst() {
-        const p = Number($("prediction").value),
-          ok = Number.isInteger(p) && p >= 1 && p <= 100;
-        $("startBtn").disabled = !ok || !$("agree").checked;
-        $("estText").textContent = ok
-          ? "예상 " + p + "위 · 상위 " + p + "%"
-          : $("prediction").value
-            ? "1부터 100까지 정수로 입력해 주세요."
-            : "1위가 가장 높은 수익률이에요.";
-        $("minigrid").innerHTML = grid100(ok ? p : 0);
+        const p = predictedRank(),
+          invalid = p === null && $("prediction").value.trim() !== "";
+        $("startBtn").disabled = p === null || !$("agree").checked;
+        $("prediction").setAttribute("aria-invalid", String(invalid));
+        $("estText").className = invalid ? "error" : "blue";
+        $("estText").textContent =
+          p !== null ? "예상 " + p + "위 · 상위 " + p + "%" : invalid ? "1부터 100까지 정수로 입력해 주세요." : "1위가 가장 높은 수익률이에요.";
+        $("minigrid").innerHTML = grid100(p ?? 0);
+      }
+      function finishRank() {
+        const p = predictedRank();
+        if (p !== null) $("prediction").value = String(p);
+        showEst();
+      }
+      function toggleRankPad() {
+        const pad = $("rankPad"),
+          button = $("padToggle");
+        pad.hidden = !pad.hidden;
+        button.setAttribute("aria-expanded", String(!pad.hidden));
+        button.textContent = pad.hidden ? "숫자판 열기" : "숫자판 닫기";
+        if (!pad.hidden) pad.scrollIntoView({ block: "nearest" });
+      }
+      function pressRankKey(key) {
+        const field = $("prediction"),
+          current = rankText();
+        if (key === "clear") field.value = "";
+        else if (key === "back") field.value = current.slice(0, -1);
+        else if (!/^[0-9]+$/.test(current) || current === "0") field.value = key;
+        else if (current.length < 3) field.value = current + key;
+        showEst();
+      }
+      function rankPad() {
+        return `<div id="rankPad" role="group" aria-label="예상 순위 숫자판" hidden>${[
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "clear",
+          "0",
+          "back",
+        ]
+          .map((key) => {
+            const label = key === "clear" ? "전체 지움" : key === "back" ? "한 칸 삭제" : key;
+            return `<button type="button" class="${key === label ? "" : "padEdit"}" onclick="pressRankKey('${key}')">${label}</button>`;
+          })
+          .join("")}</div>`;
       }
       function intro() {
         const rows = [
@@ -2749,8 +2857,9 @@
         ];
         return `<section class="hero"><span class="tag">모의투자 게임 · 3라운드</span><h1 tabindex="-1">나의 포트폴리오는<br><strong>상위 몇 %</strong>일까?</h1><p>가상 자금 1,500만 원으로 투자 전략을 시험해 보세요.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="pb5062ff"><stop stop-color="#5062ff"/><stop offset="1" stop-color="#5062ff" stop-opacity="0"/></radialGradient><radialGradient id="pb7cfaff"><stop stop-color="#7cfaff"/><stop offset="1" stop-color="#7cfaff" stop-opacity="0"/></radialGradient><radialGradient id="pbffeea3"><stop stop-color="#ffeea3"/><stop offset="1" stop-color="#ffeea3" stop-opacity="0"/></radialGradient><radialGradient id="pb0a104b"><stop stop-color="#0a104b"/><stop offset="1" stop-color="#0a104b" stop-opacity="0"/></radialGradient><linearGradient id="pborbit" x2="1" y2="0"><stop stop-color="#6997ff" offset="0"/><stop stop-color="#d3faff" offset="0.25"/><stop stop-color="#8796ff" offset="0.5"/><stop stop-color="#88ffff" offset="0.75"/><stop stop-color="#4b60de" offset="1"/></linearGradient><linearGradient id="pbfront2" x2="0.32" y2="1"><stop stop-color="#bdadff" offset="0"/><stop stop-color="#8d78ff" offset="0.3333333333333333"/><stop stop-color="#6b48ef" offset="0.6666666666666666"/><stop stop-color="#4122c5" offset="1"/></linearGradient><linearGradient id="pbside2" x2="0.92" y2="0.4"><stop stop-color="#a464ff" offset="0"/><stop stop-color="#5a37e9" offset="0.3333333333333333"/><stop stop-color="#451eac" offset="0.6666666666666666"/><stop stop-color="#8f63ff" offset="1"/></linearGradient><linearGradient id="pbt2" x2="0.4" y2="1"><stop stop-color="#fff7ff" offset="0"/><stop stop-color="#e0d8ff" offset="0.5"/><stop stop-color="#b485ff" offset="1"/></linearGradient><linearGradient id="pbfront1" x2="0.32" y2="1"><stop stop-color="#9acfff" offset="0"/><stop stop-color="#657eff" offset="0.3333333333333333"/><stop stop-color="#4951f0" offset="0.6666666666666666"/><stop stop-color="#3220ba" offset="1"/></linearGradient><linearGradient id="pbside1" x2="0.92" y2="0.4"><stop stop-color="#594be9" offset="0"/><stop stop-color="#2627bf" offset="0.3333333333333333"/><stop stop-color="#3314a4" offset="0.6666666666666666"/><stop stop-color="#845bff" offset="1"/></linearGradient><linearGradient id="pbt1" x2="0.4" y2="1"><stop stop-color="#faffff" offset="0"/><stop stop-color="#b9deff" offset="0.5"/><stop stop-color="#77a7ff" offset="1"/></linearGradient><linearGradient id="pbfront0" x2="0.32" y2="1"><stop stop-color="#89faff" offset="0"/><stop stop-color="#419cfd" offset="0.3333333333333333"/><stop stop-color="#3d61f4" offset="0.6666666666666666"/><stop stop-color="#2a4cbe" offset="1"/></linearGradient><linearGradient id="pbside0" x2="0.92" y2="0.4"><stop stop-color="#287ded" offset="0"/><stop stop-color="#1245cf" offset="0.3333333333333333"/><stop stop-color="#1e34a8" offset="0.6666666666666666"/><stop stop-color="#5d78ff" offset="1"/></linearGradient><linearGradient id="pbt0" x2="0.4" y2="1"><stop stop-color="#f5ffff" offset="0"/><stop stop-color="#a4f8ff" offset="0.5"/><stop stop-color="#4dcaff" offset="1"/></linearGradient><linearGradient id="pbcoinEdge" x2="0" y2="1"><stop stop-color="#ffec8c" offset="0"/><stop stop-color="#f8a21c" offset="0.14285714285714285"/><stop stop-color="#ca6304" offset="0.2857142857142857"/><stop stop-color="#ffbd3d" offset="0.42857142857142855"/><stop stop-color="#ffe899" offset="0.5714285714285714"/><stop stop-color="#ffac0a" offset="0.7142857142857143"/><stop stop-color="#d86b00" offset="0.8571428571428571"/><stop stop-color="#984104" offset="1"/></linearGradient><linearGradient id="pbrim" x2="0.65" y2="1"><stop stop-color="#ffffd0" offset="0"/><stop stop-color="#ffd763" offset="0.25"/><stop stop-color="#ff9c08" offset="0.5"/><stop stop-color="#ffb927" offset="0.75"/><stop stop-color="#fff8ae" offset="1"/></linearGradient><linearGradient id="pbface" x2="0.3" y2="1"><stop stop-color="#ffae23" offset="0"/><stop stop-color="#ffcb44" offset="0.3333333333333333"/><stop stop-color="#ffa412" offset="0.6666666666666666"/><stop stop-color="#eb7c04" offset="1"/></linearGradient><linearGradient id="pbwon" x2="0.3" y2="1"><stop stop-color="#ffffe6" offset="0"/><stop stop-color="#fff2b2" offset="0.5"/><stop stop-color="#fffbe2" offset="1"/></linearGradient></defs><ellipse cx="203" cy="156" rx="181" ry="141" fill="url(#pb5062ff)" opacity="0.41"/><ellipse cx="192" cy="250" rx="155" ry="45" fill="url(#pb5062ff)" opacity="0.44"/><path d="M22 221C-17 165 340 -2 383 75Q392 94 360 126" fill="none" stroke="url(#pborbit)" stroke-width="1.75" opacity="0.55"/><g transform="translate(236 17)" opacity=".96"><path d="M0 24L51 40V242Q48 244 42 242L7 228Q0 225 0 218Z" fill="url(#pbfront2)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V215Q86 221 81 224L51 242Z" fill="url(#pbside2)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt2)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V136.56L2 189.37Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V237" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V210" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V211" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><g transform="translate(144 82)" opacity=".96"><path d="M0 24L51 40V185Q48 187 42 185L7 171Q0 168 0 161Z" fill="url(#pbfront1)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V158Q86 164 81 167L51 185Z" fill="url(#pbside1)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt1)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V106.92L2 144.34Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V180" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V153" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V154" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><g transform="translate(52 147)" opacity=".96"><path d="M0 24L51 40V125Q48 127 42 125L7 111Q0 108 0 101Z" fill="url(#pbfront0)" stroke="#a0bbff" stroke-width="1.2" opacity="1"/><path d="M51 40L86 20V98Q86 104 81 107L51 125Z" fill="url(#pbside0)" stroke="#8288fa" stroke-width="1.2" opacity="1"/><path d="M4 17L35 2Q42-1 48 2L81 14Q91 19 82 25L55 40Q49 43 43 40L5 26Q-4 22 4 17Z" fill="url(#pbt0)" stroke="#effbff" stroke-width="1.9" opacity="1"/><path d="M9 20L39 6L73 17L47 32Z" fill="#fff" stroke="none" stroke-width="0" opacity="0.17"/><path d="M2 28L46 44V75.72L2 96.94Z" fill="#f0ffff" stroke="none" stroke-width="0" opacity="0.13"/><path d="M49 45V120" fill="none" stroke="#d3eaff" stroke-width="2.5" opacity="0.76"/><path d="M5 32V93" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.38"/><path d="M82 30V94" fill="none" stroke="#debfff" stroke-width="2" opacity="0.31"/><ellipse cx="48" cy="41" rx="39" ry="32" fill="url(#pb7cfaff)" opacity="0.31"/></g><path d="M22 221C49 265 240 216 359 127" fill="none" stroke="url(#pborbit)" stroke-width="2" opacity="0.74"/><ellipse cx="269" cy="195" rx="125" ry="99" fill="url(#pb0a104b)" opacity="0.71"/><g transform="translate(284 196) rotate(-15) scale(.90 1)"><path d="M0-83H17A83 83 0 0 1 17 83H0Z" fill="url(#pbcoinEdge)" stroke="#ffbb46" stroke-width="1.5" opacity="1"/><path d="M8.68 -82.55h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M17.26 -81.19h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M25.65 -78.94h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M33.76 -75.82h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M41.50 -71.88h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M48.79 -67.15h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M55.54 -61.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M61.68 -55.54h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M67.15 -48.79h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M71.88 -41.50h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M75.82 -33.76h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M78.94 -25.65h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M81.19 -17.26h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M82.55 -8.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M83.00 0.00h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M82.55 8.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M81.19 17.26h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M78.94 25.65h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M75.82 33.76h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M71.88 41.50h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M67.15 48.79h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M61.68 55.54h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M55.54 61.68h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M48.79 67.15h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M41.50 71.88h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M33.76 75.82h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M25.65 78.94h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M17.26 81.19h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><path d="M8.68 82.55h15" fill="none" stroke="#ac4100" stroke-width="1.7" opacity="0.45"/><circle r="83" fill="url(#pbrim)" stroke="#ffe798" stroke-width="2"/><circle r="69" fill="url(#pbface)" stroke="#fff7b0" stroke-width="3"/><path d="M-66 6A67 67 0 0 1 58-32" fill="none" stroke="#de7905" stroke-width="3.5" opacity="0.79"/><path d="M-64 4Q-58-59 2-64L33-57L-49 42Q-64 28-64 4" fill="#ffffbf" stroke="none" stroke-width="0" opacity="0.21"/><path d="M-74-25Q-57-71 -7-77" fill="none" stroke="#fff" stroke-width="4" opacity="0.85"/><g transform="translate(1 4)"><path d="M-40-30L-21 30L0-27L21 30L40-30M-47-3H47" fill="none" stroke="#cb6105" stroke-width="12" opacity="0.72"/></g><path d="M-40-30L-21 30L0-27L21 30L40-30M-47-3H47" fill="none" stroke="url(#pbwon)" stroke-width="11.5" opacity="1"/></g><ellipse cx="221" cy="149" rx="43" ry="43" fill="url(#pbffeea3)" opacity="0.63"/><g transform="translate(221 149) scale(1.04)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fffbe0" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(72 81) scale(0.85)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#baf8ff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(93 57) scale(0.35)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(364 114) scale(0.53)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fffbd5" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(160 256) scale(0.61)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#fff" stroke="none" stroke-width="1" opacity="1"/></g><g transform="translate(198 40) scale(0.45)"><path d="M-1-21Q0-27 1-21Q3-2 18-1Q24 0 18 1Q3 2 1 21Q0 27-1 21Q-3 2-18 1Q-24 0-18-1Q-3-2-1-21Z" fill="#a8caff" stroke="none" stroke-width="1" opacity="1"/></g><ellipse cx="66" cy="80" rx="29" ry="29" fill="url(#pb7cfaff)" opacity="0.38"/><circle cx="39" cy="228" r="4" fill="#e6fbff"/><circle cx="111" cy="97" r="3.5" fill="#b0bcff"/></svg></section>
  <div class="columns intro">${panel(`<h2>게임 방법</h2>${rows.map(([g, t, p], i) => `<div class="about">${glyph(g, i)}<div><h3>${t}</h3><p class="small">${p}</p></div></div>`).join("")}<p class="small boxTop">시장 소식, 로보 분석, 전문가 의견은 모의 예시입니다.</p>`)}
- ${panel(`<h2><label for="prediction">내 예상 순위는?</label></h2><p class="muted">같은 시장에서 겨루는 가상 포트폴리오 99개와 내 포트폴리오를 합쳐 총 100개예요. 최종 수익률이 높을수록 순위가 올라가요.</p>
- <div class="estimate"><div><div class="numline"><input id="prediction" aria-describedby="estText" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="1~100" oninput="this.value=this.value.replace(/[^0-9]/g,'');showEst()"> 위 <span>/ 100</span></div><b id="estText" class="blue" aria-live="polite">1위가 가장 높은 수익률이에요.</b></div><div class="grid100" id="minigrid" aria-hidden="true">${grid100()}</div></div>
+ ${panel(`<div class="rankHeading"><h2><label for="prediction">내 예상 순위는?</label></h2><button type="button" id="padToggle" aria-expanded="false" aria-controls="rankPad" onclick="toggleRankPad()">숫자판 열기</button></div><p class="muted">같은 시장에서 겨루는 가상 포트폴리오 99개와 내 포트폴리오를 합쳐 총 100개예요. 최종 수익률이 높을수록 순위가 올라가요.</p>
+ <div class="estimate"><div><label class="numline" for="prediction"><input id="prediction" aria-label="내 예상 순위" aria-describedby="estText" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1~100" oninput="if(!event.isComposing) showEst()" onchange="finishRank()" onkeydown="if(event.key==='Enter' && !event.isComposing) this.blur()"> 위 <span>/ 100</span></label><b id="estText" class="blue" aria-live="polite">1위가 가장 높은 수익률이에요.</b></div><div class="grid100" id="minigrid" aria-hidden="true">${grid100()}</div></div>
+ ${rankPad()}
  <p class="small">실제 투자·결제·보상은 없습니다. 이 브라우저에만 선택, 응답, 화면 이용 시간이 저장됩니다. 중단하면 진행 중인 기록은 지워져요.</p>
  <label class="tick"><input type="checkbox" id="agree" onchange="showEst()">안내를 읽고 체험과 기록 저장에 동의합니다.</label><button class="primary full" id="startBtn" onclick="start()" disabled>포트폴리오 게임 시작</button>`)}
  </div>`;
@@ -3232,6 +3341,7 @@
             (forced
               ? `<div class="note spread">${forced === "replay" ? "연습 게임 · 서비스 설정 적용" : forced + " 조건 테스트"} · 집계 제외 ${btn("취소", "newRun()", "lineBtn")}</div>`
               : "") + intro();
+        if (screen === "start") $("prediction").addEventListener("compositionend", showEst);
         if (screen === "task")
           A.innerHTML =
             progress() +
